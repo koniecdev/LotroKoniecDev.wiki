@@ -13,13 +13,13 @@ Testujemy **wyłącznie na środowisku staging**, **wyłącznie przez przegląda
 | **Ticket QA** | Zgłoszenie na GitHubie z etykietą `qa`, tytuł `QA-FE-nn: ...`. To Twoje zadanie. Zawiera scenariusze do wykonania. | właściciel |
 | **Scenariusz** (`S01`, `S02`…) | Jeden obszar do przetestowania, np. „Zmiana adresu e-mail”. Ma swoją nazwę i kilka kroków. | właściciel |
 | **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok w scenariuszu. To najmniejsza rzecz, która może dostać status. | właściciel |
-| **AC** (*Acceptance criteria*, „Kryteria akceptacji”) | Sekcja na **dole** ticketu. Podsumowanie: co musi być prawdą, żeby cały ticket uznać za zaliczony. **Nie jest to lista zadań dla Ciebie.** | właściciel |
+| **AC** (*Acceptance criteria*, „Kryteria akceptacji”) | Sekcja na **dole** ticketu. Podsumowanie: co musi być prawdą, żeby cały ticket uznać za zaliczony. To **nie** jest lista kroków do wykonania — zaznaczasz ją dopiero przy zamykaniu. | właściciel |
 | **Arkusz testowy** | Twój arkusz Google z przebiegiem testów. Jeden arkusz = jeden ticket QA. | **tester** |
 | **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
 | **Etykieta `qa-blocked`** | Znacznik: „ten przebieg stoi, bo czegoś brakuje od właściciela”. | **tester** |
 | **Retest** | Ponowne sprawdzenie po naprawie. Trafia do ticketu buga, nie do starego ticketu QA. | właściciel zleca |
 
-**Zapamiętaj jedno zdanie:** *scenariusze i test case'y wykonujesz, AC tylko czytasz.*
+**Zapamiętaj jedno zdanie:** *scenariusze wykonujesz krok po kroku, AC podsumowujesz na koniec — i tylko to, co sam pokryłeś.*
 
 ---
 
@@ -33,7 +33,7 @@ Testujemy **wyłącznie na środowisku staging**, **wyłącznie przez przegląda
 5. Każdy FAILED  →  osobny ticket buga
 6. Zaznaczasz checkboxy przy tym, co PASSED
 7. Piszesz komentarz podsumowujący
-8. Właściciel wydaje werdykty i zamyka ticket
+8. Zamykasz ticket QA — zgłoszone bugi żyją dalej osobno
 ```
 
 Rozwinięcie każdego kroku jest niżej.
@@ -58,7 +58,7 @@ Zaznaczasz checkboxy ([sekcja 3](#3-checkboxy--kto-co-zaznacza)) i piszesz komen
 
 ### Krok 8: koniec
 
-**Ticketu QA nie zamykasz Ty.** Właściciel przegląda wyniki, wydaje werdykt do każdego znaleziska i zamyka. Więcej: [sekcja 6](#6-zamykanie--kto-co-zamyka).
+**Ticket QA zamykasz Ty** — gdy przebieg jest zaraportowany i nic nie zostało zablokowane. Zgłoszone bugi zostają otwarte; te zamyka właściciel po naprawie. Więcej: [sekcja 6](#6-zamykanie--kto-co-zamyka).
 
 ---
 
@@ -69,7 +69,7 @@ To jest pytanie numer jeden, więc odpowiedź jest krótka i bez wyjątków.
 | Sekcja ticketu | Kto zaznacza | Kiedy |
 |---|---|---|
 | `## Test scenarios` (scenariusze i test case'y) | **tester** | gdy krok wyszedł zgodnie z oczekiwaniem (`PASSED`) |
-| `## Acceptance criteria` (AC) | **właściciel** | przy zamykaniu ticketu |
+| `## Acceptance criteria` (AC) | **tester** — tylko te, które pokrył własnym przebiegiem | przy zamykaniu ticketu |
 | Lista w epiku (`QA-FE-00`) | **właściciel** | przy zamykaniu ticketu |
 
 Zasady:
@@ -78,6 +78,7 @@ Zasady:
 - **`FAILED` zostawiasz niezaznaczone.** Wynik jest w arkuszu i w tickecie buga — checkbox nie jest do tego.
 - **`BLOCKED` zostawiasz niezaznaczone.** Plus etykieta `qa-blocked` i komentarz.
 - **Nigdy nie odznaczasz cudzej pracy** przy retestach ani przy poprawkach ticketu.
+- **AC oznaczonych `(owner-assisted)` lub `(owner-only)` nie zaznaczasz.** Nie wykonałeś ich, więc nie masz czym ich potwierdzić. Odhaczony warunek, którego nikt nie sprawdził, jest gorszy niż pusty — wygląda jak dowód, a nim nie jest.
 
 Checkbox nie odróżnia „nie zdałem” od „nie mogłem wykonać”. Od tego jest arkusz i komentarz — dlatego sam checkbox nigdy nie wystarczy.
 
@@ -189,19 +190,21 @@ Pass rate:  =COUNTIF(Przebieg!G:G;"PASSED") / (COUNTIF(Przebieg!G:G;"PASSED")+CO
 
 | Zgłoszenie | Kto zamyka | Kiedy |
 |---|---|---|
-| **Ticket QA** (`qa`) | **właściciel** | gdy przebieg jest zaraportowany |
+| **Ticket QA** (`qa`) | **tester** | gdy przebieg jest zaraportowany i nic nie jest `BLOCKED` |
 | **Ticket buga** (`bug`) | **właściciel** | gdy poprawka jest wdrożona **i** retest zdany |
 | **Epic** (`QA-FE-00`) | **właściciel** | po całej serii |
 
-**Ty nie zamykasz nic.** Twoja praca kończy się komentarzem podsumowującym. To nie brak zaufania — to jedna reguła zamiast trzech różnych nawyków.
+Zamykasz **swój przebieg**, nie cudzą pracę. Buga, którego zgłosiłeś, nie zamykasz **nigdy** — nawet gdy po naprawie sam sprawdziłeś, że działa. O tym decyduje właściciel, bo tylko on wie, czy poprawka jest wdrożona na wszystkich środowiskach.
 
-### Kiedy ticket QA jest „gotowy do zamknięcia”
+### Zanim zamkniesz — trzy warunki
 
-Ticket QA to zapis **wykonania testów**, a nie lista błędów do naprawy. Jest gotowy, gdy:
+Ticket QA to zapis **wykonania testów**, a nie lista błędów do naprawy. Możesz go zamknąć, gdy:
 
 1. każdy test case ma status,
 2. każdy `FAILED` ma własny ticket buga,
 3. jest komentarz podsumowujący z linkiem do arkusza.
+
+Którykolwiek warunek niespełniony — zostawiasz otwarty.
 
 **Nie czekamy z zamknięciem na naprawę błędów.** Błędy żyją we własnych zgłoszeniach — tam ktoś na nie patrzy. Ticket QA z 6 zaliczonymi i 2 oblanymi krokami zostaje zamknięty, a te dwa błędy idą dalej osobno.
 
@@ -353,13 +356,16 @@ Nie. Checkbox zaznaczasz tylko przy `PASSED`.
 Też nie. Zostawiasz pusty, nadajesz `qa-blocked` i piszesz komentarz.
 
 **Czy mam zaznaczać AC na dole ticketu?**
-Nie. AC należą do właściciela.
+Tak, przy zamykaniu — ale tylko te, które faktycznie pokryłeś. Linie `(owner-assisted)` i `(owner-only)` zostawiasz puste.
 
 **Kiedy zamykam ticket QA?**
-Nigdy. Zamyka właściciel. Ty kończysz komentarzem podsumowującym.
+Sam, zaraz po komentarzu podsumowującym — o ile każdy krok ma status i żaden nie jest `BLOCKED`.
+
+**Czy mogę zamknąć buga, którego sam zgłosiłem?**
+Nie. Bugi zamyka właściciel, po wdrożeniu poprawki i zdanym reteście.
 
 **Zgłosiłem błąd — czy mam czekać z zamknięciem ticketu QA na poprawkę?**
-Nie. Przebieg jest wykonany, ticket QA idzie do zamknięcia, błąd żyje we własnym zgłoszeniu.
+Nie. Przebieg jest wykonany, więc zamykasz ticket QA. Błąd żyje we własnym zgłoszeniu i to je zamknie właściciel.
 
 **Gdzie jest mój arkusz?**
 Zakładasz nowy do każdego ticketu. Nazwa: `QA-FE-nn — nick — data`. Link wklejasz w komentarzu na starcie.
