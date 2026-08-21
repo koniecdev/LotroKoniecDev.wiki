@@ -1,1 +1,1 @@
-Welcome to the LotroKoniecDev wiki!
+Z prawej strony są artykuły dokumentacji biznesowej.
