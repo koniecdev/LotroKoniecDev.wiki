@@ -50,7 +50,7 @@ Zakładasz arkusz Google **na starcie, nie na końcu**, i od razu wklejasz link 
 
 ### Krok 4–5: wykonanie
 
-Idziesz test case po test casie, po kolei. Do arkusza wpisujesz status i to, co **naprawdę zobaczyłeś** — nie to, co powinno się pojawić. Gdy coś nie zgadza się z ticketem, zajrzyj najpierw do [sekcji 8 — pułapki](#8-pułapki-które-już-nas-kosztowały).
+Idziesz test case po test casie, po kolei. Do arkusza wpisujesz status i to, co **naprawdę zobaczyłeś** — nie to, co powinno się pojawić. Gdy coś nie zgadza się z ticketem, zajrzyj najpierw do [sekcji 10 — pułapki](#10-pułapki-które-już-nas-kosztowały).
 
 ### Krok 6–7: raport
 
