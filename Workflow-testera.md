@@ -1,0 +1,400 @@
+# Workflow testera
+
+Ta strona jest **jedynym źródłem prawdy** o tym, jak pracujemy przy testach manualnych. Jeżeli ktoś powiedział Ci coś innego na Discordzie, w komentarzu albo pół roku temu — **wygrywa ta strona**. Jeżeli czegoś tu nie ma, napisz o to pytanie w komentarzu do ticketu, a odpowiedź wyląduje tutaj.
+
+Testujemy **wyłącznie na środowisku staging**, **wyłącznie przez przeglądarkę**. Nie potrzebujesz repozytorium, Dockera ani niczego instalować.
+
+---
+
+## 1. Słownik — przeczytaj raz, wróć gdy trzeba
+
+| Nazwa | Co to jest | Kto to tworzy |
+|---|---|---|
+| **Ticket QA** | Zgłoszenie na GitHubie z etykietą `qa`, tytuł `QA-FE-nn: ...`. To Twoje zadanie. Zawiera scenariusze do wykonania. | właściciel |
+| **Scenariusz** (`S01`, `S02`…) | Jeden obszar do przetestowania, np. „Zmiana adresu e-mail”. Ma swoją nazwę i kilka kroków. | właściciel |
+| **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok w scenariuszu. To najmniejsza rzecz, która może dostać status. | właściciel |
+| **AC** (*Acceptance criteria*, „Kryteria akceptacji”) | Sekcja na **dole** ticketu. Podsumowanie: co musi być prawdą, żeby cały ticket uznać za zaliczony. **Nie jest to lista zadań dla Ciebie.** | właściciel |
+| **Arkusz testowy** | Twój arkusz Google z przebiegiem testów. Jeden arkusz = jeden ticket QA. | **tester** |
+| **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
+| **Etykieta `qa-blocked`** | Znacznik: „ten przebieg stoi, bo czegoś brakuje od właściciela”. | **tester** |
+| **Retest** | Ponowne sprawdzenie po naprawie. Trafia do ticketu buga, nie do starego ticketu QA. | właściciel zleca |
+
+**Zapamiętaj jedno zdanie:** *scenariusze i test case'y wykonujesz, AC tylko czytasz.*
+
+---
+
+## 2. Przebieg pracy — od początku do końca
+
+```
+1. Dostajesz ticket QA
+2. Czytasz go w całości  →  czegoś brakuje?  →  etykieta qa-blocked + komentarz
+3. Tworzysz arkusz i wklejasz link w komentarzu
+4. Wykonujesz test case'y i wpisujesz wyniki do arkusza
+5. Każdy FAILED  →  osobny ticket buga
+6. Zaznaczasz checkboxy przy tym, co PASSED
+7. Piszesz komentarz podsumowujący
+8. Właściciel wydaje werdykty i zamyka ticket
+```
+
+Rozwinięcie każdego kroku jest niżej.
+
+### Krok 1–2: zanim zaczniesz klikać
+
+Przeczytaj **cały** ticket, łącznie z ramką „Read this before testing” na górze. Sprawdź, czy masz wszystko, czego wymaga: konto, drugą skrzynkę e-mail, telefon, plik od właściciela.
+
+Czegoś brakuje? **Nie improwizuj i nie szukaj zamiennika.** Nadaj ticketowi etykietę `qa-blocked` (masz do tego uprawnienia) i napisz w komentarzu, czego dokładnie brakuje. Właściciel to zobaczy na swojej liście i dostarczy. Resztę scenariuszy możesz normalnie wykonać.
+
+### Krok 3: arkusz
+
+Zakładasz arkusz Google **na starcie, nie na końcu**, i od razu wklejasz link w komentarzu do ticketu. Szczegóły: [sekcja 5](#5-arkusz-testowy).
+
+### Krok 4–5: wykonanie
+
+Idziesz test case po test casie, po kolei. Do arkusza wpisujesz status i to, co **naprawdę zobaczyłeś** — nie to, co powinno się pojawić. Gdy coś nie zgadza się z ticketem, zajrzyj najpierw do [sekcji 8 — pułapki](#8-pułapki-które-już-nas-kosztowały).
+
+### Krok 6–7: raport
+
+Zaznaczasz checkboxy ([sekcja 3](#3-checkboxy--kto-co-zaznacza)) i piszesz komentarz podsumowujący ([sekcja 7](#7-komentarze--co-i-kiedy-pisać)).
+
+### Krok 8: koniec
+
+**Ticketu QA nie zamykasz Ty.** Właściciel przegląda wyniki, wydaje werdykt do każdego znaleziska i zamyka. Więcej: [sekcja 6](#6-zamykanie--kto-co-zamyka).
+
+---
+
+## 3. Checkboxy — kto co zaznacza
+
+To jest pytanie numer jeden, więc odpowiedź jest krótka i bez wyjątków.
+
+| Sekcja ticketu | Kto zaznacza | Kiedy |
+|---|---|---|
+| `## Test scenarios` (scenariusze i test case'y) | **tester** | gdy krok wyszedł zgodnie z oczekiwaniem (`PASSED`) |
+| `## Acceptance criteria` (AC) | **właściciel** | przy zamykaniu ticketu |
+| Lista w epiku (`QA-FE-00`) | **właściciel** | przy zamykaniu ticketu |
+
+Zasady:
+
+- **Zaznaczasz tylko to, co zaliczone.** Checkbox = „wykonałem i było dobrze”.
+- **`FAILED` zostawiasz niezaznaczone.** Wynik jest w arkuszu i w tickecie buga — checkbox nie jest do tego.
+- **`BLOCKED` zostawiasz niezaznaczone.** Plus etykieta `qa-blocked` i komentarz.
+- **Nigdy nie odznaczasz cudzej pracy** przy retestach ani przy poprawkach ticketu.
+
+Checkbox nie odróżnia „nie zdałem” od „nie mogłem wykonać”. Od tego jest arkusz i komentarz — dlatego sam checkbox nigdy nie wystarczy.
+
+---
+
+## 4. Statusy — cztery, ani jednego więcej
+
+| Status | Znaczenie | Co musisz zrobić |
+|---|---|---|
+| `PASSED` | Wykonane, wynik zgodny z oczekiwaniem. | Zaznacz checkbox w tickecie. |
+| `FAILED` | Wykonane, wynik inny niż oczekiwany. | Wpisz do kolumny „Rzeczywisty rezultat”, załóż ticket buga, wpisz jego numer do arkusza. |
+| `BLOCKED` | **Nie dało się wykonać** — brakuje konta, pliku, danych, roli. | Napisz czego brakuje, nadaj ticketowi `qa-blocked`, napisz komentarz. |
+| `NOT RUN` | Nie wykonane z Twojej decyzji — np. krok `(owner-assisted)`, albo zabrakło czasu. | Napisz powód w kolumnie „Uwagi”. |
+
+### Najważniejsza różnica w całym workflow
+
+> **`FAILED` to wynik. `BLOCKED` to brak wyniku.**
+>
+> `FAILED` znaczy, że praca została wykonana i wiemy coś nowego o aplikacji. Taki ticket QA może zostać zamknięty — błąd żyje dalej we własnym zgłoszeniu.
+>
+> `BLOCKED` znaczy, że tej wiedzy nadal nie mamy. Taki ticket QA **zostaje otwarty**, bo pokrycie testowe nie powstało.
+
+Dlatego nie wpisuj `FAILED`, gdy po prostu nie miałeś konta. I nie wpisuj `BLOCKED`, gdy aplikacja zachowała się źle.
+
+### Kroki oznaczone `(owner-assisted)`
+
+W ticketach zobaczysz kroki opisane jako `_(owner-assisted — SKIP unless the owner runs it)_`. Wymagają wyłączenia serwera albo zmiany kluczy — z przeglądarki się tego nie da. **Pomijasz je** (`NOT RUN`), chyba że właściciel siedzi z Tobą i je odpala. Nie próbuj ich udawać przez DevTools.
+
+---
+
+## 5. Arkusz testowy
+
+### Gdzie jest mój arkusz?
+
+**Nie ma „Twojego” stałego arkusza.** Zakładasz nowy dla każdego ticketu QA. Tak działa to od początku i tak zostaje: jeden ticket = jeden arkusz = jeden przebieg testów.
+
+Dzięki temu arkusz jest zamkniętym raportem z jednego przebiegu, z datą i wersją aplikacji — a nie rosnącym plikiem, w którym po miesiącu nikt nie odróżni, co było testowane kiedy.
+
+### Jak go założyć
+
+1. Google Sheets → nowy arkusz.
+2. Nazwa: `QA-FE-24 — kyomeo — 2026-08-21` (numer ticketu — Twój nick — data startu).
+3. Dwie zakładki: **`Przebieg`** i **`Podsumowanie`**.
+4. Udostępnianie: **„Każdy, kto ma link — Przeglądający”**. Link trafia do publicznego zgłoszenia na GitHubie.
+5. Wklej link w komentarzu do ticketu, zanim zaczniesz testować.
+
+> **Nigdy nie wklejaj do arkusza haseł, tokenów ani linków aktywacyjnych z maila.** Adresy e-mail używane w teście maskuj: `you+lotro-a@…`.
+
+### Zakładka `Przebieg` — kolumny
+
+Skopiuj ten wiersz nagłówka do arkusza:
+
+```
+Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezultat	Status	Środowisko	Dowód	Bug
+```
+
+| Kolumna | Co wpisujesz | Uwagi |
+|---|---|---|
+| **Test ID** | `QA-FE-24-S03-TC06` | Numer ticketu + scenariusz + krok. Ten sam ciąg trafia potem do tytułu buga. |
+| **Scenariusz** | `S03 — Zmiana adresu e-mail` | Przepisz z ticketu. |
+| **Warunki wstępne** | `Zalogowany, dostęp do dwóch skrzynek` | Co musi być prawdą, zanim zaczniesz krok. |
+| **Kroki** | Przepisz treść `TC06` z ticketu. | Skracaj sensownie, nie zmieniaj znaczenia. |
+| **Oczekiwany rezultat** | To, czego ticket wymaga. | Jedno zdanie. |
+| **Rzeczywisty rezultat** | To, co **naprawdę** się stało. | Obowiązkowe przy `FAILED`. Przy `PASSED` możesz zostawić puste. |
+| **Status** | `PASSED` / `FAILED` / `BLOCKED` / `NOT RUN` | Wielkimi literami, bez wariantów typu „ok”. |
+| **Środowisko** | `Firefox 154 / Windows 11` albo `iPhone 17 / Safari` | Obowiązkowe przy `FAILED` — bez tego błąd może być nie do odtworzenia. |
+| **Dowód** | Link do zrzutu ekranu lub skopiowany tekst komunikatu. | Obowiązkowe przy `FAILED`. Cytuj komunikaty 1:1, razem z polskimi znakami. |
+| **Bug** | `#719` | Numer zgłoszenia, które założyłeś dla tego `FAILED`. |
+
+Przykład wypełnionego wiersza:
+
+| Test ID | Scenariusz | Status | Rzeczywisty rezultat | Środowisko | Bug |
+|---|---|---|---|---|---|
+| `QA-FE-24-S03-TC06` | S03 — Zmiana e-maila | `FAILED` | Adres zmienił się poprawnie, ale komunikat „Adres e-mail Twojego konta został zmieniony” jest w czerwonej ramce. Sesja nie została zamknięta. | Firefox 154 / Windows 11 | #719 |
+
+### Zakładka `Podsumowanie` — nagłówek przebiegu i liczby
+
+To jest ta część, która robi różnicę: raport z przebiegu, a nie sama lista kroków.
+
+| Pole | Przykład |
+|---|---|
+| Ticket QA | `#701 — QA-FE-24` |
+| Tester | `@kyomeo` |
+| Środowisko | `https://staging.lotro-translator.pl` |
+| Przeglądarki / urządzenia | `Firefox 154 (Win 11)`, `iPhone 17 / Safari` |
+| Data startu / zakończenia | `2026-08-20` / `2026-08-21` |
+| Test case'ów łącznie | `18` |
+| PASSED / FAILED / BLOCKED / NOT RUN | `16 / 2 / 0 / 0` |
+| Wykonane (PASSED + FAILED) | `18` |
+| **Pass rate** | `89%` |
+| Zgłoszone błędy | `#719` |
+| Wniosek | jedno–dwa zdania: czy obszar nadaje się do wydania |
+
+Liczby licz formułami, nie ręcznie — ręczne psują się przy każdej poprawce:
+
+```
+=COUNTIF(Przebieg!G:G;"PASSED")
+=COUNTIF(Przebieg!G:G;"FAILED")
+Pass rate:  =COUNTIF(Przebieg!G:G;"PASSED") / (COUNTIF(Przebieg!G:G;"PASSED")+COUNTIF(Przebieg!G:G;"FAILED"))
+```
+
+*(W polskiej wersji Arkuszy funkcja nazywa się `LICZ.JEŻELI`. Kolumna `G` to `Status` — sprawdź, czy u Ciebie też.)*
+
+**Pass rate liczymy tylko z wykonanych kroków.** `BLOCKED` i `NOT RUN` nie wchodzą do mianownika — nie zostały wykonane, więc nie mówią nic o jakości aplikacji.
+
+---
+
+## 6. Zamykanie — kto co zamyka
+
+| Zgłoszenie | Kto zamyka | Kiedy |
+|---|---|---|
+| **Ticket QA** (`qa`) | **właściciel** | gdy przebieg jest zaraportowany |
+| **Ticket buga** (`bug`) | **właściciel** | gdy poprawka jest wdrożona **i** retest zdany |
+| **Epic** (`QA-FE-00`) | **właściciel** | po całej serii |
+
+**Ty nie zamykasz nic.** Twoja praca kończy się komentarzem podsumowującym. To nie brak zaufania — to jedna reguła zamiast trzech różnych nawyków.
+
+### Kiedy ticket QA jest „gotowy do zamknięcia”
+
+Ticket QA to zapis **wykonania testów**, a nie lista błędów do naprawy. Jest gotowy, gdy:
+
+1. każdy test case ma status,
+2. każdy `FAILED` ma własny ticket buga,
+3. jest komentarz podsumowujący z linkiem do arkusza.
+
+**Nie czekamy z zamknięciem na naprawę błędów.** Błędy żyją we własnych zgłoszeniach — tam ktoś na nie patrzy. Ticket QA z 6 zaliczonymi i 2 oblanymi krokami zostaje zamknięty, a te dwa błędy idą dalej osobno.
+
+**Jedyny wyjątek: `BLOCKED`.** Zablokowany krok nie dał żadnej informacji, więc ticket QA zostaje otwarty razem z etykietą `qa-blocked`.
+
+### Zamkniętych ticketów QA nie otwieramy ponownie
+
+Aplikacja idzie do przodu, więc stary ticket po miesiącu jest już nieaktualny. Kolejne sprawdzenie to **nowy, świeży ticket QA**, a nie wznowiony stary. Retest pojedynczej poprawki to zaś warunek w tickecie buga („powtórzyć `QA-FE-24-S03-TC06`”) — tam go szukaj.
+
+---
+
+## 7. Komentarze — co i kiedy pisać
+
+W tickecie QA piszesz dokładnie trzy rodzaje komentarzy.
+
+**1. Start — link do arkusza** (przy rozpoczęciu):
+
+```markdown
+Start. Arkusz przebiegu: <link>
+```
+
+**2. Pytanie** — zawsze, gdy coś wygląda dziwnie, a nie jesteś pewien, czy to błąd. Jeden taki komentarz jest tańszy niż zgłoszenie, które okaże się działaniem zamierzonym. Puste komunikaty przy logowaniu i publiczne linki do pobierania **zwykle są celowe** — zapytaj, które to.
+
+**3. Podsumowanie** (na koniec):
+
+```markdown
+Przebieg zakończony.
+
+Arkusz: <link>
+Wynik: 16 PASSED / 2 FAILED / 0 BLOCKED / 0 NOT RUN — pass rate 89%
+Środowisko: Firefox 154 (Win 11), iPhone 17 / Safari
+
+Niezaliczone:
+- S03-TC06 → #719
+- S03-TC07 → #686 (ten sam problem z sesją)
+
+Zablokowane: brak
+```
+
+### Czego **nie** robić w komentarzach
+
+- **Nie opisuj tam znalezionego błędu.** Komentarz w tickecie QA ginie. Błąd = osobne zgłoszenie, zawsze.
+- **Nie wklejaj samego arkusza jako całego raportu.** Arkusz jest dowodem, komentarz jest raportem. Muszą być oba.
+
+---
+
+## 8. Zgłaszanie błędu
+
+### Zanim założysz zgłoszenie
+
+1. Czy to na pewno błąd, a nie działanie zamierzone? Jak masz wątpliwość — **najpierw pytanie w komentarzu**.
+2. Czy taki błąd już nie istnieje? Sprawdź: `is:issue label:bug` i poszukaj po słowie kluczowym.
+3. Czy umiesz to powtórzyć? Spróbuj drugi raz, najlepiej po odświeżeniu strony.
+
+### Kształt zgłoszenia
+
+- **Tytuł:** `BUG: QA-FE-24-S03-TC06 — Success message after e-mail change is red instead of green`
+- **Etykiety:** `bug` + priorytet (`critical` / `high` / `medium` / `low`)
+- **Język:** angielski. Komunikaty z aplikacji cytujesz **po polsku, dokładnie tak, jak są na ekranie**.
+- **Jeden błąd = jedno zgłoszenie.** Dwa problemy w jednym kroku to dwa zgłoszenia.
+
+### Szablon do skopiowania
+
+```markdown
+**Affects:** S03 TC06 — e-mail address change (QA ticket: #701)
+
+#### Environment
+- **Browser:** Firefox 154.0 (64-bit) / Windows 11
+- **URL:** https://staging.lotro-translator.pl
+- **Environment:** Staging
+- **Time:** 2026-08-21 20:15
+
+#### Steps to Reproduce
+1. Log in and open `/account`.
+2. ...
+
+#### Actual Behavior
+The message "Adres e-mail Twojego konta został zmieniony" is shown in a **red** box.
+
+#### Expected Behavior
+This is a success message, so it should use the green success style.
+
+#### Evidence
+<zrzut ekranu>
+
+#### Related
+- QA ticket: #701
+- Scenario: S03-TC06
+```
+
+### Priorytet — jak wybrać
+
+| Etykieta | Kiedy |
+|---|---|
+| `critical` | Nie da się korzystać z aplikacji, utrata danych, dziura bezpieczeństwa. |
+| `high` | Główna funkcja nie działa i nie ma obejścia. |
+| `medium` | Działa, ale źle. Jest obejście. **Domyślny wybór.** |
+| `low` | Kosmetyka, literówka, drobiazg wizualny. |
+
+Nie zgaduj priorytetu na siłę — wybierz `medium` i napisz w zgłoszeniu, jak bardzo to przeszkadza. Właściciel poprawi etykietę.
+
+---
+
+## 9. Etykieta `qa-blocked`
+
+Otwarty ticket sam z siebie nie mówi, **dlaczego** jest otwarty. Przebieg wstrzymany przez brakujące konto wygląda dokładnie tak samo jak ticket, którego nikt nie zaczął. Od tego jest ta etykieta.
+
+| | |
+|---|---|
+| **Kto nadaje** | tester, samodzielnie (masz uprawnienia) |
+| **Kiedy** | gdy choć jeden krok ma status `BLOCKED` |
+| **Co dopisujesz** | komentarz: czego dokładnie brakuje i do którego scenariusza |
+| **Kto zdejmuje** | właściciel, gdy dostarczy brakujący element |
+| **Co to znaczy dla Ciebie** | zdjęta etykieta = sygnał, żeby dokończyć przebieg |
+
+Etykieta dotyczy **całego ticketu**. Schodzi dopiero wtedy, gdy nic w nim już nie jest zablokowane.
+
+---
+
+## 10. Pułapki, które już nas kosztowały
+
+To nie są teoretyczne przestrogi. Każda z nich to prawdziwe zgłoszenie, które ktoś musiał zamknąć jako nieprawdziwe. Z pierwszej serii testów tylko 2 z 8 zgłoszeń były prawdziwymi błędami.
+
+| Pułapka | Dlaczego to nie działa |
+|---|---|
+| **Zablokowanie sieci w DevTools („Offline”)** | Aplikacja jest renderowana na serwerze. „Offline” odcina przeglądarkę od strony — nie da się wtedy dostarczyć **żadnej** strony, więc żaden komunikat o awarii nie ma prawa się pokazać. To nie jest symulacja awarii API. |
+| **Szukanie wywołań `/api/*` w zakładce Network** | Wszystkie zapytania do API idą serwer–serwer i są **niewidoczne** w przeglądarce. Ich brak niczego nie dowodzi. |
+| **Podstawienie brakującego warunku wstępnego** | Nie ma wiersza w potrzebnym stanie? Nie szukaj „podobnego”. Tak powstało zgłoszenie #547 — o brakującym bloku, którego dla tego wiersza celowo nie ma. |
+| **Zgłoszenie działania zamierzonego** | Publiczny link do pliku, ogólny komunikat błędu logowania, ostrzeżenie tylko informacyjne — to decyzje projektowe. Najpierw pytanie. |
+| **Ściganie dokładnego brzmienia napisów** | Jeśli ticket mówi „powinien pojawić się komunikat o błędnym haśle”, a aplikacja pisze to innymi słowami, ale poprawnie — to jest `PASSED`. Wyjątek: gdy ticket wyraźnie każe skopiować dokładny tekst. |
+| **Założenie, że ticket ma rację** | Tickety pisane są z dokumentacji, a produkt idzie dalej. Gdy aplikacja przeczy ticketowi, **to zwykle ticket jest stary**. Zgłoś to jako pytanie, nie jako błąd. |
+
+---
+
+## 11. Rytm pracy
+
+- **Maksymalnie 3 tickety QA naraz na osobę.** Ticket sprawdzony dziś, a wykonany za trzy tygodnie, jest znowu nieaktualny.
+- **Każde zgłoszenie dostaje werdykt tego samego dnia** — `valid` / `by design + dlaczego` / `needs retest`. To zobowiązanie właściciela. Jeśli werdyktu nie ma po dobie, przypomnij w komentarzu.
+- **Kolejność ticketów bywa istotna.** Jeśli ticket mówi „wykonaj po #269”, to nie jest sugestia — import potrafi przestawić dane, na których opiera się inny scenariusz.
+
+---
+
+## 12. FAQ — dokładnie te pytania, które padają najczęściej
+
+**Mam zaznaczać checkbox przy kroku, który oblał?**
+Nie. Checkbox zaznaczasz tylko przy `PASSED`.
+
+**A przy zablokowanym?**
+Też nie. Zostawiasz pusty, nadajesz `qa-blocked` i piszesz komentarz.
+
+**Czy mam zaznaczać AC na dole ticketu?**
+Nie. AC należą do właściciela.
+
+**Kiedy zamykam ticket QA?**
+Nigdy. Zamyka właściciel. Ty kończysz komentarzem podsumowującym.
+
+**Zgłosiłem błąd — czy mam czekać z zamknięciem ticketu QA na poprawkę?**
+Nie. Przebieg jest wykonany, ticket QA idzie do zamknięcia, błąd żyje we własnym zgłoszeniu.
+
+**Gdzie jest mój arkusz?**
+Zakładasz nowy do każdego ticketu. Nazwa: `QA-FE-nn — nick — data`. Link wklejasz w komentarzu na starcie.
+
+**Co ma być w arkuszu?**
+Dwie zakładki. `Przebieg` — dziesięć kolumn z [sekcji 5](#5-arkusz-testowy). `Podsumowanie` — nagłówek przebiegu i liczby.
+
+**Wystarczy sam arkusz, bez zaznaczania w tickecie?**
+Nie. Arkusz jest dowodem, ticket jest zapisem stanu. Muszą być oba.
+
+**Znalazłem coś dziwnego, ale poza zakresem mojego ticketu. Co robię?**
+Zakładasz normalne zgłoszenie buga. W polu `Affects` piszesz „found while testing #701, outside its scope”.
+
+**Powtórzyłem test po naprawie i teraz działa. Gdzie to zapisać?**
+W komentarzu do **ticketu buga**, nie do starego ticketu QA.
+
+**Krok jest oznaczony `(owner-assisted)`. Mam go spróbować?**
+Nie. `NOT RUN` i idziesz dalej.
+
+**Aplikacja robi coś innego, niż mówi ticket. Błąd czy nie?**
+Najpierw pytanie w komentarzu. Ticket bywa nieaktualny częściej niż aplikacja.
+
+---
+
+## Środowisko i konta (LOTRO — staging)
+
+| | |
+|---|---|
+| **Aplikacja** | https://staging.lotro-translator.pl |
+| **Logowanie, rejestracja, linki z maili** | https://auth.staging.lotro-translator.pl |
+| **Konto tłumacza** | rejestrujesz sam, na **prawdziwą skrzynkę**, do której masz dostęp — staging wysyła prawdziwe maile |
+| **Konto admina** | wydaje właściciel; jest jedno, nie da się go nadać samodzielnie |
+| **Role** | tylko `Admin` i `Translator` |
+| **Pliki `exported.txt`** | dostarcza właściciel — nie da się ich wygenerować z przeglądarki |
+
+**O mailach ze stagingu:** wychodzą przez Brevo. Nadawca wygląda jak `@…brevosend.com`, a na dole maila jest stopka z wypisem. **To jest normalne i nie jest błędem.** Zaglądaj też do spamu.
+
+**Podpowiedź:** jeśli scenariusz wymaga dwóch adresów, użyj aliasu z plusem — `ty+lotro-a@gmail.com` i `ty+lotro-b@gmail.com` to dla aplikacji dwa różne adresy, a maile lądują w jednej skrzynce.
