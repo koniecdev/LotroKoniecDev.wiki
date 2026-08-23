@@ -219,12 +219,16 @@ Aplikacja idzie do przodu, więc stary ticket po miesiącu jest już nieaktualny
 
 ## 7. Komentarze — co i kiedy pisać
 
+Komentarze na GitHubie piszesz **po angielsku** — tak jak zgłoszenia błędów i wszystko inne w
+repozytorium. Komunikaty z aplikacji cytujesz **po polsku, 1:1, dokładnie tak, jak są na ekranie**
+(ta sama zasada co przy [zgłaszaniu błędu](#8-zgłaszanie-błędu)).
+
 W tickecie QA piszesz dokładnie trzy rodzaje komentarzy.
 
 **1. Start — link do arkusza** (przy rozpoczęciu):
 
 ```markdown
-Start. Arkusz przebiegu: <link>
+Start. Test sheet: <link>
 ```
 
 **2. Pytanie** — zawsze, gdy coś wygląda dziwnie, a nie jesteś pewien, czy to błąd. Jeden taki komentarz jest tańszy niż zgłoszenie, które okaże się działaniem zamierzonym. Puste komunikaty przy logowaniu i publiczne linki do pobierania **zwykle są celowe** — zapytaj, które to.
@@ -232,17 +236,17 @@ Start. Arkusz przebiegu: <link>
 **3. Podsumowanie** (na koniec):
 
 ```markdown
-Przebieg zakończony.
+Run complete.
 
-Arkusz: <link>
-Wynik: 16 PASSED / 2 FAILED / 0 BLOCKED / 0 NOT RUN — pass rate 89%
-Środowisko: Firefox 154 (Win 11), iPhone 17 / Safari
+Sheet: <link>
+Result: 16 PASSED / 2 FAILED / 0 BLOCKED / 0 NOT RUN — pass rate 89%
+Environment: Firefox 154 (Win 11), iPhone 17 / Safari
 
-Niezaliczone:
+Failed:
 - S03-TC06 → #719
-- S03-TC07 → #686 (ten sam problem z sesją)
+- S03-TC07 → #686 (same session issue)
 
-Zablokowane: brak
+Blocked: none
 ```
 
 ### Czego **nie** robić w komentarzach
@@ -289,7 +293,7 @@ The message "Adres e-mail Twojego konta został zmieniony" is shown in a **red**
 This is a success message, so it should use the green success style.
 
 #### Evidence
-<zrzut ekranu>
+<screenshot>
 
 #### Related
 - QA ticket: #701
