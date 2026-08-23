@@ -44,6 +44,8 @@ Przeczytaj **cały** ticket, łącznie z ramką „Read this before testing” n
 
 Czegoś brakuje? **Nie improwizuj i nie szukaj zamiennika.** Nadaj ticketowi etykietę `qa-blocked` (masz do tego uprawnienia) i napisz w komentarzu, czego dokładnie brakuje. Właściciel to zobaczy na swojej liście i dostarczy. Resztę scenariuszy możesz normalnie wykonać.
 
+Czytając ticket, zaznacz sobie od razu, które kroki są **jednorazowe** — import, usunięcie, zmiana statusu. Te kroki wymagają dowodu (screenshota) **także przy `PASSED`** — zasada jest w [sekcji 5](#dowód--kiedy-jest-obowiązkowy). Lepiej wiedzieć przed startem niż żałować po.
+
 ### Krok 3: arkusz
 
 Zakładasz arkusz Google **na starcie, nie na końcu**, i od razu wklejasz link w komentarzu do ticketu. Szczegóły: [sekcja 5](#5-arkusz-testowy).
@@ -142,10 +144,10 @@ Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezult
 | **Warunki wstępne** | `Zalogowany, dostęp do dwóch skrzynek` | Co musi być prawdą, zanim zaczniesz krok. |
 | **Kroki** | Przepisz treść `TC06` z ticketu. | Skracaj sensownie, nie zmieniaj znaczenia. |
 | **Oczekiwany rezultat** | To, czego ticket wymaga. | Jedno zdanie. |
-| **Rzeczywisty rezultat** | To, co **naprawdę** się stało. | Obowiązkowe przy `FAILED`. Przy `PASSED` możesz zostawić puste. |
+| **Rzeczywisty rezultat** | To, co **naprawdę** się stało. | Obowiązkowe przy `FAILED` **i przy `PASSED` kroku jednorazowego** (patrz niżej). Przy zwykłym, powtarzalnym `PASSED` możesz zostawić puste. |
 | **Status** | `PASSED` / `FAILED` / `BLOCKED` / `NOT RUN` | Wielkimi literami, bez wariantów typu „ok”. |
 | **Środowisko** | `Firefox 154 / Windows 11` albo `iPhone 17 / Safari` | Obowiązkowe przy `FAILED` — bez tego błąd może być nie do odtworzenia. |
-| **Dowód** | Link do zrzutu ekranu lub skopiowany tekst komunikatu. | Obowiązkowe przy `FAILED`. Cytuj komunikaty 1:1, razem z polskimi znakami. |
+| **Dowód** | Link do zrzutu ekranu lub skopiowany tekst komunikatu. | Obowiązkowe przy `FAILED` **i przy `PASSED` kroku jednorazowego** — zasada niżej. Cytuj komunikaty 1:1, razem z polskimi znakami. |
 | **Bug** | `#719` | Numer zgłoszenia, które założyłeś dla tego `FAILED`. |
 | **Uwagi** | `(owner-assisted) — pominięte` | Obowiązkowe przy `NOT RUN` — wpisz powód. Poza tym miejsce na krótkie notatki. |
 
@@ -154,6 +156,34 @@ Przykład wypełnionego wiersza:
 | Test ID | Scenariusz | Status | Rzeczywisty rezultat | Środowisko | Bug |
 |---|---|---|---|---|---|
 | `QA-FE-24-S03-TC06` | S03 — Zmiana e-maila | `FAILED` | Adres zmienił się poprawnie, ale komunikat „Adres e-mail Twojego konta został zmieniony” jest w czerwonej ramce. Sesja nie została zamknięta. | Firefox 154 / Windows 11 | #719 |
+
+### Dowód — kiedy jest obowiązkowy
+
+Dowód jest obowiązkowy w dwóch sytuacjach:
+
+1. **Zawsze przy `FAILED`** — jak dotąd, bez zmian.
+2. **Przy `PASSED`, gdy krok jest jednorazowy** — czyli zmienia albo niszczy stan aplikacji:
+   import, usunięcie wiersza, zmiana statusu. Taki krok zużywa własne warunki wstępne — po
+   zakończeniu przebiegu nie da się już pokazać, jak było „przed”.
+
+Reguła kciuka: **jeśli jutro nie da się tego pokazać drugi raz jednym kliknięciem — screenshot
+dziś.** Zwykły `PASSED` (otwarcie strony, walidacja formularza, treść listy) dowodu nie
+potrzebuje — aplikacja sama pokaże to jutro za darmo.
+
+Przy kroku jednorazowym **„Rzeczywisty rezultat” też przestaje być opcjonalny** — wpisz, co
+zobaczyłeś, oprócz linku w kolumnie `Dowód`.
+
+**Formy dowodu:**
+
+- **Screenshot** — domyślna forma. Najtańszy w zrobieniu i najtańszy w przejrzeniu.
+- **Nagranie ekranu** — akceptowane przy przepływach wielokrokowych, np. imporcie, który trwa
+  kilka minut. Nie zastępuje screenshotów tam, gdzie jeden obraz wystarczy.
+
+**Gdzie trzymać dowody:** załóż folder na Google Drive o nazwie **takiej samej jak arkusz**
+(`QA-FE-nn — nick — data`), udostępnij „Każdy, kto ma link — Przeglądający” i wklejaj do kolumny
+`Dowód` linki do plików z tego folderu. Jeden przebieg = jeden arkusz = jeden folder. Obowiązuje
+ta sama zasada co przy arkuszu: **żadnych haseł, tokenów ani linków aktywacyjnych na zrzutach**,
+adresy e-mail maskuj.
 
 ### Zakładka `Podsumowanie` — nagłówek przebiegu i liczby
 
@@ -341,6 +371,7 @@ To nie są teoretyczne przestrogi. Każda z nich to prawdziwe zgłoszenie, któr
 | **Zgłoszenie działania zamierzonego** | Publiczny link do pliku, ogólny komunikat błędu logowania, ostrzeżenie tylko informacyjne — to decyzje projektowe. Najpierw pytanie. |
 | **Ściganie dokładnego brzmienia napisów** | Jeśli ticket mówi „powinien pojawić się komunikat o błędnym haśle”, a aplikacja pisze to innymi słowami, ale poprawnie — to jest `PASSED`. Wyjątek: gdy ticket wyraźnie każe skopiować dokładny tekst. |
 | **Założenie, że ticket ma rację** | Tickety pisane są z dokumentacji, a produkt idzie dalej. Gdy aplikacja przeczy ticketowi, **to zwykle ticket jest stary**. Zgłoś to jako pytanie, nie jako błąd. |
+| **`PASSED` bez screenshota przy kroku jednorazowym** | Jedyny wiersz na stagingu z przejściem Unprocessed → Superseded (67.6) przeszedł test bez zrzutu ekranu, a późniejszy scenariusz go usunął. Twierdzenie „przed importem był Unprocessed” opiera się dziś wyłącznie na słowie testera i **nie da się go już nigdy zweryfikować** — wiersza nie ma. Trzeba było założyć osobny ticket (#730), żeby pokazać przejście jeszcze raz. Dlatego kroki jednorazowe wymagają dowodu także przy `PASSED` — [sekcja 5](#dowód--kiedy-jest-obowiązkowy). |
 
 ---
 
@@ -380,6 +411,11 @@ Dwie zakładki. `Przebieg` — jedenaście kolumn z [sekcji 5](#5-arkusz-testowy
 
 **Wystarczy sam arkusz, bez zaznaczania w tickecie?**
 Nie. Arkusz jest dowodem, ticket jest zapisem stanu. Muszą być oba.
+
+**Krok przeszedł (`PASSED`) — czy muszę robić screenshot?**
+Zależy od kroku. Powtarzalny (otwarcie strony, walidacja) — nie. Jednorazowy (import, usunięcie,
+zmiana statusu) — tak, screenshot do folderu na Drive i link w kolumnie `Dowód`.
+Reguła kciuka: jeśli jutro nie da się tego pokazać drugi raz jednym kliknięciem — screenshot dziś.
 
 **Znalazłem coś dziwnego, ale poza zakresem mojego ticketu. Co robię?**
 Zakładasz normalne zgłoszenie buga. W polu `Affects` piszesz „found while testing #701, outside its scope”.
@@ -451,6 +487,10 @@ Ticket piszesz **po angielsku**, jak wszystko na GitHubie.
 - **Każda linia scenariusza musi być sprawdzalna z przeglądarki na stagingu.** Krok, który wymaga
   serwera, kluczy albo danych, których tester nie ma, dostaje `_(owner-assisted)_` — albo nie
   wchodzi do ticketu.
+- **Kroki jednorazowe możesz oznaczyć jako wymagające dowodu.** Autor ticketu może dopisać przy
+  konkretnym TC „screenshot → kolumna `Dowód`” (tak robi to np. `QA-FE-27` przy krokach
+  „przed” i „po”). To tylko podkreślenie — domyślna zasada z
+  [sekcji 5](#dowód--kiedy-jest-obowiązkowy) obowiązuje także wtedy, gdy nic nie jest oznaczone.
 - **Oceniaj zachowanie, nie brzmienie.** Nie cytuj w tickecie komunikatów, które pojawiają się
   dopiero **po wykonaniu akcji** — pisząc ticket, nie masz jak ich zweryfikować, a to one zmieniają
   się najczęściej. Wolno cytować **statyczne etykiety widoczne na stronie**: nazwę strony, napis na
