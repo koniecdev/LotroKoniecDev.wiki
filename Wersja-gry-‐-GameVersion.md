@@ -1,6 +1,6 @@
 # Wersja gry
 
-LOTRO jak każda gra ma swoją wersję. Numer to po prostu liczby rozdzielone kropkami — w praktyce od jednego do trzech członów: `49`, `49.4`, `47.1.1`. Na czas pisania tego artykułu najnowsza wersja gry to **49.4**.
+LOTRO jak każda gra ma swoją wersję. Numer to liczby rozdzielone kropkami — **od jednego do trzech członów**: `49`, `49.4`, `47.1.1`. Cztery człony lub więcej to niepoprawny numer wersji. Na czas pisania tego artykułu najnowsza wersja gry to **49.4**.
 
 LOTRO **wymusza** na graczu najnowszą wersję gry - jest multiplayer - **nie da się** grać na starszej wersji.
 
@@ -27,8 +27,10 @@ Każda wersja gry w naszym systemie to jeden wiersz w bazie. Wyobraźmy je sobie
 Każda wersja ma trzy rzeczy:
 
 - **numer wersji** — ten z forum, np. `49.4.1`, `48.2`, `47`.
-- **data rejestracji** — kiedy wersja trafiła do naszego systemu. Nic nie wykrywa jej samo: wpisuje ją ręcznie admin. To ważne, bo u nas "starsza wersja" znaczy "wpisana wcześniej", a nie "z niższym numerem".
+- **data rejestracji** — kiedy wersja trafiła do naszego systemu. Nic nie wykrywa jej samo: wpisuje ją ręcznie admin.
 - **status** — jeden z trzech poniżej.
+
+O kolejności wersji decyduje data rejestracji: **"starsza wersja" znaczy "wpisana wcześniej"**, a nie "z niższym numerem".
 
 ## Trzy statusy
 
@@ -52,6 +54,7 @@ Kilka rzeczy, na które można się nadziać:
 
 - Numer wersji jest unikalny. Wpisanie drugi raz tego samego numeru to błąd, niezależnie od statusu tamtego wpisu.
 - Wersję dodaje tylko admin.
-- Wersji ze statusem `Processed` nie da się usunąć. `Unprocessed` i `Superseded` tak.
+- Wersji ze statusem `Processed` nie da się usunąć.
+- Wersje `Unprocessed` i `Superseded` można usunąć.
 - Numer wersji może mieć maksymalnie 12 znaków.
 - Zera z przodu też są wycinane: wpisane `047` zapisze się jako `47`.

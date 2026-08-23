@@ -132,7 +132,7 @@ Dzięki temu arkusz jest zamkniętym raportem z jednego przebiegu, z datą i wer
 Skopiuj ten wiersz nagłówka do arkusza:
 
 ```
-Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezultat	Status	Środowisko	Dowód	Bug
+Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezultat	Status	Środowisko	Dowód	Bug	Uwagi
 ```
 
 | Kolumna | Co wpisujesz | Uwagi |
@@ -147,6 +147,7 @@ Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezult
 | **Środowisko** | `Firefox 154 / Windows 11` albo `iPhone 17 / Safari` | Obowiązkowe przy `FAILED` — bez tego błąd może być nie do odtworzenia. |
 | **Dowód** | Link do zrzutu ekranu lub skopiowany tekst komunikatu. | Obowiązkowe przy `FAILED`. Cytuj komunikaty 1:1, razem z polskimi znakami. |
 | **Bug** | `#719` | Numer zgłoszenia, które założyłeś dla tego `FAILED`. |
+| **Uwagi** | `(owner-assisted) — pominięte` | Obowiązkowe przy `NOT RUN` — wpisz powód. Poza tym miejsce na krótkie notatki. |
 
 Przykład wypełnionego wiersza:
 
@@ -371,7 +372,7 @@ Nie. Przebieg jest wykonany, więc zamykasz ticket QA. Błąd żyje we własnym 
 Zakładasz nowy do każdego ticketu. Nazwa: `QA-FE-nn — nick — data`. Link wklejasz w komentarzu na starcie.
 
 **Co ma być w arkuszu?**
-Dwie zakładki. `Przebieg` — dziesięć kolumn z [sekcji 5](#5-arkusz-testowy). `Podsumowanie` — nagłówek przebiegu i liczby.
+Dwie zakładki. `Przebieg` — jedenaście kolumn z [sekcji 5](#5-arkusz-testowy). `Podsumowanie` — nagłówek przebiegu i liczby.
 
 **Wystarczy sam arkusz, bez zaznaczania w tickecie?**
 Nie. Arkusz jest dowodem, ticket jest zapisem stanu. Muszą być oba.
@@ -387,6 +388,70 @@ Nie. `NOT RUN` i idziesz dalej.
 
 **Aplikacja robi coś innego, niż mówi ticket. Błąd czy nie?**
 Najpierw pytanie w komentarzu. Ticket bywa nieaktualny częściej niż aplikacja.
+
+---
+
+## 13. Pisanie ticketu QA
+
+Tickety QA normalnie pisze właściciel. Gdy piszesz go sam (tak powstał `QA-FE-26`), trzymaj się
+kształtu poniżej — każdy istniejący ticket QA wygląda dokładnie tak i recenzja porówna Twój z nimi.
+
+### Kształt ticketu
+
+Tytuł `QA-FE-nn: ...`, etykieta `qa`. Treść, od góry:
+
+1. **Ramka „Read this before testing”** — skopiowana **1:1** z bloku poniżej. Nie parafrazuj i nie
+   skracaj.
+2. **`## Context`** — po co jest ten ticket i co obejmuje. Kilka zdań, nie esej.
+3. **`### Environment & accounts (staging — browser only)`** — czego tester potrzebuje: konta, role,
+   druga skrzynka, pliki od właściciela. Wszystko, czego brak skończyłby się etykietą `qa-blocked`.
+4. **`## Test scenarios`** — scenariusze jako `### S01 — nazwa`, kroki jako checkboxy `TC01`,
+   `TC02`… Kroki niewykonalne z przeglądarki oznaczasz
+   `_(owner-assisted — SKIP unless the owner runs it)_`.
+5. **`## Acceptance criteria`** — podsumowanie na dole. To nie jest lista kroków do wykonania —
+   patrz [sekcja 1](#1-słownik--przeczytaj-raz-wróć-gdy-trzeba).
+
+Ticket piszesz **po angielsku**, jak wszystko na GitHubie.
+
+### Ramka do skopiowania
+
+```markdown
+> ### Read this before testing (applies to every QA ticket)
+>
+> **1. This app is Blazor Static SSR, not a SPA.** Pages are rendered on the server and arrive as
+> finished HTML. There is no client-side state, no `fetch` from your browser to our API, and no
+> service worker. Every API call happens server-to-server and is **invisible in the browser Network
+> tab** — blocking or inspecting `/api/*` there shows nothing and proves nothing.
+>
+> **2. DevTools "Offline" does not simulate API downtime.** It cuts browser → frontend, so no page
+> can be delivered at all — no server-rendered app can show a friendly banner when it cannot deliver
+> any HTML. Scenarios marked _(owner-assisted)_ need the backend stopped server-side: **skip them**
+> unless the owner runs them with you.
+>
+> **3. Do not improvise a missing precondition.** If a scenario needs data or a role you do not have
+> (a superseded row, an admin login, a sample `exported.txt`), leave the box unchecked and write
+> `blocked: <what is missing>` in your report. A guessed substitute produces a false bug, which costs
+> more than the untested scenario.
+>
+> **4. Ask before filing a security or "this looks wrong" bug.** One comment on this ticket is
+> cheaper than a bug report that turns out to be by design. Vague auth messages and public download
+> URLs are usually deliberate — ask which one it is.
+>
+> **5. If the app contradicts this ticket, the app is probably right.** These scenarios are written
+> from the spec and can go stale. Report the contradiction as a question; do not assume it is a
+> defect.
+```
+
+### Dwie zasady treści
+
+- **Każda linia scenariusza musi być sprawdzalna z przeglądarki na stagingu.** Krok, który wymaga
+  serwera, kluczy albo danych, których tester nie ma, dostaje `_(owner-assisted)_` — albo nie
+  wchodzi do ticketu.
+- **Oceniaj zachowanie, nie brzmienie.** Nie cytuj w tickecie komunikatów, które pojawiają się
+  dopiero **po wykonaniu akcji** — pisząc ticket, nie masz jak ich zweryfikować, a to one zmieniają
+  się najczęściej. Wolno cytować **statyczne etykiety widoczne na stronie**: nazwę strony, napis na
+  przycisku, nagłówek kolumny. Zamiast „pojawia się komunikat »Hasło zostało zmienione«” napisz
+  „pojawia się potwierdzenie zmiany hasła”.
 
 ---
 
