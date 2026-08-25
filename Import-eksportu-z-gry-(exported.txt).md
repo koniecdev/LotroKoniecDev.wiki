@@ -98,12 +98,54 @@ Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdza�
 - Zgadza się → angielski się nie zmienił → polski tekst zostaje wgrany.
 - Różni się → SSG zmieniło ten tekst → polski **nie** jest wgrywany, gracz widzi angielski. Lepszy aktualny angielski niż nieaktualny polski.
 
-Wiersz bez tej kolumny (stary format, 6 kolumn) da się odczytać, ale Patcher go nie wgra. Tej kolumny nigdy nie edytujemy ręcznie — wylicza ją program.
+Tej kolumny nigdy nie edytujemy ręcznie — wylicza ją program.
 
-Dlaczego TMS nie może sam pobrać sobie tekstów z plików lotro, tylko trzeba robić te pośrednictwo przez patcher?
-No bo to nie możliwe. Lotro to windows only gierka komputerowa. Trzeba wchodzić w jej launcher, który sie odpala tylko z directX'em, by ją aktualizować. Ma dużą wagę parudziesięciu gigabajtów. Wymaga de facto przynajmniej windowsa z kartą graficzną, by móc w ogóle mieć na maszynie aktualne pliki lotro. TMS - to aplikacja webowa. Działa w wyizolowanym środowisku uruchomieniowe na najlższejszych możliwych linuxach - tzw konteneryzacja - to fizycznie nie możliwe by TMS "wyciągał" i "wkładał spowrotem tłumaczenia" do gry.
-Właśnie dlatego:
-klient gry lotro który aktualizuje gre i daje pliki dat: must have windows z directx
-nasz patcher - potrafi exportować surowy tekst z dat - i wstrzykiwać polskie teksty spowrotem do dat - też windows only.
-nasz TMS - webowa aplikacja żyjąca na wyizolowanych środowiskach linuxowych - tzw kontenerach
-to poprawna architektura - program konsolowy windows - patcher - jest w stanie poprosić serwis internetowy (API TMS) - o cokolwiek. Więc patcher po stworzeniu exported.txt - umożliwia wgranie go do TMS i tłumaczenie, a TMS umie tworzyć "zwrotny" - polish.txt - który jest tym samym co exported.txt, tylko z tłumaczeniami, i patcher umie go wsadzić do pliku dat, nadpisując oryginalne pliki gry.
+## Dlaczego TMS nie czyta plików gry sam, tylko przez Patchera
+
+Bo nie ma jak.
+
+LOTRO to gra tylko na Windows. Żeby mieć na maszynie aktualne pliki `.dat`, trzeba odpalić launcher gry (wymaga DirectX), a sama gra waży kilkadziesiąt gigabajtów. W praktyce: potrzebny jest Windows z kartą graficzną.
+
+TMS to aplikacja webowa. Działa w kontenerach — wyizolowanych, maksymalnie odchudzonych środowiskach linuksowych. Taki kontener fizycznie nie jest w stanie ani wyciągnąć tekstów z gry, ani wgrać ich z powrotem.
+
+Stąd podział na trzy elementy:
+
+| Element | Gdzie działa | Co robi |
+|---|---|---|
+| Klient LOTRO | Windows + DirectX | aktualizuje grę i dostarcza pliki `.dat` |
+| Patcher | Windows | eksportuje surowe teksty z `.dat` (`exported.txt`) i wstrzykuje polskie teksty z powrotem do `.dat` |
+| TMS | Linux, kontenery | tłumaczenie, review, zatwierdzanie; generuje `polish.txt` |
+
+To poprawna architektura: program konsolowy na Windows bez problemu rozmawia z serwisem internetowym (API TMS). Obieg wygląda tak:
+
+1. Patcher robi `export` → powstaje `exported.txt`.
+2. Admin wgrywa `exported.txt` do TMS.
+3. Tłumacze tłumaczą i zatwierdzają teksty w TMS.
+4. TMS tworzy plik zwrotny **`polish.txt`** — to samo co `exported.txt`, tylko z polskimi tekstami.
+5. Patcher pobiera go z API (`GET api.lotro-translator.pl/translations`) i wstrzykuje polskie teksty do plików gry, nadpisując oryginał.
+
+## Co musi być prawdą o `exported.txt`
+
+- **Zawiera zawsze wszystkie teksty z gry** — bo LOTRO trzyma wszystkie teksty jednego języka w jednym pliku `.dat`. Jeśli ktoś ręcznie usunie z `exported.txt` choć jeden wiersz, plik nie nadaje się do użytku.
+- **Reprezentuje teksty z jednej, konkretnej wersji gry.** Teoretycznie można by trzymać w archiwum na dysku google kolejne wersje (`exported-49.txt`, `exported-49_1.txt`, …), ale nie ma takiej potrzeby.
+
+## Eksport to wąskie gardło projektu
+
+Skoro eksport wymaga Windowsa z kartą graficzną, potrzebny jest prawdziwy komputer albo dobrze skonfigurowana maszyna wirtualna w chmurze.
+
+- Własny komputer jest prawie darmowy, ale `exported.txt` z nowej wersji gry (np. 50.0.1) trafi do TMS dopiero wtedy, gdy admin ręcznie go wgra - co może potrwać.
+- Automat (VM lub komputer chodzący 24/7) jest technicznie możliwy, ale to realny, stały koszt.
+
+Ważne: nawet pełny automat przyspiesza tylko **dostarczenie nowego angielskiego** do TMS. Przetłumaczenie i zatwierdzenie zmienionych tekstów i tak zajmuje ludziom czas. Dlatego zawsze będzie okno, w którym gra ma już nowy angielski tekst, a my mamy stare polskie tłumaczenie. Automatyzacja tego problemu z AI nie jest odpowiednia i profesjonalna, ponieważ nie ma gwarancji że AI wpuściłby dobry kontekstowo tekst. Maximum automatyzacji to mogła by być propozycja od AI do zatwierdzenia przez tłumacza, co i tak nie rozwiązuje problemu.
+
+To okno zabezpiecza `source_digest` (ostatnia kolumna). Przykład:
+
+```
+wersja 49.1 (stan przy tłumaczeniu)
+123||321||We go to Mordor         → PL: Idziemy do Mordoru
+
+wersja 49.2 (update od SSG)
+123||321||We won't go to Mordor   → PL: Idziemy do Mordoru   ← polski tekst od teraz kłamie. Jeżeli to opis questa, zblokowałby komuś gameplay doszczętnie.
+```
+
+Skrót angielskiego tekstu w grze już nie zgadza się ze skrótem zapisanym przy tłumaczeniu, więc Patcher nie wgrywa polskiego wiersza. Gracz widzi prawdziwy, aktualny angielski, a nie nieaktualny polski. Gdy tłumacze zaktualizują ten tekst w TMS, nowy `polish.txt` dostanie nowy skrót i polski wróci. Wszystko dzięki braku zgodnosci `source_digest` po aktualizacji tekstu przez SSG.
