@@ -98,6 +98,8 @@ Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdza�
 - Zgadza się → angielski się nie zmienił → polski tekst zostaje wgrany.
 - Różni się → SSG zmieniło ten tekst → polski **nie** jest wgrywany, gracz widzi angielski. Lepszy aktualny angielski niż nieaktualny polski.
 
+Patcher pamięta też, co sam ostatnio wpisał do pliku gry (mały plik obok polish.txt), więc własny polski tekst z poprzedniego wgrania nie jest traktowany jak zmiana od SSG.
+
 Tej kolumny nigdy nie edytujemy ręcznie — wylicza ją program.
 
 ## Dlaczego TMS nie czyta plików gry sam, tylko przez Patchera
@@ -122,7 +124,7 @@ To poprawna architektura: program konsolowy na Windows bez problemu rozmawia z s
 2. Admin wgrywa `exported.txt` do TMS.
 3. Tłumacze tłumaczą i zatwierdzają teksty w TMS.
 4. TMS tworzy plik zwrotny **`polish.txt`** — to samo co `exported.txt`, tylko z polskimi tekstami.
-5. Patcher pobiera go z API (`GET api.lotro-translator.pl/translations`) i wstrzykuje polskie teksty do plików gry, nadpisując oryginał.
+5.  Patcher pobiera go z API TMS (adres endpointu odczytuje z dokumentu wejściowego API, nie ma go wpisanego na sztywno) i wstrzykuje polskie teksty do plików gry, nadpisując oryginał.
 
 ## Co musi być prawdą o `exported.txt`
 
@@ -149,3 +151,80 @@ wersja 49.2 (update od SSG)
 ```
 
 Skrót angielskiego tekstu w grze już nie zgadza się ze skrótem zapisanym przy tłumaczeniu, więc Patcher nie wgrywa polskiego wiersza. Gracz widzi prawdziwy, aktualny angielski, a nie nieaktualny polski. Gdy tłumacze zaktualizują ten tekst w TMS, nowy `polish.txt` dostanie nowy skrót i polski wróci. Wszystko dzięki braku zgodnosci `source_digest` po aktualizacji tekstu przez SSG.
+
+## `exported.txt` nie wie, z której wersji gry pochodzi
+
+Plik nie zawiera żadnej informacji o wersji gry. Mając dwa pliki `exported.txt` z różnych wersji, nie da się z nich samych wywnioskować, który jest nowszy. Odpowiedzialność za wiedzę „to jest eksport z 49.4” spoczywa na osobie, która go robi i importuje.
+
+Przy jednym adminie to nie jest problem. Przy dwóch osobach albo przy nieuwadze da się wgrać eksport z 48.1 do wersji 48.2 — system tego nie zauważy, bo nie ma czego porównać. Więcej o tym niżej, w „Czego nie da się sprawdzić”.
+
+## Po co w takim razie wersja gry przy imporcie
+
+Technicznie import działa na treści: porównuje przychodzący plik z tym, co jest w bazie, i sam widzi, które teksty są nowe, zmienione, bez zmian, a które zniknęły. Do tego numer wersji nie jest potrzebny. Bezpieczeństwo gracza też od niego nie zależy — to robi `source_digest`.
+Wersja gry robi dwie inne rzeczy:
+
+1. **Daje wspólny język.** „Tłumaczenie pokrywa 49.4”, „ten tekst zniknął w 48.1 i wrócił w 49” — bez numeru mamy tylko daty importów, co działa tak samo, ale rozmawia się o tym o wiele gorzej. Porządek w głowie i w komunikacji z
+testerami i graczami.
+2. **Zmusza człowieka do zadania sobie pytania.** Bez wersji założenie „importowany plik jest z najnowszej gry” jest ukryte — nikt go nie wypowiada, więc nikt go nie sprawdza. Z wersją admin musi wybrać z listy, do której wersji
+wgrywa. To moment, w którym ma szansę pomyśleć: „chwila, ten plik robiłem przed patchem”. System nadal nic nie sprawdza, ale wymusza sprawdzenie na człowieku.
+
+Z punktu 2 wynika, dlaczego wersję rejestruje się ręcznie, a nie automatycznie. Ta sama osoba w tym samym momencie: widzi ogłoszenie o 48.2, wpisuje 48.2 i wie, że musi zrobić świeży eksport. Jedna osoba, jeden ciąg czynności. Automat
+rejestrujący wersje sam rozerwałby ten ciąg: 48.2 pojawia się na liście, admin widzi „jest wersja do zrobienia” i wgrywa plik, który ma pod ręką.
+
+## Wersje pominięte
+
+Mamy działającą stronę na 49.1 z udanym importem — 49.1 jest przetworzona. Wychodzi 49.2, a godzinę później 49.3, i nikt nie zdążył zareagować. Robimy eksport z 49.3, rejestrujemy 49.3, importujemy — 49.3 staje się przetworzona, a
+49.2 automatycznie staje się zastąpiona (`Superseded`).
+
+Nawet gdyby ktoś miał `exported.txt` z 49.2, import do niej nie ma sensu i system go nie przyjmie. Nie da się grać w nieaktualne LOTRO, więc to, co było prawdą dla 49.2, nikogo już nie obchodzi. Interesuje nas wyłącznie tłumaczenie
+dla wersji, w którą ludzie grają.
+
+## Ponowny import do wersji przetworzonej
+
+Jest możliwy — import przyjmuje każdą wersję poza zastąpioną. Powód: pomyłka. Ktoś wgrywa przez przypadek stary `exported.txt` (np. z 48, z własnego dysku) do wersji 49.4, która właśnie wyszła. Ponowny import poprawnego pliku do
+tej samej wersji jest wtedy naprawą: diff zobaczy różnicę między starym a nowym angielskim i ustawi teksty tak, jak powinny być.
+
+Co nie jest naprawione przez ponowny import: praca, którą ktoś w międzyczasie wykonał na fałszywych danych. Jeśli tłumacz zdążył przetłumaczyć teksty, które fałszywy import „przywrócił” z 48, to po poprawnym imporcie te teksty znów
+znikną albo zostaną unieważnione — praca idzie do kosza. Nie ma tu innej odpowiedzi niż: zauważyć pomyłkę szybko.
+
+Cofanie bazy do stanu sprzed importu (przywracanie z kopii) **nie jest** rozwiązaniem. Cofnęłoby wszystko, co zdarzyło się w międzyczasie — w tym np. usunięcie konta przez użytkownika, do którego ma prawo. Wymazanie z historii
+faktu, że konto zostało usunięte, to problem prawny, nie techniczny.
+
+## Czego nie da się sprawdzić — i dlaczego
+
+Naturalne pytanie: skoro pomyłka „stary plik do nowej wersji” jest realna, to niech `exported.txt` sam niesie numer wersji, a import odmawia, gdy się nie zgadza.                                                                                                                                                                                                            Problem: **nie ma skąd wziąć tego numeru na komputerze gracza.** Sprawdziliśmy to (25.08.2026):
+
+- Pliki gry nie zawierają numeru „49.4”. Znane pola wersji w plikach `.dat` to wersja formatu pliku, niezmienne od lat.
+- Launcher gry też go nie zna. Jego „jest aktualizacja” bierze się z porównania stempli poszczególnych plików na dysku ze stemplami na serwerze SSG. Wynik brzmi „te pliki się różnią”, nigdy „masz 49.3, jest 49.4”. Konfiguracja,
+którą launcher pobiera z serwera, ma pole z numerem wersji — ale to numer obrazu instalatora, to samo od ponad roku mimo dziesięciu aktualizacji.
+- Gry to nie obchodzi. Numer „49.4” istnieje wyłącznie w ogłoszeniach SSG (release notes). Jest etykietą dla ludzi.
+
+Wniosek: numer wersji zawsze będzie **etykietą przyklejoną przez człowieka**, nie właściwością pliku. Dlatego wersja w systemie jest checkpointem dla człowieka (punkt wyżej), a nie mechanizmem, który coś udowadnia.
+
+Gdybyśmy kiedyś chcieli, żeby plik sam informował, z jakiego stanu gry powstał, to nie za pomocą numeru wersji, tylko przez odcisk zawartości plików gry policzony przy eksporcie (te same stemple, których używa launcher). Taki odcisk jest
+deterministyczny i nie zależy od niczyjej uwagi. Na dziś tego nie ma — jedna osoba z uprawnieniami admina wystarcza, żeby pomyłka była mało prawdopodobna.
+
+## Skąd wiemy, że wyszła nowa wersja
+
+Skoro nie z gry, to z ogłoszenia SSG. SSG publikuje każde „Update X Release Notes” równolegle na swoim forum i jako ogłoszenie na Steamie. Steam udostępnia to jako zwykłe API (JSON, bez logowania, z datami i pełną historią), więc
+to jest nasze źródło; forum zostaje jako zapas.
+
+Docelowo TMS będzie sam sprawdzał to ogłoszenie i wysyłał adminowi maila „wyszło 49.5”. Sam mail nie rejestruje wersji ani nic nie importuje — rejestracja zostaje ręczna, z powodów opisanych wyżej. Mail tylko skraca czas między
+patchem a momentem, w którym admin się o nim dowie.
+
+## Czym grozi opóźniony import — a czym nie
+
+**Graczowi — niczym.** Dzięki `source_digest` tekst, którego angielski się zmienił, nie zostaje wgrany. Gracz widzi aktualny angielski, niezależnie od tego, czy admin coś zrobił.
+
+**Tłumaczom — zmarnowaną pracą.** Do czasu importu TMS nie wie, że wyszła nowa wersja, więc:
+
+- tłumacz może dalej tłumaczyć i zatwierdzać teksty, których angielski już nie istnieje w tej postaci — praca do kosza;
+- nowych tekstów nie ma w systemie, więc nikt ich nie tłumaczy;
+- plik dla graczy jest pełen wierszy, które Patcher i tak odrzuci.
+
+Import to nie mechanizm bezpieczeństwa. Import to moment, w którym statusy w TMS znów odzwierciedlają rzeczywisty stan i tłumacze siadają do tego, co realnie się zmieniło. Właśnie dlatego statusy tłumaczeń są prawdziwe: nikt nie tłumaczy tego, co
+zostało zaktualizowane, bo po imporcie system to wie.
+
+Dwie rzeczy, które napisałem jako plan, a nie jako stan obecny — świadomie: watcher z mailem (to #85, post-MVP) i odcisk zawartości w pliku (nie istnieje, nie ma ticketu). W artykule są oznaczone „docelowo” / „gdybyśmy kiedyś chcieli”, żeby
+tester nie wziął ich za funkcję.
+
