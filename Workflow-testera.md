@@ -15,7 +15,7 @@ Testujemy **wyłącznie na środowisku staging**, **wyłącznie przez przegląda
 | **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok w scenariuszu. To najmniejsza rzecz, która może dostać status. | właściciel |
 | **AC** (*Acceptance criteria*, „Kryteria akceptacji”) | Sekcja na **dole** ticketu. Podsumowanie: co musi być prawdą, żeby cały ticket uznać za zaliczony. To **nie** jest lista kroków do wykonania — zaznaczasz ją dopiero przy zamykaniu. | właściciel |
 | **Arkusz testowy** | Twój arkusz Google z przebiegiem testów. Jeden arkusz = jeden ticket QA. | **tester** |
-| **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
+| **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `type-bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
 | **Etykieta `qa-blocked`** | Znacznik: „ten przebieg stoi, bo czegoś brakuje od właściciela”. | **tester** |
 | **Retest** | Ponowne sprawdzenie po naprawie. Trafia do ticketu buga, nie do starego ticketu QA. | właściciel zleca |
 
@@ -222,7 +222,7 @@ Pass rate:  =COUNTIF(Przebieg!G:G;"PASSED") / (COUNTIF(Przebieg!G:G;"PASSED")+CO
 | Zgłoszenie | Kto zamyka | Kiedy |
 |---|---|---|
 | **Ticket QA** (`qa`) | **tester** | gdy przebieg jest zaraportowany i nic nie jest `BLOCKED` |
-| **Ticket buga** (`bug`) | **właściciel** | gdy poprawka jest wdrożona **i** retest zdany |
+| **Ticket buga** (`type-bug`) | **właściciel** | gdy poprawka jest wdrożona **i** retest zdany |
 | **Epic** (`QA-FE-00`) | **właściciel** | po całej serii |
 
 Zamykasz **swój przebieg**, nie cudzą pracę. Buga, którego zgłosiłeś, nie zamykasz **nigdy** — nawet gdy po naprawie sam sprawdziłeś, że działa. O tym decyduje właściciel, bo tylko on wie, czy poprawka jest wdrożona na wszystkich środowiskach.
@@ -291,13 +291,13 @@ Blocked: none
 ### Zanim założysz zgłoszenie
 
 1. Czy to na pewno błąd, a nie działanie zamierzone? Jak masz wątpliwość — **najpierw pytanie w komentarzu**.
-2. Czy taki błąd już nie istnieje? Sprawdź: `is:issue label:bug` i poszukaj po słowie kluczowym.
+2. Czy taki błąd już nie istnieje? Sprawdź: `is:issue label:type-bug` i poszukaj po słowie kluczowym.
 3. Czy umiesz to powtórzyć? Spróbuj drugi raz, najlepiej po odświeżeniu strony.
 
 ### Kształt zgłoszenia
 
 - **Tytuł:** `BUG: QA-FE-24-S03-TC06 — Success message after e-mail change is red instead of green`
-- **Etykiety:** `bug` + priorytet (`critical` / `high` / `medium` / `low`)
+- **Etykiety:** `type-bug` + priorytet (`priority-critical` / `priority-high` / `priority-medium` / `priority-low`)
 - **Język:** angielski. Komunikaty z aplikacji cytujesz **po polsku, dokładnie tak, jak są na ekranie**.
 - **Jeden błąd = jedno zgłoszenie.** Dwa problemy w jednym kroku to dwa zgłoszenia.
 
@@ -334,12 +334,12 @@ This is a success message, so it should use the green success style.
 
 | Etykieta | Kiedy |
 |---|---|
-| `critical` | Nie da się korzystać z aplikacji, utrata danych, dziura bezpieczeństwa. |
-| `high` | Główna funkcja nie działa i nie ma obejścia. |
-| `medium` | Działa, ale źle. Jest obejście. **Domyślny wybór.** |
-| `low` | Kosmetyka, literówka, drobiazg wizualny. |
+| `priority-critical` | Nie da się korzystać z aplikacji, utrata danych, dziura bezpieczeństwa. |
+| `priority-high` | Główna funkcja nie działa i nie ma obejścia. |
+| `priority-medium` | Działa, ale źle. Jest obejście. **Domyślny wybór.** |
+| `priority-low` | Kosmetyka, literówka, drobiazg wizualny. |
 
-Nie zgaduj priorytetu na siłę — wybierz `medium` i napisz w zgłoszeniu, jak bardzo to przeszkadza. Właściciel poprawi etykietę.
+Nie zgaduj priorytetu na siłę — wybierz `priority-medium` i napisz w zgłoszeniu, jak bardzo to przeszkadza. Właściciel poprawi etykietę.
 
 ---
 
