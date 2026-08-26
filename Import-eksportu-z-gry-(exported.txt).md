@@ -146,6 +146,20 @@ To poprawna architektura: program konsolowy na Windows bez problemu rozmawia z s
 - **Zawiera wszystkie teksty z gry** — bo LOTRO trzyma wszystkie teksty jednego języka w jednym pliku `.dat`, a eksport przechodzi po nich wszystkich. Ręczne usunięcie jednego wiersza **nie** wywali importu: dla systemu tekst, którego w pliku nie ma, po prostu zniknął z gry i zostanie oznaczony jako usunięty (wypada z pracy tłumaczy i z pliku dla graczy). Dlatego tego pliku nie edytujemy ręcznie — nie ma w nim czego „poprawiać”, a każdy brak jest odczytany jako decyzja SSG.
 - **Reprezentuje teksty z jednej, konkretnej wersji gry.** Teoretycznie można by trzymać w archiwum na dysku Google kolejne wersje (`exported-49.txt`, `exported-49_1.txt`, …), ale nie ma takiej potrzeby.
 
+## Kto importuje
+
+Tylko admin. Import jest za nim zamknięty na poziomie API, nie tylko ukryty w interfejsie: komuś bez tych uprawnień panel importu na stronie „Import / Eksport” w ogóle się nie pokazuje.
+
+To świadome zawężenie. Im więcej osób ma prawo importu, tym większa szansa, że ktoś wgra plik, którego sam nie zrobił, do wersji, której nie sprawdził — a system tego nie wyłapie (patrz „Czego nie da się sprawdzić”).
+
+Kosztem jest wąskie gardło: patch wychodzi, a admin akurat nie zagląda tu przez tydzień. Trzy możliwe kierunki:
+
+- **pełna automatyzacja eksportu i importu** — najlepsza i najdroższa, bo oznacza stale działającą maszynę z Windowsem;
+- **dedykowana rola „importera”** dla zaufanych osób — rozwiązuje sprawę tylko połowicznie: skraca okno niedostępności, ale mnoży ryzyko pomyłki opisane wyżej;
+- **mail o nowej wersji** (ticket #85) — nie skraca samej roboty, tylko czas, po którym admin się o patchu dowie.
+
+Skutek opieszałości jest policzony niżej, w „Czym grozi opóźniony import”: gracz nie traci nic, traci tłumacz, który w tym oknie przetłumaczy tekst zmieniony przez SSG — i tak będzie do zrobienia drugi raz.
+
 ## Co import sprawdza w pliku i kiedy odrzuca całość
 
 Zasada nadrzędna: **wszystko albo nic**. Import zapisuje się jedną transakcją bazodanową. Jeżeli cokolwiek pójdzie nie tak — nawet w ostatnim wierszu 790-tysięcznego pliku — nie zapisuje się nic. Nie ma stanu „wczytało się 70% i tyle zostało”. To świadoma decyzja: stan pośredni byłby nie do odróżnienia od prawdziwej zmiany w grze i nikt nie umiałby go potem rozplątać.
@@ -196,6 +210,8 @@ Czego tam nie ma: liczby wszystkich wierszy w pliku. Sumę można złożyć z �
 Tak, bez niczyjego zatwierdzania. Po udanym imporcie system przelicza gotowy `polish.txt` w tle — kilka sekund po zapisaniu transakcji, a kilka zmian pod rząd łączy się w jedno przeliczenie.
 
 Co się w tym pliku zmienia: wypadają wiersze unieważnione (nowy angielski → status „do ponownego sprawdzenia”) i te usunięte z gry, wracają te, które SSG przywróciło. Nowych tłumaczeń nie przybywa — do pliku trafiają wyłącznie wiersze **zatwierdzone**.
+
+Zatwierdzanie jest w tym miejscu jedyną barierą przed wandalizmem: bez niego wystarczyłby jeden troll wpisujący bzdury, żeby trafiły prosto do gry. Czego przy tym brakuje — system nie prowadzi jawnej historii zmian tłumaczenia, więc po takim incydencie nie ma jak pokazać, kto co zmienił, ani cofnąć tego jednym ruchem (ticket #50, post-MVP).
 
 To jest decyzja, a nie efekt uboczny implementacji: plik dla graczy jest budowany z góry i przeliczany po zatwierdzeniu tłumaczenia, po edycji zatwierdzonego wiersza i po przetworzeniu wersji gry (ustalenie właściciela z 11.06.2026). Endpoint pobierania nigdy nie generuje pliku na żądanie — oddaje gotowy plik i jego ETag, żeby setki Patcherów nie liczyły w kółko tego samego.
 
@@ -300,3 +316,7 @@ Import to nie mechanizm bezpieczeństwa. Import to moment, w którym statusy w T
 - odcisk zawartości plików gry w eksporcie (nie istnieje, nie ma ticketu) — oznaczony „gdybyśmy kiedyś chcieli”;
 - ślad po użyciu checkboxa „Zezwól na masowe usuwanie” (nie istnieje) — oznaczony wprost w sekcji o progu 20%;
 - zmiana kolejności argumentów przez tłumacza (rozbieżność wiki ↔ produkt) — oznaczona w sekcji o `args_order`.
+
+## Notatki robocze do artykułu o mechanizmie diff
+
+Szczegóły samego porównania — tabela `Translations`, statusy tłumaczenia i to, co dzieje się z tekstem nowym, zmienionym, niezmienionym oraz usuniętym — należą do osobnego artykułu „Mechanizm diff”. Szkic tych notatek jest w historii tej strony (rewizja z 26.08.2026, sprzed tej poprawki). Nie zostaje w treści, bo część zapisanych tam założeń nie zgadza się z tym, co produkt robi dzisiaj, a tester czyta tę stronę jak stan faktyczny.
