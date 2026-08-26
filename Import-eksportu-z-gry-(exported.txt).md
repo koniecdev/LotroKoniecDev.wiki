@@ -228,3 +228,15 @@ zostało zaktualizowane, bo po imporcie system to wie.
 Dwie rzeczy, które napisałem jako plan, a nie jako stan obecny — świadomie: watcher z mailem (to #85, post-MVP) i odcisk zawartości w pliku (nie istnieje, nie ma ticketu). W artykule są oznaczone „docelowo” / „gdybyśmy kiedyś chcieli”, żeby
 tester nie wziął ich za funkcję.
 
+
+Importuje tylko admin. Więcej jak jedna osoba może wprowadzić zamieszanie w tym temacie, a najlepiej, lecz najdrożej, byłoby to zautowamatyzować. Bottleneck admina jest taki że patch może wyjść a admin tego nie zaimportuje. Automatyzacja by to naprawiła, a potencjalna dedykowana rola importera dla zaufanych użytkowników tylko połowicznie rozwiązuje problem, bo raczej tylko zmniejsza potencjalne okno niedostępności admina. Istnieje ticket na stworzenie powiadomienia mailowego dla administratora o wykryciu nowej wersji z steam api - tam SSG ogłasza publicznie nową wersję najwcześniej. Na dzień dzisiejszy stanem oczekiwanym jest że opieszałość administratora po prostu otwiera 1% szansy na to że SSG zaktualizowało tekst, który gracz w oknie wykryty update -> wgrany exported.txt by przetłumaczył, a on i tak jest do re-przetłumaczenia. 
+
+Na czym faktycznie operuje import?
+W bazie danych w ogóle nie zapisujemy importów. Like serio, wcale. Co najwyżej po logach dałoby się dojść że miał miejsce.
+Załóżmy pustą bazę. Nowiutki postawiony pod prawdziwych użytkowników, czysty prod.
+Mamy wersję 49.1 lotro. Używając patchera ekstrahujemy z gry teksty do pliku "exported.txt". Logujemy się na konto admina, tworzymy wersję gry (GameVersion) "49.1", przechodzimy do zakładki import, i podajemy plik exported i wskazujemy że jest to import wersji "49.1" (innej i tak nie mamy dostepnej w TMS).
+
+Wszystkie teksty zostaną zaimportowane do bazy danych - a właściwie, każdy pojedyńczy tekst, zostanie osobno zapisany jako jedna "Translacja" (Translation w języku wszechobecnym), do bazy danych, do tabeli o nazwie "Translations". Oto jak wygląda ta tabela:
+`Translations`
+FileId|GossipId|TranslationSourceText|TranslationSourceArgsOrder|TranslationSourceArgsId|TranslatedText|PreviousSourceText|Status|IntroducedInVersion|LastSourceChangeInVersion|RemovedInVersion|CreatedAt|UpdatedAt|SubmittedById|ApprovedById
+|--------------|
