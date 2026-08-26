@@ -4,6 +4,14 @@ Ta strona jest **jedynym źródłem prawdy** o tym, jak pracujemy przy testach m
 
 Testujemy **wyłącznie na środowisku staging**, **wyłącznie przez przeglądarkę**. Nie potrzebujesz repozytorium, Dockera ani niczego instalować.
 
+## 0. Zanim zaczniesz sesję testów
+
+**Wklej tę stronę do swojego asystenta (Gemini, ChatGPT, Claude — obojętnie), zanim wkleisz mu ticket.** Otwórz ją, `Ctrl+A`, `Ctrl+C`, wklej w rozmowie jako pierwszą wiadomość. Robisz to raz na sesję, nie raz na ticket.
+
+Asystent bez tej strony zgaduje — i zgaduje źle. Podpowie „sprawdź zakładkę Network" (u nas nic tam nie ma), wymyśli status, którego nie mamy, napisze raport po polsku zamiast po angielsku albo każe Ci założyć zgłoszenie na rzecz zamierzoną. Ticket opisuje **co** sprawdzić; ta strona mówi **jak** to zaraportować. Ticket nie powtarza tych zasad i nie będzie ich powtarzał.
+
+**Nie pozwól asystentowi przerabiać linków.** Adresy wklejaj gołe: `https://…`. Gemini potrafi zawinąć każdy URL w `google.com/search?q=…` i podwoić nawiasy markdown — taki link w zgłoszeniu jest martwy.
+
 ---
 
 ## 1. Słownik — przeczytaj raz, wróć gdy trzeba
@@ -40,7 +48,7 @@ Rozwinięcie każdego kroku jest niżej.
 
 ### Krok 1–2: zanim zaczniesz klikać
 
-Przeczytaj **cały** ticket, łącznie z ramką „Read this before testing” na górze. Sprawdź, czy masz wszystko, czego wymaga: konto, drugą skrzynkę e-mail, telefon, plik od właściciela.
+Przeczytaj **cały** ticket. Sprawdź, czy masz wszystko, czego wymaga: konto, drugą skrzynkę e-mail, telefon, plik od właściciela.
 
 Czegoś brakuje? **Nie improwizuj i nie szukaj zamiennika.** Nadaj ticketowi etykietę `qa-blocked` (masz do tego uprawnienia) i napisz w komentarzu, czego dokładnie brakuje. Właściciel to zobaczy na swojej liście i dostarczy. Resztę scenariuszy możesz normalnie wykonać.
 
@@ -290,7 +298,7 @@ Blocked: none
 
 ### Zanim założysz zgłoszenie
 
-1. Czy to na pewno błąd, a nie działanie zamierzone? Jak masz wątpliwość — **najpierw pytanie w komentarzu**.
+1. Czy to na pewno błąd, a nie działanie zamierzone? Jak masz wątpliwość — **najpierw pytanie w komentarzu**. Wyjątek: **niespójność wewnątrz produktu to zawsze błąd** i zakładasz zgłoszenie bez pytania — regulamin mówiący co innego, niż robi aplikacja, dwa ekrany z różnymi zasadami, e-mail obiecujący coś, czego w UI nie ma. Cytujesz obie strony i piszesz, która Twoim zdaniem jest prawdziwa.
 2. Czy taki błąd już nie istnieje? Sprawdź: `is:issue label:type-bug` i poszukaj po słowie kluczowym.
 3. Czy umiesz to powtórzyć? Spróbuj drugi raz, najlepiej po odświeżeniu strony.
 
@@ -370,7 +378,7 @@ To nie są teoretyczne przestrogi. Każda z nich to prawdziwe zgłoszenie, któr
 | **Podstawienie brakującego warunku wstępnego** | Nie ma wiersza w potrzebnym stanie? Nie szukaj „podobnego”. Tak powstało zgłoszenie #547 — o brakującym bloku, którego dla tego wiersza celowo nie ma. |
 | **Zgłoszenie działania zamierzonego** | Publiczny link do pliku, ogólny komunikat błędu logowania, ostrzeżenie tylko informacyjne — to decyzje projektowe. Najpierw pytanie. |
 | **Ściganie dokładnego brzmienia napisów** | Jeśli ticket mówi „powinien pojawić się komunikat o błędnym haśle”, a aplikacja pisze to innymi słowami, ale poprawnie — to jest `PASSED`. Wyjątek: gdy ticket wyraźnie każe skopiować dokładny tekst. |
-| **Założenie, że ticket ma rację** | Tickety pisane są z dokumentacji, a produkt idzie dalej. Gdy aplikacja przeczy ticketowi, **to zwykle ticket jest stary**. Zgłoś to jako pytanie, nie jako błąd. |
+| **Założenie, że ticket ma rację** | Tickety pisane są z dokumentacji, a produkt idzie dalej. Gdy aplikacja przeczy **ticketowi**, to zwykle ticket jest stary — zgłoś to jako pytanie, nie jako błąd. Co innego, gdy aplikacja przeczy **sama sobie** (regulamin kontra zachowanie, dwa ekrany z różnymi zasadami): to jest błąd, zakładasz zgłoszenie — [sekcja 8](#zanim-założysz-zgłoszenie). |
 | **`PASSED` bez screenshota przy kroku jednorazowym** | Jedyny wiersz na stagingu z przejściem Unprocessed → Superseded (67.6) przeszedł test bez zrzutu ekranu, a późniejszy scenariusz go usunął. Twierdzenie „przed importem był Unprocessed” opiera się dziś wyłącznie na słowie testera i **nie da się go już nigdy zweryfikować** — wiersza nie ma. Trzeba było założyć osobny ticket (#730), żeby pokazać przejście jeszcze raz. Dlatego kroki jednorazowe wymagają dowodu także przy `PASSED` — [sekcja 5](#dowód--kiedy-jest-obowiązkowy). |
 
 ---
@@ -440,8 +448,8 @@ kształtu poniżej — każdy istniejący ticket QA wygląda dokładnie tak i re
 
 Tytuł `QA-FE-nn: ...`, etykieta `qa`. Treść, od góry:
 
-1. **Ramka „Read this before testing”** — skopiowana **1:1** z bloku poniżej. Nie parafrazuj i nie
-   skracaj.
+1. **Jedna linijka wskazująca tę stronę** — dokładnie taka, jak niżej. Żadnych zasad w tickecie:
+   statusy, dowody, raport i kwalifikacja błędu żyją **wyłącznie** tutaj.
 2. **`## Context`** — po co jest ten ticket i co obejmuje. Kilka zdań, nie esej.
 3. **`### Environment & accounts (staging — browser only)`** — czego tester potrzebuje: konta, role,
    druga skrzynka, pliki od właściciela. Wszystko, czego brak skończyłby się etykietą `qa-blocked`.
@@ -453,33 +461,16 @@ Tytuł `QA-FE-nn: ...`, etykieta `qa`. Treść, od góry:
 
 Ticket piszesz **po angielsku**, jak wszystko na GitHubie.
 
-### Ramka do skopiowania
+### Wskaźnik do skopiowania
+
+Ticket **nie powtarza** zasad z tej strony. Nie wklejaj do niego ramki „Read this before testing" —
+ta ramka była kopią sekcji 10 i za każdą zmianą zasady trzeba było poprawiać kilkanaście ticketów.
+Na górę ticketu idzie jedna linijka:
 
 ```markdown
-> ### Read this before testing (applies to every QA ticket)
->
-> **1. This app is Blazor Static SSR, not a SPA.** Pages are rendered on the server and arrive as
-> finished HTML. There is no client-side state, no `fetch` from your browser to our API, and no
-> service worker. Every API call happens server-to-server and is **invisible in the browser Network
-> tab** — blocking or inspecting `/api/*` there shows nothing and proves nothing.
->
-> **2. DevTools "Offline" does not simulate API downtime.** It cuts browser → frontend, so no page
-> can be delivered at all — no server-rendered app can show a friendly banner when it cannot deliver
-> any HTML. Scenarios marked _(owner-assisted)_ need the backend stopped server-side: **skip them**
-> unless the owner runs them with you.
->
-> **3. Do not improvise a missing precondition.** If a scenario needs data or a role you do not have
-> (a superseded row, an admin login, a sample `exported.txt`), leave the box unchecked and write
-> `blocked: <what is missing>` in your report. A guessed substitute produces a false bug, which costs
-> more than the untested scenario.
->
-> **4. Ask before filing a security or "this looks wrong" bug.** One comment on this ticket is
-> cheaper than a bug report that turns out to be by design. Vague auth messages and public download
-> URLs are usually deliberate — ask which one it is.
->
-> **5. If the app contradicts this ticket, the app is probably right.** These scenarios are written
-> from the spec and can go stale. Report the contradiction as a question; do not assume it is a
-> defect.
+> **Before you start:** paste the whole [tester workflow](https://github.com/koniecdev/LotroKoniecDev/wiki/Workflow-testera)
+> into your assistant first. That page owns every rule — statuses, evidence, the report, when something
+> is a bug. This ticket only says **what** to check.
 ```
 
 ### Dwie zasady treści
