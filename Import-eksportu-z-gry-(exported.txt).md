@@ -13,7 +13,7 @@ Plik, który powstaje z takiego wyciągnięcia, nazywa się **`exported.txt`**.
 
 `export` to jedna z funkcji Patchera. Wyciąga z prawdziwych plików gry wszystkie teksty, dokładnie tak, jak są tam zapisane.
 
-SSG (firma utrzymująca LOTRO) trzyma teksty w swoich własnych archiwach binarnych — plikach `.dat`. Gra ma trzy takie pliki językowe: angielski, niemiecki i francuski.
+SSG (firma utrzymująca LOTRO) trzyma teksty w swoich własnych archiwach binarnych — plikach `.dat`. Gra jest wydawana w trzech wersjach językowych (angielskiej, niemieckiej i francuskiej) i każda ma swój plik. Nas interesuje wyłącznie angielski: `client_local_English.dat`. Tylko ten plik czyta i tylko ten patchuje nasze narzędzie.
 
 Po eksporcie **jeden wiersz `exported.txt` = jeden tekst z pliku `.dat`**.
 
@@ -60,13 +60,13 @@ Przykład — angielski tekst, gdzie argument 1 = nazwa gracza, argument 2 = naz
 <--DO_NOT_TOUCH!--> has received <--DO_NOT_TOUCH!-->
 ```
 
-W grze: `Ariteku has received Narsil`. Po polsku chcemy `Narsil trafia do gracza Ariteku` — najpierw przedmiot (argument 2 - Narsil), potem gracz (argument 1 - Ariteku). Tłumacz pisze:
+W grze: `Ariteku has received Narsil`. Po polsku chcemy `Narsil trafia do gracza Ariteku` — najpierw przedmiot (argument 2 - Narsil), potem gracz (argument 1 - Ariteku). Tłumaczenie brzmi:
 
 ```
 <--DO_NOT_TOUCH!--> trafia do gracza <--DO_NOT_TOUCH!-->
 ```
 
-i w `args_order` wpisuje `2-1`. Czytamy to tak: *pierwszy placeholder w moim tekście to oryginalny argument nr 2, drugi to argument nr 1*. Patcher przy wgrywaniu tłumaczenia przestawia argumenty w pliku gry według tej listy.
+a w `args_order` stoi `2-1`. Czytamy to tak: *pierwszy placeholder w tekście to oryginalny argument nr 2, drugi to argument nr 1*. Patcher przy wgrywaniu tłumaczenia przestawia argumenty w pliku gry według tej listy.
 
 | Wartość | Znaczenie |
 |---|---|
@@ -75,21 +75,26 @@ i w `args_order` wpisuje `2-1`. Czytamy to tak: *pierwszy placeholder w moim tek
 | `2-1` | dwa argumenty, zamienione miejscami |
 | `1-3-2` | trzy argumenty, dwa ostatnie zamienione |
 
-Zasady: liczba pozycji = liczba placeholderów w tekście, każdy numer dokładnie raz, numeracja od 1. Cokolwiek innego = wiersz odrzucony.
+Sprawdzane jest to w dwóch miejscach i w dwóch różnych momentach:
+
+- **Przy imporcie** liczy się tylko format kolumny: `NULL` albo liczby rozdzielone `-`. Cokolwiek innego (litera, spacja, przecinek) odrzuca **cały** import.
+- **Przy wgrywaniu do gry** Patcher sprawdza, czy te pozycje pasują do konkretnego tekstu — czyli czy jest ich dokładnie tyle, ile argumentów ma ten tekst w grze. Wiersz, który nie pasuje, jest pomijany i zgłoszony jako ostrzeżenie; reszta pliku wchodzi normalnie.
+
+> **Stan produktu na 26.08.2026:** w TMS nie ma pola do zmiany kolejności argumentów. Tłumacz wpisuje wyłącznie polski tekst, a `args_order` w `polish.txt` jest zawsze przepisane z eksportu. Zmiana szyku argumentów po polsku nie jest więc dziś wykonalna ze strony. To rozbieżność wiki ↔ produkt: artykuł jej nie rozstrzyga, decyzja należy do właściciela.
 
 ## Kolumna 5 — `args_id`
 
-Ta kolumna **nic nie robi**. Eksport wpisuje tu to samo co w `args_order`, a program tylko sprawdza, czy format jest poprawny. Zostawiamy ją bez zmian i nigdy nie edytujemy. (Zaplanowana do usunięcia z formatu — ticket #739.)
+Ta kolumna niczym nie steruje przy wgrywaniu. Eksport wpisuje tu to samo co w `args_order`, a program tylko sprawdza, czy format jest poprawny. Wchodzi za to do skrótu z kolumny 7 (skrót liczy się z tekstu i **obu** kolumn argumentów), więc ręczna zmiana tej kolumny psuje skrót i wywala import. Zostawiamy ją bez zmian i nigdy nie edytujemy. (Zaplanowana do usunięcia z formatu — ticket #739.)
 
 ## Kolumna 6 — `approved` (zatwierdzone)
 
 Flaga: `1` = tłumaczenie zatwierdzone, wolno wgrać do gry; `0` = niezatwierdzone, Patcher pomija taki wiersz.
 
-Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdzać). W TMS tłumaczenie dostaje `1` dopiero po przejściu review.
+Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdzać). W TMS tłumaczenie dostaje `1` dopiero po przejściu review. W drugą stronę ta kolumna nic nie znaczy: przy imporcie `exported.txt` jest ignorowana i żadnych statusów w bazie nie ustawia.
 
 ## Kolumna 7 — `source_digest` (odcisk tekstu źródłowego)
 
-16 znaków (cyfry i litery a–f), np. `3f9a1c0e7b2d4a55`. To skrót („hash”) angielskiego tekstu, z którego powstało tłumaczenie. Ten sam angielski tekst zawsze daje ten sam skrót; zmiana jednej litery daje zupełnie inny.
+16 znaków (cyfry i litery a–f), np. `3f9a1c0e7b2d4a55`. To skrót („hash”) tekstu źródłowego, z którego powstało tłumaczenie — liczony z treści oraz obu kolumn argumentów. Ten sam tekst zawsze daje ten sam skrót; zmiana jednej litery daje zupełnie inny.
 
 **Po co:** SSG co jakiś czas wydaje update gry i część angielskich tekstów się zmienia (np. quest dostaje nowy opis). Nasze polskie tłumaczenie jest wtedy nieaktualne — opisuje coś, czego już w grze nie ma.
 
@@ -98,9 +103,19 @@ Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdza�
 - Zgadza się → angielski się nie zmienił → polski tekst zostaje wgrany.
 - Różni się → SSG zmieniło ten tekst → polski **nie** jest wgrywany, gracz widzi angielski. Lepszy aktualny angielski niż nieaktualny polski.
 
-Patcher pamięta też, co sam ostatnio wpisał do pliku gry (mały plik obok polish.txt), więc własny polski tekst z poprzedniego wgrania nie jest traktowany jak zmiana od SSG.
+Patcher pamięta też, co sam ostatnio wpisał do pliku gry (mały plik obok `polish.txt`), więc własny polski tekst z poprzedniego wgrania nie jest traktowany jak zmiana od SSG.
 
 Tej kolumny nigdy nie edytujemy ręcznie — wylicza ją program.
+
+## Eksport z gry, w której siedzi już nasze tłumaczenie („echo”)
+
+Patcher wgrywa polskie teksty do plików gry. Admin robi kolejny eksport z tej samej, spatchowanej gry — więc część wierszy w `exported.txt` to nie angielski od SSG, tylko **nasz własny polski z poprzedniego wgrania**. To normalny stan, nie awaria.
+
+Import to rozpoznaje. Dla każdego wiersza system zna nie tylko angielski, który ma zapisany, ale i polski, który sam wysłał do gry. Wiersz, którego „źródłem” jest dokładnie nasz aktualny polski tekst, liczy się jako **bez zmian**, a nie jako zmiana angielskiego od SSG. Bez tego po każdym imporcie wszystkie nasze tłumaczenia wyglądałyby na unieważnione, a polski tekst wpisałby się do bazy w miejsce angielskiego. Panel importu pokazuje takie wiersze osobno, na kafelku **„W tym echo patcha”**.
+
+Granica tego mechanizmu: rozpoznaje wyłącznie **aktualny** polski tekst. Jeżeli w grze siedzi polski z poprzedniej wersji tłumaczenia (ktoś je potem poprawił w TMS), import zobaczy zwykłą zmianę źródła i zapisze nasz stary polski jako tekst angielski. To już się zdarzyło — 8 wierszy, ticket #564. Pełne rozwiązanie wymaga historii tłumaczeń (#50, post-MVP).
+
+Obie drogi są dopuszczalne, ale eksport z gry bez naszego patcha jest wolny od całego tego problemu.
 
 ## Dlaczego TMS nie czyta plików gry sam, tylko przez Patchera
 
@@ -124,21 +139,76 @@ To poprawna architektura: program konsolowy na Windows bez problemu rozmawia z s
 2. Admin wgrywa `exported.txt` do TMS.
 3. Tłumacze tłumaczą i zatwierdzają teksty w TMS.
 4. TMS tworzy plik zwrotny **`polish.txt`** — to samo co `exported.txt`, tylko z polskimi tekstami.
-5.  Patcher pobiera go z API TMS (adres endpointu odczytuje z dokumentu wejściowego API, nie ma go wpisanego na sztywno) i wstrzykuje polskie teksty do plików gry, nadpisując oryginał.
+5. Patcher pobiera go z API TMS (adres endpointu odczytuje z dokumentu wejściowego API, nie ma go wpisanego na sztywno) i wstrzykuje polskie teksty do plików gry, nadpisując oryginał.
 
 ## Co musi być prawdą o `exported.txt`
 
-- **Zawiera zawsze wszystkie teksty z gry** — bo LOTRO trzyma wszystkie teksty jednego języka w jednym pliku `.dat`. Jeśli ktoś ręcznie usunie z `exported.txt` choć jeden wiersz, plik nie nadaje się do użytku.
-- **Reprezentuje teksty z jednej, konkretnej wersji gry.** Teoretycznie można by trzymać w archiwum na dysku google kolejne wersje (`exported-49.txt`, `exported-49_1.txt`, …), ale nie ma takiej potrzeby.
+- **Zawiera wszystkie teksty z gry** — bo LOTRO trzyma wszystkie teksty jednego języka w jednym pliku `.dat`, a eksport przechodzi po nich wszystkich. Ręczne usunięcie jednego wiersza **nie** wywali importu: dla systemu tekst, którego w pliku nie ma, po prostu zniknął z gry i zostanie oznaczony jako usunięty (wypada z pracy tłumaczy i z pliku dla graczy). Dlatego tego pliku nie edytujemy ręcznie — nie ma w nim czego „poprawiać”, a każdy brak jest odczytany jako decyzja SSG.
+- **Reprezentuje teksty z jednej, konkretnej wersji gry.** Teoretycznie można by trzymać w archiwum na dysku Google kolejne wersje (`exported-49.txt`, `exported-49_1.txt`, …), ale nie ma takiej potrzeby.
+
+## Co import sprawdza w pliku i kiedy odrzuca całość
+
+Zasada nadrzędna: **wszystko albo nic**. Import zapisuje się jedną transakcją bazodanową. Jeżeli cokolwiek pójdzie nie tak — nawet w ostatnim wierszu 790-tysięcznego pliku — nie zapisuje się nic. Nie ma stanu „wczytało się 70% i tyle zostało”. To świadoma decyzja: stan pośredni byłby nie do odróżnienia od prawdziwej zmiany w grze i nikt nie umiałby go potem rozplątać.
+
+| Co jest nie tak z plikiem | Co robi import |
+|---|---|
+| pusty plik albo same komentarze (`#`) | odrzucony — inaczej wersja gry zostałaby oznaczona jako przetworzona przy zerowej treści |
+| choć jeden wiersz nie do sparsowania | odrzucony cały plik; komunikat zbiera do 100 pierwszych błędów |
+| dwa wiersze o tym samym kluczu (`file_id` + `gossip_id`) | odrzucony |
+| `source_digest` nie zgadza się z treścią wiersza | odrzucony — ktoś edytował tekst ręcznie i nie przeliczył skrótu |
+| plik nie jest poprawnym UTF-8 | odrzucony |
+| plik większy niż 256 MB | odrzucony przez serwer, zanim cokolwiek zostanie sparsowane |
+| import usunąłby więcej niż 20% aktywnych wierszy | wstrzymany (patrz niżej) |
+
+Dlaczego jeden zły wiersz wywala cały plik, skoro resztę dałoby się wczytać: **pominięty wiersz wygląda dokładnie tak samo jak wiersz usunięty z gry.** Import nie ma jak ich rozróżnić. Ucięty plik (przerwany zapis, pełny dysk, zerwane połączenie) unieważniłby wtedy pół katalogu i wyglądałby przy tym na normalną robotę SSG. Patcher przy wgrywaniu jest łagodniejszy — tam zły wiersz jest pomijany z ostrzeżeniem — bo tam pominięcie niczego nie kasuje.
+
+Limit 256 MB to zapas, nie realne ograniczenie: dzisiejszy eksport ma ok. 80 MB i ok. 790 tys. wierszy. Jest ustawieniem serwera, więc da się go podnieść bez zmiany kodu.
+
+### Skąd próg 20%
+
+Próg pilnuje jednego scenariusza: pliku, który nie dopisał się do końca. Taki plik jest formalnie poprawny — po prostu urywa się w połowie — więc żadna z kontroli powyżej go nie złapie, a porównanie odczyta brakującą resztę jako „SSG usunęło pół gry”. Ten sam próg łapie skrajny przypadek pliku z jednym wierszem, który dosłownie znaczyłby „SSG skasowało wszystkie teksty w grze”.
+
+Skalę znamy z pomiaru, nie z sufitu. Między eksportem z 47.1 a eksportem z 47.2 (trzy patche naraz) na 783 487 wierszy ubyło **2 319**, czyli **0,3%**. Próg 20% leży więc ponad sześćdziesiąt razy wyżej niż największe zaobserwowane realne cięcie ze strony SSG. Nie chodzi o to, żeby był „sprawiedliwy” — chodzi o to, żeby nigdy nie zapalił się przy normalnym patchu i zawsze przy uciętym pliku. Jest ustawieniem serwera (domyślnie 20%), więc da się go zmienić bez zmiany kodu.
+
+Obejście: na stronie importu jest checkbox **„Zezwól na masowe usuwanie”**. Zaznaczenie go wyłącza ten jeden próg — wszystkie pozostałe kontrole zostają. Ma go tylko admin, bo importu i tak nie zrobi nikt inny. Legalne przypadki istnieją: kiedyś SSG wytnie z gry duży obszar i wtedy blokada będzie fałszywym alarmem.
+
+Czego dziś **nie** ma: obejście nie zostawia śladu. W bazie nie zapisuje się ani sam import, ani to, że ktoś zaznaczył ten checkbox — w logach zostaje wyłącznie bilans importu. Jeśli ślad ma być, to osobna decyzja i osobny ticket.
+
+## Co admin widzi po imporcie
+
+Sześć liczb i listę uwag:
+
+| Kafelek | Znaczenie |
+|---|---|
+| Dodane | teksty, których wcześniej w systemie nie było (nowy quest pack, nowe przedmioty) |
+| Zmieniony angielski | teksty, którym SSG zmieniło treść źródłową |
+| Unieważnione | podzbiór powyższych: te, które miały już polskie tłumaczenie i trafiły do ponownego sprawdzenia |
+| Usunięte | teksty, których zabrakło w pliku — czyli zniknęły z gry |
+| Bez zmian | reszta, czyli normalnie zdecydowana większość |
+| W tym echo patcha | podzbiór „bez zmian”: wiersze, których źródłem był nasz własny polski tekst (patrz sekcja o echu) |
+
+Uwagi pod spodem informują m.in. o przywróconych wierszach (SSG oddało tekst, który wcześniej zniknął) i o wersjach gry, które ten import oznaczył jako zastąpione.
+
+Czego tam nie ma: liczby wszystkich wierszy w pliku. Sumę można złożyć z „dodane + zmieniony angielski + bez zmian + przywrócone”, ale osobnego licznika „tyle było w `exported.txt`” panel nie pokazuje.
+
+## Czy import od razu zmienia plik dla graczy
+
+Tak, bez niczyjego zatwierdzania. Po udanym imporcie system przelicza gotowy `polish.txt` w tle — kilka sekund po zapisaniu transakcji, a kilka zmian pod rząd łączy się w jedno przeliczenie.
+
+Co się w tym pliku zmienia: wypadają wiersze unieważnione (nowy angielski → status „do ponownego sprawdzenia”) i te usunięte z gry, wracają te, które SSG przywróciło. Nowych tłumaczeń nie przybywa — do pliku trafiają wyłącznie wiersze **zatwierdzone**.
+
+To jest decyzja, a nie efekt uboczny implementacji: plik dla graczy jest budowany z góry i przeliczany po zatwierdzeniu tłumaczenia, po edycji zatwierdzonego wiersza i po przetworzeniu wersji gry (ustalenie właściciela z 11.06.2026). Endpoint pobierania nigdy nie generuje pliku na żądanie — oddaje gotowy plik i jego ETag, żeby setki Patcherów nie liczyły w kółko tego samego.
 
 ## Eksport to wąskie gardło projektu
 
 Skoro eksport wymaga Windowsa z kartą graficzną, potrzebny jest prawdziwy komputer albo dobrze skonfigurowana maszyna wirtualna w chmurze.
 
-- Własny komputer jest prawie darmowy, ale `exported.txt` z nowej wersji gry (np. 50.0.1) trafi do TMS dopiero wtedy, gdy admin ręcznie go wgra - co może potrwać.
+- Własny komputer jest prawie darmowy, ale `exported.txt` z nowej wersji gry (np. 50.0.1) trafi do TMS dopiero wtedy, gdy admin ręcznie go wgra — co może potrwać.
 - Automat (VM lub komputer chodzący 24/7) jest technicznie możliwy, ale to realny, stały koszt.
 
-Ważne: nawet pełny automat przyspiesza tylko **dostarczenie nowego angielskiego** do TMS. Przetłumaczenie i zatwierdzenie zmienionych tekstów i tak zajmuje ludziom czas. Dlatego zawsze będzie okno, w którym gra ma już nowy angielski tekst, a my mamy stare polskie tłumaczenie. Automatyzacja tego problemu z AI nie jest odpowiednia i profesjonalna, ponieważ nie ma gwarancji że AI wpuściłby dobry kontekstowo tekst. Maximum automatyzacji to mogła by być propozycja od AI do zatwierdzenia przez tłumacza, co i tak nie rozwiązuje problemu.
+Ważne: nawet pełny automat przyspiesza tylko **dostarczenie nowego angielskiego** do TMS. Przetłumaczenie i zatwierdzenie zmienionych tekstów i tak zajmuje ludziom czas. Dlatego zawsze będzie okno, w którym gra ma już nowy angielski tekst, a my mamy stare polskie tłumaczenie.
+
+Automatyzacja tego problemu przy pomocy AI nie jest ani sensowna, ani profesjonalna — nie ma gwarancji, że AI wypuści tekst poprawny kontekstowo. Maksimum, na co można pozwolić, to propozycja od AI do zatwierdzenia przez tłumacza, co i tak nie usuwa problemu.
 
 To okno zabezpiecza `source_digest` (ostatnia kolumna). Przykład:
 
@@ -147,10 +217,10 @@ wersja 49.1 (stan przy tłumaczeniu)
 123||321||We go to Mordor         → PL: Idziemy do Mordoru
 
 wersja 49.2 (update od SSG)
-123||321||We won't go to Mordor   → PL: Idziemy do Mordoru   ← polski tekst od teraz kłamie. Jeżeli to opis questa, zblokowałby komuś gameplay doszczętnie.
+123||321||We won't go to Mordor   → PL: Idziemy do Mordoru   ← polski tekst od teraz kłamie. Jeżeli to opis questa, zablokowałby komuś rozgrywkę.
 ```
 
-Skrót angielskiego tekstu w grze już nie zgadza się ze skrótem zapisanym przy tłumaczeniu, więc Patcher nie wgrywa polskiego wiersza. Gracz widzi prawdziwy, aktualny angielski, a nie nieaktualny polski. Gdy tłumacze zaktualizują ten tekst w TMS, nowy `polish.txt` dostanie nowy skrót i polski wróci. Wszystko dzięki braku zgodnosci `source_digest` po aktualizacji tekstu przez SSG.
+Skrót angielskiego tekstu w grze już nie zgadza się ze skrótem zapisanym przy tłumaczeniu, więc Patcher nie wgrywa polskiego wiersza. Gracz widzi prawdziwy, aktualny angielski, a nie nieaktualny polski. Gdy tłumacze zaktualizują ten tekst w TMS, nowy `polish.txt` dostanie nowy skrót i polski wróci.
 
 ## `exported.txt` nie wie, z której wersji gry pochodzi
 
@@ -160,57 +230,55 @@ Przy jednym adminie to nie jest problem. Przy dwóch osobach albo przy nieuwadze
 
 ## Po co w takim razie wersja gry przy imporcie
 
-Technicznie import działa na treści: porównuje przychodzący plik z tym, co jest w bazie, i sam widzi, które teksty są nowe, zmienione, bez zmian, a które zniknęły. Do tego numer wersji nie jest potrzebny. Bezpieczeństwo gracza też od niego nie zależy — to robi `source_digest`.
-Wersja gry robi dwie inne rzeczy:
+Technicznie porównanie działa na treści: import zestawia przychodzący plik z tym, co jest w bazie, i sam widzi, które teksty są nowe, zmienione, bez zmian, a które zniknęły. Do samego porównania numer wersji nie jest potrzebny. Bezpieczeństwo gracza też od niego nie zależy — to robi `source_digest`.
 
-1. **Daje wspólny język.** „Tłumaczenie pokrywa 49.4”, „ten tekst zniknął w 48.1 i wrócił w 49” — bez numeru mamy tylko daty importów, co działa tak samo, ale rozmawia się o tym o wiele gorzej. Porządek w głowie i w komunikacji z
-testerami i graczami.
-2. **Zmusza człowieka do zadania sobie pytania.** Bez wersji założenie „importowany plik jest z najnowszej gry” jest ukryte — nikt go nie wypowiada, więc nikt go nie sprawdza. Z wersją admin musi wybrać z listy, do której wersji
-wgrywa. To moment, w którym ma szansę pomyśleć: „chwila, ten plik robiłem przed patchem”. System nadal nic nie sprawdza, ale wymusza sprawdzenie na człowieku.
+Wersja gry robi trzy inne rzeczy:
 
-Z punktu 2 wynika, dlaczego wersję rejestruje się ręcznie, a nie automatycznie. Ta sama osoba w tym samym momencie: widzi ogłoszenie o 48.2, wpisuje 48.2 i wie, że musi zrobić świeży eksport. Jedna osoba, jeden ciąg czynności. Automat
-rejestrujący wersje sam rozerwałby ten ciąg: 48.2 pojawia się na liście, admin widzi „jest wersja do zrobienia” i wgrywa plik, który ma pod ręką.
+1. **Daje wspólny język.** „Tłumaczenie pokrywa 49.4”, „ten tekst zniknął w 48.1 i wrócił w 49” — bez numeru mamy tylko daty importów, co działa tak samo, ale rozmawia się o tym o wiele gorzej. Porządek w głowie i w komunikacji z testerami i graczami.
+2. **Zmusza człowieka do zadania sobie pytania.** Bez wersji założenie „importowany plik jest z najnowszej gry” jest ukryte — nikt go nie wypowiada, więc nikt go nie sprawdza. Z wersją admin musi wybrać z listy, do której wersji wgrywa. To moment, w którym ma szansę pomyśleć: „chwila, ten plik robiłem przed patchem”. System nadal nic nie sprawdza, ale wymusza sprawdzenie na człowieku.
+3. **Zapisuje się przy każdym tekście.** Każdy wiersz w bazie nosi wersję, w której się pojawił, w której ostatni raz zmienił mu się angielski i w której zniknął z gry. Z tego robi się zdanie „ten tekst zniknął w 48.1”.
+
+Jedyna twarda blokada, jaką numer wersji daje, to odmowa importu do wersji **zastąpionej** (`Superseded`) — czyli takiej, którą świadomie przeskoczyliśmy. Wszystko inne jest checkpointem dla człowieka, nie dowodem.
+
+Z punktu 2 wynika, dlaczego wersję rejestruje się ręcznie, a nie automatycznie. Ta sama osoba w tym samym momencie widzi ogłoszenie o 48.2, wpisuje 48.2 i wie, że musi zrobić świeży eksport. Jedna osoba, jeden ciąg czynności. Automat rejestrujący wersje sam rozerwałby ten ciąg: 48.2 pojawia się na liście, admin widzi „jest wersja do zrobienia” i wgrywa plik, który ma pod ręką.
 
 ## Wersje pominięte
 
-Mamy działającą stronę na 49.1 z udanym importem — 49.1 jest przetworzona. Wychodzi 49.2, a godzinę później 49.3, i nikt nie zdążył zareagować. Robimy eksport z 49.3, rejestrujemy 49.3, importujemy — 49.3 staje się przetworzona, a
-49.2 automatycznie staje się zastąpiona (`Superseded`).
+Mamy działającą stronę na 49.1 z udanym importem — 49.1 jest przetworzona. Wychodzi 49.2, a godzinę później 49.3, i nikt nie zdążył zareagować. Robimy eksport z 49.3, rejestrujemy 49.3, importujemy — 49.3 staje się przetworzona, a 49.2 automatycznie staje się zastąpiona (`Superseded`). Panel importu mówi o tym wprost, w uwagach: „tyle a tyle starszych nieprzetworzonych wersji oznaczono jako zastąpione”.
 
-Nawet gdyby ktoś miał `exported.txt` z 49.2, import do niej nie ma sensu i system go nie przyjmie. Nie da się grać w nieaktualne LOTRO, więc to, co było prawdą dla 49.2, nikogo już nie obchodzi. Interesuje nas wyłącznie tłumaczenie
-dla wersji, w którą ludzie grają.
+Zastępowane są wyłącznie wersje **nieprzetworzone i zarejestrowane wcześniej** niż ta właśnie importowana. Wersja raz przetworzona nigdy nie traci tego statusu.
+
+Nawet gdyby ktoś miał `exported.txt` z 49.2, import do niej nie ma sensu i system go nie przyjmie. Nie da się grać w nieaktualne LOTRO, więc to, co było prawdą dla 49.2, nikogo już nie obchodzi. Interesuje nas wyłącznie tłumaczenie dla wersji, w którą ludzie grają.
 
 ## Ponowny import do wersji przetworzonej
 
-Jest możliwy — import przyjmuje każdą wersję poza zastąpioną. Powód: pomyłka. Ktoś wgrywa przez przypadek stary `exported.txt` (np. z 48, z własnego dysku) do wersji 49.4, która właśnie wyszła. Ponowny import poprawnego pliku do
-tej samej wersji jest wtedy naprawą: diff zobaczy różnicę między starym a nowym angielskim i ustawi teksty tak, jak powinny być.
+Jest możliwy — import przyjmuje każdą wersję poza zastąpioną. Powód: pomyłka. Ktoś wgrywa przez przypadek stary `exported.txt` (np. z 48, z własnego dysku) do wersji 49.4, która właśnie wyszła. Ponowny import poprawnego pliku do tej samej wersji jest wtedy naprawą: porównanie zobaczy różnicę między starym a nowym angielskim i ustawi teksty tak, jak powinny być.
 
-Co nie jest naprawione przez ponowny import: praca, którą ktoś w międzyczasie wykonał na fałszywych danych. Jeśli tłumacz zdążył przetłumaczyć teksty, które fałszywy import „przywrócił” z 48, to po poprawnym imporcie te teksty znów
-znikną albo zostaną unieważnione — praca idzie do kosza. Nie ma tu innej odpowiedzi niż: zauważyć pomyłkę szybko.
+Drugi import nie „dokłada”. To nie jest doładowanie brakujących wierszy do poprzedniego — za każdym razem liczy się cały plik naraz i to on wyznacza stan: czego w nim nie ma, tego nie ma w grze.
 
-Cofanie bazy do stanu sprzed importu (przywracanie z kopii) **nie jest** rozwiązaniem. Cofnęłoby wszystko, co zdarzyło się w międzyczasie — w tym np. usunięcie konta przez użytkownika, do którego ma prawo. Wymazanie z historii
-faktu, że konto zostało usunięte, to problem prawny, nie techniczny.
+Czego ponowny import nie naprawia: pracy, którą ktoś w międzyczasie wykonał na fałszywych danych. Jeśli tłumacz zdążył przetłumaczyć teksty, które fałszywy import „przywrócił” z 48, to po poprawnym imporcie te teksty znów znikną albo zostaną unieważnione — praca idzie do kosza. Nie ma tu innej odpowiedzi niż: zauważyć pomyłkę szybko.
+
+Cofanie bazy do stanu sprzed importu (przywracanie z kopii) **nie jest** rozwiązaniem. Cofnęłoby wszystko, co zdarzyło się w międzyczasie — w tym np. usunięcie konta przez użytkownika, do którego ma prawo. Wymazanie z historii faktu, że konto zostało usunięte, to problem prawny, nie techniczny.
 
 ## Czego nie da się sprawdzić — i dlaczego
 
-Naturalne pytanie: skoro pomyłka „stary plik do nowej wersji” jest realna, to niech `exported.txt` sam niesie numer wersji, a import odmawia, gdy się nie zgadza.                                                                                                                                                                                                            Problem: **nie ma skąd wziąć tego numeru na komputerze gracza.** Sprawdziliśmy to (25.08.2026):
+Naturalne pytanie: skoro pomyłka „stary plik do nowej wersji” jest realna, to niech `exported.txt` sam niesie numer wersji, a import odmawia, gdy się nie zgadza.
+
+Problem: **nie ma skąd wziąć tego numeru na komputerze gracza.** Sprawdziliśmy to (25.08.2026):
 
 - Pliki gry nie zawierają numeru „49.4”. Znane pola wersji w plikach `.dat` to wersja formatu pliku, niezmienne od lat.
-- Launcher gry też go nie zna. Jego „jest aktualizacja” bierze się z porównania stempli poszczególnych plików na dysku ze stemplami na serwerze SSG. Wynik brzmi „te pliki się różnią”, nigdy „masz 49.3, jest 49.4”. Konfiguracja,
-którą launcher pobiera z serwera, ma pole z numerem wersji — ale to numer obrazu instalatora, to samo od ponad roku mimo dziesięciu aktualizacji.
+- Launcher gry też go nie zna. Jego „jest aktualizacja” bierze się z porównania stempli poszczególnych plików na dysku ze stemplami na serwerze SSG. Wynik brzmi „te pliki się różnią”, nigdy „masz 49.3, jest 49.4”. Konfiguracja, którą launcher pobiera z serwera, ma pole z numerem wersji — ale to numer obrazu instalatora, to samo od ponad roku mimo dziesięciu aktualizacji.
 - Gry to nie obchodzi. Numer „49.4” istnieje wyłącznie w ogłoszeniach SSG (release notes). Jest etykietą dla ludzi.
 
 Wniosek: numer wersji zawsze będzie **etykietą przyklejoną przez człowieka**, nie właściwością pliku. Dlatego wersja w systemie jest checkpointem dla człowieka (punkt wyżej), a nie mechanizmem, który coś udowadnia.
 
-Gdybyśmy kiedyś chcieli, żeby plik sam informował, z jakiego stanu gry powstał, to nie za pomocą numeru wersji, tylko przez odcisk zawartości plików gry policzony przy eksporcie (te same stemple, których używa launcher). Taki odcisk jest
-deterministyczny i nie zależy od niczyjej uwagi. Na dziś tego nie ma — jedna osoba z uprawnieniami admina wystarcza, żeby pomyłka była mało prawdopodobna.
+Gdybyśmy kiedyś chcieli, żeby plik sam informował, z jakiego stanu gry powstał, to nie za pomocą numeru wersji, tylko przez odcisk zawartości plików gry policzony przy eksporcie (te same stemple, których używa launcher). Taki odcisk jest deterministyczny i nie zależy od niczyjej uwagi. Na dziś tego nie ma — jedna osoba z uprawnieniami admina wystarcza, żeby pomyłka była mało prawdopodobna.
 
 ## Skąd wiemy, że wyszła nowa wersja
 
-Skoro nie z gry, to z ogłoszenia SSG. SSG publikuje każde „Update X Release Notes” równolegle na swoim forum i jako ogłoszenie na Steamie. Steam udostępnia to jako zwykłe API (JSON, bez logowania, z datami i pełną historią), więc
-to jest nasze źródło; forum zostaje jako zapas.
+Skoro nie z gry, to z ogłoszenia SSG. SSG publikuje każde „Update X Release Notes” równolegle na swoim forum i jako ogłoszenie na Steamie. Steam udostępnia to jako zwykłe API (JSON, bez logowania, z datami i pełną historią), więc to jest nasze źródło; forum zostaje jako zapas.
 
-Docelowo TMS będzie sam sprawdzał to ogłoszenie i wysyłał adminowi maila „wyszło 49.5”. Sam mail nie rejestruje wersji ani nic nie importuje — rejestracja zostaje ręczna, z powodów opisanych wyżej. Mail tylko skraca czas między
-patchem a momentem, w którym admin się o nim dowie.
+Docelowo TMS będzie sam sprawdzał to ogłoszenie i wysyłał adminowi maila „wyszło 49.5”. Sam mail nie rejestruje wersji ani nic nie importuje — rejestracja zostaje ręczna, z powodów opisanych wyżej. Mail tylko skraca czas między patchem a momentem, w którym admin się o nim dowie.
 
 ## Czym grozi opóźniony import — a czym nie
 
@@ -222,69 +290,13 @@ patchem a momentem, w którym admin się o nim dowie.
 - nowych tekstów nie ma w systemie, więc nikt ich nie tłumaczy;
 - plik dla graczy jest pełen wierszy, które Patcher i tak odrzuci.
 
-Import to nie mechanizm bezpieczeństwa. Import to moment, w którym statusy w TMS znów odzwierciedlają rzeczywisty stan i tłumacze siadają do tego, co realnie się zmieniło. Właśnie dlatego statusy tłumaczeń są prawdziwe: nikt nie tłumaczy tego, co
-zostało zaktualizowane, bo po imporcie system to wie.
+Import to nie mechanizm bezpieczeństwa. Import to moment, w którym statusy w TMS znów odzwierciedlają rzeczywisty stan i tłumacze siadają do tego, co realnie się zmieniło. Właśnie dlatego statusy tłumaczeń są prawdziwe: nikt nie tłumaczy tego, co zostało zaktualizowane, bo po imporcie system to wie.
 
-Dwie rzeczy, które napisałem jako plan, a nie jako stan obecny — świadomie: watcher z mailem (to #85, post-MVP) i odcisk zawartości w pliku (nie istnieje, nie ma ticketu). W artykule są oznaczone „docelowo” / „gdybyśmy kiedyś chcieli”, żeby
-tester nie wziął ich za funkcję.
+## Rzeczy opisane jako plan, nie jako stan obecny
 
+Świadomie, żeby tester nie wziął ich za funkcję:
 
-Importuje tylko admin. Więcej jak jedna osoba może wprowadzić zamieszanie w tym temacie, a najlepiej, lecz najdrożej, byłoby to zautowamatyzować. Bottleneck admina jest taki że patch może wyjść a admin tego nie zaimportuje. Automatyzacja by to naprawiła, a potencjalna dedykowana rola importera dla zaufanych użytkowników tylko połowicznie rozwiązuje problem, bo raczej tylko zmniejsza potencjalne okno niedostępności admina. Istnieje ticket na stworzenie powiadomienia mailowego dla administratora o wykryciu nowej wersji z steam api - tam SSG ogłasza publicznie nową wersję najwcześniej. Na dzień dzisiejszy stanem oczekiwanym jest że opieszałość administratora po prostu otwiera 1% szansy na to że SSG zaktualizowało tekst, który gracz w oknie wykryty update -> wgrany exported.txt by przetłumaczył, a on i tak jest do re-przetłumaczenia. 
-
-Na czym faktycznie operuje import?
-W bazie danych w ogóle nie zapisujemy importów. Like serio, wcale. Co najwyżej po logach dałoby się dojść że miał miejsce.
-Załóżmy pustą bazę. Nowiutki postawiony pod prawdziwych użytkowników, czysty prod.
-Mamy wersję 49.1 lotro. Używając patchera ekstrahujemy z gry teksty do pliku "exported.txt". Logujemy się na konto admina, tworzymy wersję gry (GameVersion) "49.1", przechodzimy do zakładki import, i podajemy plik exported i wskazujemy że jest to import wersji "49.1" (innej i tak nie mamy dostepnej w TMS).
-
-Wszystkie teksty zostaną zaimportowane do bazy danych - a właściwie, każdy pojedyńczy tekst, zostanie osobno zapisany jako jedna "Translacja" (Translation w języku wszechobecnym), do bazy danych, do tabeli o nazwie "Translations". Oto jak wygląda ta tabela:
-`Translations`
-FileId|GossipId|TranslationSourceText|TranslationSourceArgsOrder|TranslationSourceArgsId|TranslatedText|PreviousSourceText|Status|IntroducedInVersion|LastSourceChangeInVersion|RemovedInVersion|CreatedAt|UpdatedAt|SubmittedById|ApprovedById
-|--------------|
-
-Jak widać, to informacje każdego wiersza które są zawarte w exported.txt. Po takim imporcie pola TranslatedText, PreviousSourceText, LastSourceChangeInVersion, RemovedInVersion, UpdatedAt, ApprovedById - wszystkie te wymienione są po prostu puste. 
-
-Od tego momentu to co żyło w exported.txt, żyje w naszej bazie danych - i każdy z `Translation` - posiada status `Untranslated`.
-
-Statusy tłumaczenia są następujące:
-
-TranslationStatus
-{
-    Unset,
-    Untranslated,
-    Draft,
-    Approved,
-    NeedsReview
-}
-
-Załóżmy że zewnętrzny tłumacz przetłumaczy trzy opisy questów, i jedną nazwe broni. Cztery translacje będą miały status - Draft.
-
-Admin (w przyszłości pewnie dedykowana rola zatwierdzającego tłumaczenia) - może kliknąć Approve. To zmieni status przetłumaczonej translacji z draft - na approved. 
-
-Jak wiemy, patcher pobiera plik exported.txt w formie polish.txt - czyli pobiera tłumaczenia z bazy.
-Do pliku polish.txt trafiają tłumaczenia TYLKO ze statusem Approved.
-
-Zapobiega to trollom którzy zmienią tłumaczenia w systemie na "JP2". Bez takiego mechanizmu system mógłby mieć problemy. Osobną kwestią jest że wandalizm tłumaczeń na dzień dzisiejszy nie ma żadnej jawnej historii - jest już na to issue.
-
-Załóżmy że lotro wydaje update. Hipotetycznie - I z niewiadomych przyczyn od teraz każdy tekst każdego questa rozpoczyna się teraz od nicku gracza. Lotro zmieniło właśnie jakieś 400 tysięcy tekstów. Jest to wersja gry 49.2. Nasz import tej wersji zauważy przez tzw "Mechanizm diff (inaczej - differ)", że 400k tekstów w naszej bazie danych jest nieaktualne.
-
-Różne scenariusze:
-Translation w bazie nie miał tłumaczenia polskiego. Jego status to był po prostu Untranslated. Nic się nie dzieje - nowy angielski nadpisuje stary angielski - a stary angielski trafia do kolumny `Previous Soruce Text` - tak by pokazać różnicę na gołe oko.
-
-Translation w bazie miał status draft - czyli ktoś go realnie przetłumaczył. Skoro SSG nadpisało tekst bazowy angielski, te tłumaczenie należałoby usunąć, bo jest ono nieaktualne. ALE - jeżeli to opis questa, a SSG jedyne co robi to prefixuje teraz tekst nicknamem, to samo tłumaczenie w teorii jest poprawne i czymś złym byłoby je usuwać w cholere. To byłaby prosta droga do utraty użytkowników. System powinien pokazywać stary angielski, oraz draftowy polski - czyli przyjąć status NeedsReview, i pozwolić poprawić co trzeba, i dać do ponownej weryfikacji admina - czyli przywrócić status draftu. 
-
-Nowy tekst dodany w nowym quest packu lotro - po prostu wlatuje do systemu jako untranslated.
-
-Usunięty tekst w grze - imo powinien zostać zarchiwizowany w systemie. Jeżeli jakimś cudem to był fuckup ze strony SSG, i wróci on w kolejnej wersji gry, to byłoby cumbersome by go usuwać. Minimalnym stanem powinno być przynajmniej przejście usuniętego z exported.txt tekstu do statusu `NeedsReview`.
-
-Admin po imporcie powinien widzieć ile było tłumaczeń w exported.txt, i jaki jest bilans dodanych, nadpisanych, i usuniętych `Translation` w systemie po tej operacji.
-
-Jeżeli jakikolwiek tekst w "exported.txt" jest wadliwy, lub jakimś cudem coś tam poszło jakkolwiek nie tak, calutki import jest odrzucany. Nigdy nie dopuszczamy do stanu pośredniego - nawet jeżeli wadliwy jest ostatni tekst w exported.txt, i system poradzi sobie przy imporcie ze wszystkimi poprzednimi - transakcja bazodanowa nie zostaje zapisana i nic się nie dzieje. Zapewnia to brak syfu i przejrzystość procesu.
-
-Wiem że istnieje bezpiecznik masowego usunięcia, nie mam jednak pojęcia dlaczego to powstało i co to ma zmienić.
-Pusty plik zostanie odrzucony. Taki tylko z nagłówkiem również.
-
-exported.txt z...jednym tekstem, technicznie symbolizowałby że SSG usunęło wszystkie teksty z gry, co jest kompletnie bez sensu. Na obecny stan rzeczy zapewne jest to wykonalny scenariusz. Nie mam pomysłu na ominięcie takiego problemu. W teorii można by założyć bezpieczny próg - przy 700k tekstów w jednym pliku, drop nawet 100k, jest mocno podejrzany, i powinien informować że może lepiej przeczytać release notes od ssg na steamie.
-
-Za duży plik nie powinien mieć miejsca. Dopóki admin tym zarządza, to też byłoby bardzo podejrzane że jakikolwiek update lotro by wprowadził np. nowe 100k tekstów. Major updejty lotro z nowymi obszarami wychodzą co około pół roku. Istnieje jakiś próg, i nie jest raczej konieczne go nawet mocno weryfikować, o ile nie istnieje pole na atak endpointu importu z zewnątrz.
-
-Każdy tekst który staje się - `NeedsReview` - traci pole akceptacji, i nie trafia do polish.txt. User nie widzi takiego tekstu dopóki nie powstanie aktualna zatwierdzona translacja dla danego tekstu dla najnowszej wersji lotro.
+- watcher z mailem o nowej wersji (ticket #85, post-MVP) — oznaczony „docelowo”;
+- odcisk zawartości plików gry w eksporcie (nie istnieje, nie ma ticketu) — oznaczony „gdybyśmy kiedyś chcieli”;
+- ślad po użyciu checkboxa „Zezwól na masowe usuwanie” (nie istnieje) — oznaczony wprost w sekcji o progu 20%;
+- zmiana kolejności argumentów przez tłumacza (rozbieżność wiki ↔ produkt) — oznaczona w sekcji o `args_order`.
