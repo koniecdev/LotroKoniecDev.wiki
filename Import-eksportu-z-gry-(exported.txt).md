@@ -240,3 +240,51 @@ Wszystkie teksty zostaną zaimportowane do bazy danych - a właściwie, każdy p
 `Translations`
 FileId|GossipId|TranslationSourceText|TranslationSourceArgsOrder|TranslationSourceArgsId|TranslatedText|PreviousSourceText|Status|IntroducedInVersion|LastSourceChangeInVersion|RemovedInVersion|CreatedAt|UpdatedAt|SubmittedById|ApprovedById
 |--------------|
+
+Jak widać, to informacje każdego wiersza które są zawarte w exported.txt. Po takim imporcie pola TranslatedText, PreviousSourceText, LastSourceChangeInVersion, RemovedInVersion, UpdatedAt, ApprovedById - wszystkie te wymienione są po prostu puste. 
+
+Od tego momentu to co żyło w exported.txt, żyje w naszej bazie danych - i każdy z `Translation` - posiada status `Untranslated`.
+
+Statusy tłumaczenia są następujące:
+
+TranslationStatus
+{
+    Unset,
+    Untranslated,
+    Draft,
+    Approved,
+    NeedsReview
+}
+
+Załóżmy że zewnętrzny tłumacz przetłumaczy trzy opisy questów, i jedną nazwe broni. Cztery translacje będą miały status - Draft.
+
+Admin (w przyszłości pewnie dedykowana rola zatwierdzającego tłumaczenia) - może kliknąć Approve. To zmieni status przetłumaczonej translacji z draft - na approved. 
+
+Jak wiemy, patcher pobiera plik exported.txt w formie polish.txt - czyli pobiera tłumaczenia z bazy.
+Do pliku polish.txt trafiają tłumaczenia TYLKO ze statusem Approved.
+
+Zapobiega to trollom którzy zmienią tłumaczenia w systemie na "JP2". Bez takiego mechanizmu system mógłby mieć problemy. Osobną kwestią jest że wandalizm tłumaczeń na dzień dzisiejszy nie ma żadnej jawnej historii - jest już na to issue.
+
+Załóżmy że lotro wydaje update. Hipotetycznie - I z niewiadomych przyczyn od teraz każdy tekst każdego questa rozpoczyna się teraz od nicku gracza. Lotro zmieniło właśnie jakieś 400 tysięcy tekstów. Jest to wersja gry 49.2. Nasz import tej wersji zauważy przez tzw "Mechanizm diff (inaczej - differ)", że 400k tekstów w naszej bazie danych jest nieaktualne.
+
+Różne scenariusze:
+Translation w bazie nie miał tłumaczenia polskiego. Jego status to był po prostu Untranslated. Nic się nie dzieje - nowy angielski nadpisuje stary angielski - a stary angielski trafia do kolumny `Previous Soruce Text` - tak by pokazać różnicę na gołe oko.
+
+Translation w bazie miał status draft - czyli ktoś go realnie przetłumaczył. Skoro SSG nadpisało tekst bazowy angielski, te tłumaczenie należałoby usunąć, bo jest ono nieaktualne. ALE - jeżeli to opis questa, a SSG jedyne co robi to prefixuje teraz tekst nicknamem, to samo tłumaczenie w teorii jest poprawne i czymś złym byłoby je usuwać w cholere. To byłaby prosta droga do utraty użytkowników. System powinien pokazywać stary angielski, oraz draftowy polski - czyli przyjąć status NeedsReview, i pozwolić poprawić co trzeba, i dać do ponownej weryfikacji admina - czyli przywrócić status draftu. 
+
+Nowy tekst dodany w nowym quest packu lotro - po prostu wlatuje do systemu jako untranslated.
+
+Usunięty tekst w grze - imo powinien zostać zarchiwizowany w systemie. Jeżeli jakimś cudem to był fuckup ze strony SSG, i wróci on w kolejnej wersji gry, to byłoby cumbersome by go usuwać. Minimalnym stanem powinno być przynajmniej przejście usuniętego z exported.txt tekstu do statusu `NeedsReview`.
+
+Admin po imporcie powinien widzieć ile było tłumaczeń w exported.txt, i jaki jest bilans dodanych, nadpisanych, i usuniętych `Translation` w systemie po tej operacji.
+
+Jeżeli jakikolwiek tekst w "exported.txt" jest wadliwy, lub jakimś cudem coś tam poszło jakkolwiek nie tak, calutki import jest odrzucany. Nigdy nie dopuszczamy do stanu pośredniego - nawet jeżeli wadliwy jest ostatni tekst w exported.txt, i system poradzi sobie przy imporcie ze wszystkimi poprzednimi - transakcja bazodanowa nie zostaje zapisana i nic się nie dzieje. Zapewnia to brak syfu i przejrzystość procesu.
+
+Wiem że istnieje bezpiecznik masowego usunięcia, nie mam jednak pojęcia dlaczego to powstało i co to ma zmienić.
+Pusty plik zostanie odrzucony. Taki tylko z nagłówkiem również.
+
+exported.txt z...jednym tekstem, technicznie symbolizowałby że SSG usunęło wszystkie teksty z gry, co jest kompletnie bez sensu. Na obecny stan rzeczy zapewne jest to wykonalny scenariusz. Nie mam pomysłu na ominięcie takiego problemu. W teorii można by założyć bezpieczny próg - przy 700k tekstów w jednym pliku, drop nawet 100k, jest mocno podejrzany, i powinien informować że może lepiej przeczytać release notes od ssg na steamie.
+
+Za duży plik nie powinien mieć miejsca. Dopóki admin tym zarządza, to też byłoby bardzo podejrzane że jakikolwiek update lotro by wprowadził np. nowe 100k tekstów. Major updejty lotro z nowymi obszarami wychodzą co około pół roku. Istnieje jakiś próg, i nie jest raczej konieczne go nawet mocno weryfikować, o ile nie istnieje pole na atak endpointu importu z zewnątrz.
+
+Każdy tekst który staje się - `NeedsReview` - traci pole akceptacji, i nie trafia do polish.txt. User nie widzi takiego tekstu dopóki nie powstanie aktualna zatwierdzona translacja dla danego tekstu dla najnowszej wersji lotro.
