@@ -160,6 +160,8 @@ Kosztem jest wąskie gardło: patch wychodzi, a admin akurat nie zagląda tu prz
 
 Skutek opieszałości jest policzony niżej, w „Czym grozi opóźniony import”: gracz nie traci nic, traci tłumacz, który w tym oknie przetłumaczy tekst zmieniony przez SSG — i tak będzie do zrobienia drugi raz.
 
+Ile to trwa: import pełnego katalogu idzie w minuty, nie w sekundy — plik ma ok. 790 tys. wierszy i jest czytany dwa razy. Serwer nie przerywa go po żadnym limicie czasu, więc strona długo nie odpowiada. To nie jest zawieszenie i nie ma sensu klikać drugi raz.
+
 ## Co import sprawdza w pliku i kiedy odrzuca całość
 
 Zasada nadrzędna: **wszystko albo nic**. Import zapisuje się jedną transakcją bazodanową. Jeżeli cokolwiek pójdzie nie tak — nawet w ostatnim wierszu 790-tysięcznego pliku — nie zapisuje się nic. Nie ma stanu „wczytało się 70% i tyle zostało”. To świadoma decyzja: stan pośredni byłby nie do odróżnienia od prawdziwej zmiany w grze i nikt nie umiałby go potem rozplątać.
