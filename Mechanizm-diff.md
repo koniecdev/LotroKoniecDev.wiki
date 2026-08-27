@@ -1,6 +1,6 @@
 # Mechanizm diff
 
-Co system robi z tekstami w momencie importu: porównuje wgrany `exported.txt` z tym, co ma w bazie, i każdemu tekstowi przypisuje jeden z kilku losów. Sam plik i to, kiedy import w ogóle się nie uda, opisuje [Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt)).
+Co system robi z tekstami w momencie importu: porównuje wgrany `exported.txt` z tym, co ma w bazie, i każdemu tekstowi przypisuje jeden z kilku losów. Sam plik opisuje [Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt)), a to, kiedy import w ogóle się nie uda — [Import exported.txt do TMS](Import-do-TMS).
 
 ## Gdzie mieszkają teksty
 

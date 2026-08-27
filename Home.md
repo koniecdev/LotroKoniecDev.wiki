@@ -8,6 +8,8 @@ Zanim zapytasz o cokolwiek związanego z przebiegiem testów — sprawdź tam. J
 
 ## Jak działa produkt
 
-- **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))** — plik z tekstami gry: format wiersza, po co jest eksport, co import z niego sprawdza i kiedy odrzuca całość.
+- **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))** — plik z tekstami gry: po co jest eksport i co znaczy każda kolumna wiersza.
+- **[Import exported.txt do TMS](Import-do-TMS)** — kto importuje, co import sprawdza, kiedy odrzuca cały plik i co widać po imporcie.
 - **[Mechanizm diff](Mechanizm-diff)** — co import robi z tekstami: statusy tłumaczenia i los tekstu nowego, zmienionego, usuniętego i przywróconego.
 - **[Wersja gry — GameVersion](Wersja-gry-‐-GameVersion)** — numeracja wersji LOTRO, statusy wersji i reguły, które z nich przyjmują import.
+- **[Opóźniony import](Opóźniony-import)** — dlaczego eksport jest wąskim gardłem i co kosztuje zwłoka.

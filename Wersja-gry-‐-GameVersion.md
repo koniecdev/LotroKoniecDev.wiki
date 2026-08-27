@@ -58,3 +58,57 @@ Kilka rzeczy, na które można się nadziać:
 - Wersje `Unprocessed` i `Superseded` można usunąć.
 - Numer wersji może mieć maksymalnie 12 znaków.
 - Zera z przodu też są wycinane: wpisane `047` zapisze się jako `47`.
+## `exported.txt` nie wie, z której wersji gry pochodzi
+
+Plik nie zawiera żadnej informacji o wersji gry. Mając dwa pliki `exported.txt` z różnych wersji, nie da się z nich samych wywnioskować, który jest nowszy. Odpowiedzialność za wiedzę „to jest eksport z 49.4” spoczywa na osobie, która go robi i importuje.
+
+Przy jednym adminie to nie jest problem. Przy dwóch osobach albo przy nieuwadze da się wgrać eksport z 48.1 do wersji 48.2 — system tego nie zauważy, bo nie ma czego porównać. Więcej o tym niżej, w „Czego nie da się sprawdzić”.
+
+## Po co wersja gry przy imporcie
+
+Technicznie porównanie działa na treści: import zestawia przychodzący plik z tym, co jest w bazie, i sam widzi, które teksty są nowe, zmienione, bez zmian, a które zniknęły. Do samego porównania numer wersji nie jest potrzebny. Bezpieczeństwo gracza też od niego nie zależy — to robi `source_digest`.
+
+Wersja gry robi trzy inne rzeczy:
+
+1. **Daje wspólny język.** „Tłumaczenie pokrywa 49.4”, „ten tekst zniknął w 48.1 i wrócił w 49” — bez numeru mamy tylko daty importów, co działa tak samo, ale rozmawia się o tym o wiele gorzej. Porządek w głowie i w komunikacji z testerami i graczami.
+2. **Zmusza człowieka do zadania sobie pytania.** Bez wersji założenie „importowany plik jest z najnowszej gry” jest ukryte — nikt go nie wypowiada, więc nikt go nie sprawdza. Z wersją admin musi wybrać z listy, do której wersji wgrywa. To moment, w którym ma szansę pomyśleć: „chwila, ten plik robiłem przed patchem”. System nadal nic nie sprawdza, ale wymusza sprawdzenie na człowieku.
+3. **Zapisuje się przy każdym tekście.** Każdy wiersz w bazie nosi wersję, w której się pojawił, w której ostatni raz zmienił mu się angielski i w której zniknął z gry. Z tego robi się zdanie „ten tekst zniknął w 48.1”.
+
+Jedyna twarda blokada, jaką numer wersji daje, to odmowa importu do wersji **zastąpionej** (`Superseded`) — czyli takiej, którą świadomie przeskoczyliśmy. Wszystko inne jest checkpointem dla człowieka, nie dowodem.
+
+Z punktu 2 wynika, dlaczego wersję rejestruje się ręcznie, a nie automatycznie. Ta sama osoba w tym samym momencie widzi ogłoszenie o 48.2, wpisuje 48.2 i wie, że musi zrobić świeży eksport. Jedna osoba, jeden ciąg czynności. Automat rejestrujący wersje sam rozerwałby ten ciąg: 48.2 pojawia się na liście, admin widzi „jest wersja do zrobienia” i wgrywa plik, który ma pod ręką.
+
+## Wersje pominięte przy imporcie
+
+Mamy działającą stronę na 49.1 z udanym importem — 49.1 jest przetworzona. Wychodzi 49.2, a godzinę później 49.3, i nikt nie zdążył zareagować. Robimy eksport z 49.3, rejestrujemy 49.3, importujemy — 49.3 staje się przetworzona, a 49.2 automatycznie staje się zastąpiona (`Superseded`). Panel importu mówi o tym wprost, w uwagach: „tyle a tyle starszych nieprzetworzonych wersji oznaczono jako zastąpione”.
+
+Zastępowane są wyłącznie wersje **nieprzetworzone i zarejestrowane wcześniej** niż ta właśnie importowana.
+
+Nawet gdyby ktoś miał `exported.txt` z 49.2, import do niej nie ma sensu i system go nie przyjmie. Nie da się grać w nieaktualne LOTRO, więc to, co było prawdą dla 49.2, nikogo już nie obchodzi. Interesuje nas wyłącznie tłumaczenie dla wersji, w którą ludzie grają.
+
+## Czego nie da się sprawdzić — i dlaczego
+
+Naturalne pytanie: skoro pomyłka „stary plik do nowej wersji” jest realna, to niech `exported.txt` sam niesie numer wersji, a import odmawia, gdy się nie zgadza.
+
+Problem: **nie ma skąd wziąć tego numeru na komputerze gracza.** Sprawdziliśmy to (25.08.2026):
+
+- Pliki gry nie zawierają numeru „49.4”. Znane pola wersji w plikach `.dat` to wersja formatu pliku, niezmienne od lat.
+- Launcher gry też go nie zna. Jego „jest aktualizacja” bierze się z porównania stempli poszczególnych plików na dysku ze stemplami na serwerze SSG. Wynik brzmi „te pliki się różnią”, nigdy „masz 49.3, jest 49.4”. Konfiguracja, którą launcher pobiera z serwera, ma pole z numerem wersji — ale to numer obrazu instalatora, to samo od ponad roku mimo dziesięciu aktualizacji.
+- Gry to nie obchodzi. Numer „49.4” istnieje wyłącznie w ogłoszeniach SSG (release notes). Jest etykietą dla ludzi.
+
+Wniosek: numer wersji zawsze będzie **etykietą przyklejoną przez człowieka**, nie właściwością pliku. Dlatego wersja w systemie jest checkpointem dla człowieka (punkt wyżej), a nie mechanizmem, który coś udowadnia.
+
+Gdybyśmy kiedyś chcieli, żeby plik sam informował, z jakiego stanu gry powstał, to nie za pomocą numeru wersji, tylko przez odcisk zawartości plików gry policzony przy eksporcie (te same stemple, których używa launcher). Taki odcisk jest deterministyczny i nie zależy od niczyjej uwagi. Na dziś tego nie ma — jedna osoba z uprawnieniami admina wystarcza, żeby pomyłka była mało prawdopodobna.
+
+## Skąd wiemy, że wyszła nowa wersja
+
+Skoro nie z gry, to z ogłoszenia SSG. SSG publikuje każde „Update X Release Notes” równolegle na swoim forum i jako ogłoszenie na Steamie. Steam udostępnia to jako zwykłe API (JSON, bez logowania, z datami i pełną historią), więc to jest nasze źródło; forum zostaje jako zapas.
+
+Docelowo TMS będzie sam sprawdzał to ogłoszenie i wysyłał adminowi maila „wyszło 49.5”. Sam mail nie rejestruje wersji ani nic nie importuje — rejestracja zostaje ręczna, z powodów opisanych wyżej. Mail tylko skraca czas między patchem a momentem, w którym admin się o nim dowie.
+
+## Powiązane artykuły
+
+- **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))** — plik z tekstami gry i znaczenie jego kolumn.
+- **[Import exported.txt do TMS](Import-do-TMS)** — co import sprawdza i kiedy odrzuca cały plik.
+- **[Mechanizm diff](Mechanizm-diff)** — los pojedynczego tekstu po imporcie.
+- **[Opóźniony import](Opóźniony-import)** — co kosztuje zwłoka między patchem SSG a wgraniem pliku.
