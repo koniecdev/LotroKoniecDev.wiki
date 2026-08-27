@@ -188,6 +188,8 @@ Skalę znamy z pomiaru, nie z sufitu. Między eksportem z 47.1 a eksportem z 47.
 
 Obejście: na stronie importu jest checkbox **„Zezwól na masowe usuwanie”**. Zaznaczenie go wyłącza ten jeden próg — wszystkie pozostałe kontrole zostają. Ma go tylko admin, bo importu i tak nie zrobi nikt inny. Legalne przypadki istnieją: kiedyś SSG wytnie z gry duży obszar i wtedy blokada będzie fałszywym alarmem.
 
+Próg liczy się **przy każdym imporcie osobno**, względem tego, co aktualnie jest w bazie — nie jest limitem na miesiąc ani na wersję. Znaczy to, że dziesięć importów po 19% ubytku przejdzie bez mrugnięcia i zostawi w systemie ok. 12% tekstów. To nie jest realny scenariusz (import robi jedna osoba, świadomie, z pliku, który sama wygenerowała), ale warto wiedzieć, że próg jest czujnikiem pojedynczego wypadku, a nie budżetem na kasowanie. Nic przy tym nie ginie na stałe: usunięte wiersze zostają w bazie, więc jeden poprawny `exported.txt` przywraca je wszystkie razem ze statusami.
+
 Czego dziś **nie** ma: obejście nie zostawia śladu. W bazie nie zapisuje się ani sam import, ani to, że ktoś zaznaczył ten checkbox — w logach zostaje wyłącznie bilans importu. Jeśli ślad ma być, to osobna decyzja i osobny ticket.
 
 ## Co admin widzi po imporcie
@@ -319,6 +321,6 @@ Import to nie mechanizm bezpieczeństwa. Import to moment, w którym statusy w T
 - ślad po użyciu checkboxa „Zezwól na masowe usuwanie” (nie istnieje) — oznaczony wprost w sekcji o progu 20%;
 - zmiana kolejności argumentów przez tłumacza (rozbieżność wiki ↔ produkt) — oznaczona w sekcji o `args_order`.
 
-## Notatki robocze do artykułu o mechanizmie diff
+## Mechanizm diff — osobny artykuł
 
-Szczegóły samego porównania — tabela `Translations`, statusy tłumaczenia i to, co dzieje się z tekstem nowym, zmienionym, niezmienionym oraz usuniętym — należą do osobnego artykułu „Mechanizm diff”. Szkic tych notatek jest w historii tej strony (rewizja z 26.08.2026, sprzed tej poprawki). Nie zostaje w treści, bo część zapisanych tam założeń nie zgadza się z tym, co produkt robi dzisiaj, a tester czyta tę stronę jak stan faktyczny.
+Szczegóły samego porównania — tabela `Translations`, statusy tłumaczenia i to, co dzieje się z tekstem nowym, zmienionym, niezmienionym oraz usuniętym — opisuje osobny artykuł: **[Mechanizm diff](Mechanizm-diff)**. Szkic notatek, z którego powstał, jest w historii tej strony (rewizja z 26.08.2026, sprzed poprawki) — nie zostaje w treści, bo część zapisanych tam założeń nie zgadza się z tym, co produkt robi dzisiaj, a tester czyta tę stronę jak stan faktyczny.

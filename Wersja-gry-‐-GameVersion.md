@@ -46,7 +46,7 @@ W przykładowej tabelce wyżej: `48` nam uciekła (wyszło `48.1`, zanim się za
 
 Koncept jest prosty: jak przetłumaczymy zdanie "we go to mordor" - "idziemy do mordoru" podczas aktualnej wersji lotro 48, to twórcy gry mogą wypuścić patch 48.1, i zastąpią oryginalny "we go to mordor" - na "we will go to mordor". Zmienia to całkowicie sens zdania. Jeżeli zostawilibyśmy poprzedni polski tekst, wprowadzilibyśmy gracza w błąd, bądź w sytuacje gdy tekst kłamał mu o tym co ma zrobić, co zabija sens projektu.
 
-Dlatego unieważniamy tłumaczenia dla nowych wersji gry, jeżeli tekst źródłowy angielski się zmienił (spokojnie, mamy to zautomatyzowane, do przeczytania na podstronie wiki "Mechanizm diff").
+Dlatego unieważniamy tłumaczenia dla nowych wersji gry, jeżeli tekst źródłowy angielski się zmienił (spokojnie, mamy to zautomatyzowane, do przeczytania w artykule [Mechanizm diff](Mechanizm-diff)).
 
 ## Co to znaczy w praktyce
 
