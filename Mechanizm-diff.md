@@ -53,6 +53,8 @@ Angielski w bazie zostaje nadpisany nowym i dostaje stempel `LastSourceChangeInV
 - **Był `Wersja robocza` albo `Zatwierdzone`** — status leci na `Do ponownego sprawdzenia`, a stary angielski ląduje w `PreviousSourceText`. Tłumaczenia **nie kasujemy**: bardzo często nadal jest w większości dobre (SSG dopisało jedno zdanie albo przestawiło szyk) i wyrzucenie go byłoby marnowaniem cudzej pracy.
 - **Był już `Do ponownego sprawdzenia`** — status zostaje, a `PreviousSourceText` **nie** jest nadpisywany. Celowo: tłumacz ma dalej widzieć ten angielski, pod który pisał swój tekst, a nie wersję pośrednią, której nigdy nie widział.
 
+**Zmiana jest zerojedynkowa.** Porównujemy skróty, więc jeden przecinek waży tyle samo co przepisany akapit: wiersz idzie do „Do ponownego sprawdzenia” i **wypada z `polish.txt`, dopóki ktoś go ponownie nie zatwierdzi**. System nie ma jak ocenić, czy zmiana jest kosmetyczna — od tego jest recenzent, który w takim wypadku klika „Zatwierdź” bez żadnej edycji i tłumaczenie wraca do gry tego samego dnia. Nic nie jest kasowane, ale nic też nie wraca samo.
+
 ### Tekst, który zniknął z gry
 
 Dostaje `RemovedInVersion` i tyle. **Status zostaje nietknięty, wiersz nie jest kasowany.** Znika za to z listy tłumaczeń, ze statystyk postępu i z `polish.txt`.

@@ -158,7 +158,7 @@ Kosztem jest wąskie gardło: patch wychodzi, a admin akurat nie zagląda tu prz
 - **dedykowana rola „importera”** dla zaufanych osób — rozwiązuje sprawę tylko połowicznie: skraca okno niedostępności, ale mnoży ryzyko pomyłki opisane wyżej;
 - **mail o nowej wersji** (ticket #85) — nie skraca samej roboty, tylko czas, po którym admin się o patchu dowie.
 
-Skutek opieszałości jest policzony niżej, w „Czym grozi opóźniony import”: gracz nie traci nic, traci tłumacz, który w tym oknie przetłumaczy tekst zmieniony przez SSG — i tak będzie do zrobienia drugi raz.
+Skutek opieszałości jest policzony niżej, w „Czym grozi opóźniony import”: gracz nie traci nic, a tłumacz nie traci nic bezpowrotnie — jego tekst czeka po imporcie na spojrzenie recenzenta, czasem na jedno kliknięcie.
 
 Ile to trwa: import pełnego katalogu idzie w minuty, nie w sekundy — plik ma ok. 790 tys. wierszy i jest czytany dwa razy. Serwer nie przerywa go po żadnym limicie czasu, więc strona długo nie odpowiada. To nie jest zawieszenie i nie ma sensu klikać drugi raz.
 
@@ -276,7 +276,7 @@ Jest możliwy — import przyjmuje każdą wersję poza zastąpioną. Powód: po
 
 Drugi import nie „dokłada”. To nie jest doładowanie brakujących wierszy do poprzedniego — za każdym razem liczy się cały plik naraz i to on wyznacza stan: czego w nim nie ma, tego nie ma w grze.
 
-Czego ponowny import nie naprawia: pracy, którą ktoś w międzyczasie wykonał na fałszywych danych. Jeśli tłumacz zdążył przetłumaczyć teksty, które fałszywy import „przywrócił” z 48, to po poprawnym imporcie te teksty znów znikną albo zostaną unieważnione — praca idzie do kosza. Nie ma tu innej odpowiedzi niż: zauważyć pomyłkę szybko.
+Czego ponowny import nie naprawia: pracy, którą ktoś w międzyczasie wykonał na fałszywych danych. Skasowana nie zostanie — po poprawnym imporcie takie tłumaczenia albo trafią do „Do ponownego sprawdzenia” (bo angielski wraca do prawdziwej postaci), albo znikną razem z tekstami, których w grze nie ma i które fałszywy import na chwilę wskrzesił. Tak czy inaczej ktoś tłumaczył pod angielski, którego w grze nie było, i trzeba to obejrzeć jeszcze raz. Nie ma tu innej odpowiedzi niż: zauważyć pomyłkę szybko.
 
 Cofanie bazy do stanu sprzed importu (przywracanie z kopii) **nie jest** rozwiązaniem. Cofnęłoby wszystko, co zdarzyło się w międzyczasie — w tym np. usunięcie konta przez użytkownika, do którego ma prawo. Wymazanie z historii faktu, że konto zostało usunięte, to problem prawny, nie techniczny.
 
@@ -304,11 +304,18 @@ Docelowo TMS będzie sam sprawdzał to ogłoszenie i wysyłał adminowi maila �
 
 **Graczowi — niczym.** Dzięki `source_digest` tekst, którego angielski się zmienił, nie zostaje wgrany. Gracz widzi aktualny angielski, niezależnie od tego, czy admin coś zrobił.
 
-**Tłumaczom — zmarnowaną pracą.** Do czasu importu TMS nie wie, że wyszła nowa wersja, więc:
+**Tłumaczom — pracą do obejrzenia drugi raz.** Do czasu importu TMS nie wie, że wyszła nowa wersja, więc:
 
-- tłumacz może dalej tłumaczyć i zatwierdzać teksty, których angielski już nie istnieje w tej postaci — praca do kosza;
+- tłumacz tłumaczy i zatwierdza teksty, których angielski w grze wygląda już inaczej;
 - nowych tekstów nie ma w systemie, więc nikt ich nie tłumaczy;
 - plik dla graczy jest pełen wierszy, które Patcher i tak odrzuci.
+
+**Nic z tej pracy nie jest kasowane.** Po imporcie taki wiersz dostaje status „Do ponownego sprawdzenia”, polski tekst zostaje na miejscu, a obok niego pojawia się angielski, pod który był pisany. Ile z tej pracy naprawdę przepadło, zależy wyłącznie od tego, co zrobiło SSG:
+
+- przecinek, literówka, dopisany na początku nick gracza — tłumaczenie jest nadal dobre, recenzent zatwierdza je bez jednej zmiany i wraca do gry;
+- przepisane zdanie — trzeba je poprawić, ale startuje się z gotowego tekstu, nie z pustego pola.
+
+Cena, którą płacimy zawsze, jest inna: dopóki ktoś tego wiersza nie zatwierdzi ponownie, wypada on z pliku dla graczy i gracz widzi angielski — nawet jeśli poszło o jeden przecinek. To świadomy koszt `source_digest`: system nie ma jak ocenić, czy zmiana angielskiego jest kosmetyczna. Od tej oceny jest człowiek. Szczegóły w [Mechanizmie diff](Mechanizm-diff).
 
 Import to nie mechanizm bezpieczeństwa. Import to moment, w którym statusy w TMS znów odzwierciedlają rzeczywisty stan i tłumacze siadają do tego, co realnie się zmieniło. Właśnie dlatego statusy tłumaczeń są prawdziwe: nikt nie tłumaczy tego, co zostało zaktualizowane, bo po imporcie system to wie.
 
