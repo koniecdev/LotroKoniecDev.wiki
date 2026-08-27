@@ -19,8 +19,8 @@ Asystent bez tej strony zgaduje — i zgaduje źle. Podpowie „sprawdź zakład
 | Nazwa | Co to jest | Kto to tworzy |
 |---|---|---|
 | **Ticket QA** | Zgłoszenie na GitHubie z etykietą `qa`, tytuł `QA-FE-nn: ...`. To Twoje zadanie. Zawiera scenariusze do wykonania. | właściciel |
-| **Scenariusz** (`S01`, `S02`…) | Jeden obszar do przetestowania, np. „Zmiana adresu e-mail”. Ma swoją nazwę i kilka kroków. | właściciel |
-| **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok w scenariuszu. To najmniejsza rzecz, która może dostać status. | właściciel |
+| **Scenariusz** (`S01`, `S02`…) | Jeden obszar do przetestowania, np. „Zmiana adresu e-mail”. Grupuje kilka kroków. **Nieobowiązkowy** — krótki ticket bywa samą listą kroków, bez podziału na scenariusze. | właściciel |
+| **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok. To najmniejsza rzecz, która może dostać status. Numer jest unikalny w całym tickecie i nie zmienia się, gdy ticket zostanie poprawiony — patrz [sekcja 5](#5-arkusz-testowy). | właściciel |
 | **AC** (*Acceptance criteria*, „Kryteria akceptacji”) | Sekcja na **dole** ticketu. Podsumowanie: co musi być prawdą, żeby cały ticket uznać za zaliczony. To **nie** jest lista kroków do wykonania — zaznaczasz ją dopiero przy zamykaniu. | właściciel |
 | **Arkusz testowy** | Twój arkusz Google z przebiegiem testów. Jeden arkusz = jeden ticket QA. | **tester** |
 | **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `type-bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
@@ -147,8 +147,8 @@ Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezult
 
 | Kolumna | Co wpisujesz | Uwagi |
 |---|---|---|
-| **Test ID** | `QA-FE-24-S03-TC06` | Numer ticketu + scenariusz + krok. Ten sam ciąg trafia potem do tytułu buga. |
-| **Scenariusz** | `S03 — Zmiana adresu e-mail` | Przepisz z ticketu. |
+| **Test ID** | `QA-FE-24-TC06` | Numer ticketu + id kroku, **przepisane z ticketu**. Ten sam ciąg trafia potem do tytułu buga. |
+| **Scenariusz** | `S03 — Zmiana adresu e-mail` | Przepisz z ticketu. Gdy ticket nie grupuje kroków, wpisz krótko, czego krok dotyczy. |
 | **Warunki wstępne** | `Zalogowany, dostęp do dwóch skrzynek` | Co musi być prawdą, zanim zaczniesz krok. |
 | **Kroki** | Przepisz treść `TC06` z ticketu. | Skracaj sensownie, nie zmieniaj znaczenia. |
 | **Oczekiwany rezultat** | To, czego ticket wymaga. | Jedno zdanie. |
@@ -159,11 +159,23 @@ Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezult
 | **Bug** | `#719` | Numer zgłoszenia, które założyłeś dla tego `FAILED`. |
 | **Uwagi** | `(owner-assisted) — pominięte` | Obowiązkowe przy `NOT RUN` — wpisz powód. Poza tym miejsce na krótkie notatki. |
 
+**`Test ID` przepisujesz z ticketu — nie wymyślasz go sam.** Każdy checkbox w tickecie zaczyna się
+od swojego id (`TC01`, `TC02`, …). Do arkusza wpisujesz numer ticketu i to id: `QA-FE-24-TC06`.
+
+- **Id należy do kroku, a nie do jego miejsca na liście.** Numery nie zmieniają się, gdy ticket
+  zostanie poprawiony: skasowany krok zostawia dziurę, a nowy dostaje pierwszy wolny numer. Dzięki
+  temu `QA-FE-24-TC06` w tytule buga wskazuje ten sam krok także za miesiąc.
+- **Nazwa scenariusza (`S01 — …`) nie wchodzi do `Test ID`.** Część ticketów grupuje kroki
+  nagłówkami `### S01 — nazwa`, część nie. Grupa idzie do kolumny `Scenariusz`, a id zostaje jedno
+  i zawsze wygląda tak samo: `QA-FE-nn-TCkk`.
+- **Ticket bez id** (napisany, zanim ta zasada powstała): numerujesz po kolei — `TC01` to pierwszy
+  checkbox — i **piszesz o tym w komentarzu startowym**, żeby było wiadomo, skąd wzięły się numery.
+
 Przykład wypełnionego wiersza:
 
 | Test ID | Scenariusz | Status | Rzeczywisty rezultat | Środowisko | Bug |
 |---|---|---|---|---|---|
-| `QA-FE-24-S03-TC06` | S03 — Zmiana e-maila | `FAILED` | Adres zmienił się poprawnie, ale komunikat „Adres e-mail Twojego konta został zmieniony” jest w czerwonej ramce. Sesja nie została zamknięta. | Firefox 154 / Windows 11 | #719 |
+| `QA-FE-24-TC06` | S03 — Zmiana e-maila | `FAILED` | Adres zmienił się poprawnie, ale komunikat „Adres e-mail Twojego konta został zmieniony” jest w czerwonej ramce. Sesja nie została zamknięta. | Firefox 154 / Windows 11 | #719 |
 
 ### Dowód — kiedy jest obowiązkowy
 
@@ -251,7 +263,7 @@ Którykolwiek warunek niespełniony — zostawiasz otwarty.
 
 ### Zamkniętych ticketów QA nie otwieramy ponownie
 
-Aplikacja idzie do przodu, więc stary ticket po miesiącu jest już nieaktualny. Kolejne sprawdzenie to **nowy, świeży ticket QA**, a nie wznowiony stary. Retest pojedynczej poprawki to zaś warunek w tickecie buga („powtórzyć `QA-FE-24-S03-TC06`”) — tam go szukaj.
+Aplikacja idzie do przodu, więc stary ticket po miesiącu jest już nieaktualny. Kolejne sprawdzenie to **nowy, świeży ticket QA**, a nie wznowiony stary. Retest pojedynczej poprawki to zaś warunek w tickecie buga („powtórzyć `QA-FE-24-TC06`”) — tam go szukaj.
 
 ---
 
@@ -260,6 +272,9 @@ Aplikacja idzie do przodu, więc stary ticket po miesiącu jest już nieaktualny
 Komentarze na GitHubie piszesz **po angielsku** — tak jak zgłoszenia błędów i wszystko inne w
 repozytorium. Komunikaty z aplikacji cytujesz **po polsku, 1:1, dokładnie tak, jak są na ekranie**
 (ta sama zasada co przy [zgłaszaniu błędu](#8-zgłaszanie-błędu)).
+
+**Id kroku cytujesz 1:1 z ticketu** — tak samo w komentarzu, jak w tytule buga. Nie skracasz go
+i nie przenumerowujesz pod swój arkusz: to jest ten ciąg, po którym właściciel odnajdzie krok.
 
 W tickecie QA piszesz dokładnie trzy rodzaje komentarzy.
 
@@ -281,8 +296,8 @@ Result: 16 PASSED / 2 FAILED / 0 BLOCKED / 0 NOT RUN — pass rate 89%
 Environment: Firefox 154 (Win 11), iPhone 17 / Safari
 
 Failed:
-- S03-TC06 → #719
-- S03-TC07 → #686 (same session issue)
+- TC06 → #719
+- TC07 → #686 (same session issue)
 
 Blocked: none
 ```
@@ -304,7 +319,7 @@ Blocked: none
 
 ### Kształt zgłoszenia
 
-- **Tytuł:** `BUG: QA-FE-24-S03-TC06 — Success message after e-mail change is red instead of green`
+- **Tytuł:** `BUG: QA-FE-24-TC06 — Success message after e-mail change is red instead of green`
 - **Etykiety:** `type-bug` + priorytet (`priority-critical` / `priority-high` / `priority-medium` / `priority-low`)
 - **Język:** angielski. Komunikaty z aplikacji cytujesz **po polsku, dokładnie tak, jak są na ekranie**.
 - **Jeden błąd = jedno zgłoszenie.** Dwa problemy w jednym kroku to dwa zgłoszenia.
@@ -312,7 +327,7 @@ Blocked: none
 ### Szablon do skopiowania
 
 ```markdown
-**Affects:** S03 TC06 — e-mail address change (QA ticket: #701)
+**Affects:** TC06 — e-mail address change (QA ticket: #701)
 
 #### Environment
 - **Browser:** Firefox 154.0 (64-bit) / Windows 11
@@ -335,7 +350,7 @@ This is a success message, so it should use the green success style.
 
 #### Related
 - QA ticket: #701
-- Scenario: S03-TC06
+- Test ID: QA-FE-24-TC06
 ```
 
 ### Priorytet — jak wybrać
@@ -453,8 +468,19 @@ Tytuł `QA-FE-nn: ...`, etykieta `qa`. Treść, od góry:
 2. **`## Context`** — po co jest ten ticket i co obejmuje. Kilka zdań, nie esej.
 3. **`### Environment & accounts (staging — browser only)`** — czego tester potrzebuje: konta, role,
    druga skrzynka, pliki od właściciela. Wszystko, czego brak skończyłby się etykietą `qa-blocked`.
-4. **`## Test scenarios`** — scenariusze jako `### S01 — nazwa`, kroki jako checkboxy `TC01`,
-   `TC02`… Kroki niewykonalne z przeglądarki oznaczasz
+4. **`## Test scenarios`** — każdy krok to checkbox, który **zaczyna się od swojego id**:
+   `- [ ] **TC01** — …`. Numeracja rządzi się trzema zasadami:
+   - **Id jest unikalne w całym tickecie.** Nie zaczyna się od nowa w kolejnym scenariuszu.
+   - **Id należy do kroku, a nie do jego miejsca na liście.** Skasowany krok zostawia dziurę,
+     a nowy dostaje pierwszy wolny numer. Numeru raz użytego nie nadajesz drugi raz. Id wychodzi
+     z ticketu do arkusza, do tytułów bugów i do innych ticketów, więc przenumerowanie po cichu
+     psuje wszystkie te odwołania. Dziura jest nieszkodliwa, powtórzony numer nie jest.
+   - **Grupowanie w `### S01 — nazwa` jest opcjonalne.** Pomaga na długim tickecie z kilkoma
+     obszarami (tak zrobiono w `QA-FE-24`); na krótkim, jednowątkowym tickecie to zbędny
+     ceremoniał. Nazwa grupy **nie wchodzi do id** — pełny identyfikator kroku to zawsze
+     `QA-FE-nn-TCkk`.
+
+   Kroki niewykonalne z przeglądarki oznaczasz
    `_(owner-assisted — SKIP unless the owner runs it)_`.
 5. **`## Acceptance criteria`** — podsumowanie na dole. To nie jest lista kroków do wykonania —
    patrz [sekcja 1](#1-słownik--przeczytaj-raz-wróć-gdy-trzeba).
