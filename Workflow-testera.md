@@ -457,7 +457,13 @@ Najpierw pytanie w komentarzu. Ticket bywa nieaktualny częściej niż aplikacja
 ## 13. Pisanie ticketu QA
 
 Tickety QA normalnie pisze właściciel. Gdy piszesz go sam (tak powstał `QA-FE-26`), trzymaj się
-kształtu poniżej — każdy istniejący ticket QA wygląda dokładnie tak i recenzja porówna Twój z nimi.
+kształtu poniżej.
+
+Istniejące tickety QA pokazują właściwy ton, poziom szczegółu i układ nagłówków — i recenzja
+porówna Twój ticket z nimi pod tym względem. **Nie kopiuj z nich formatu kroków.** 29 z 30
+napisanych przed 27.08.2026 to płaskie listy checkboxów bez id, a jedyny wyjątek (#701) zaczyna
+numerację od nowa w każdym scenariuszu, czego zasada 1 w punkcie 4 zabrania; kroki bierzesz
+wyłącznie z punktu 4 poniżej.
 
 ### Kształt ticketu
 
