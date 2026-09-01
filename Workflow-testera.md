@@ -320,7 +320,7 @@ Blocked: none
 ### Kształt zgłoszenia
 
 - **Tytuł:** `BUG: QA-FE-24-TC06 — Success message after e-mail change is red instead of green`
-- **Etykiety:** `type-bug` + priorytet (`priority-critical` / `priority-high` / `priority-medium` / `priority-low`)
+- **Etykiety:** `type-bug` + **severity** (`severity-*`) + **priorytet** (`priority-*`) — to dwie różne osie, patrz niżej
 - **Język:** angielski. Komunikaty z aplikacji cytujesz **po polsku, dokładnie tak, jak są na ekranie**.
 - **Jeden błąd = jedno zgłoszenie.** Dwa problemy w jednym kroku to dwa zgłoszenia.
 
@@ -353,16 +353,33 @@ This is a success message, so it should use the green success style.
 - Test ID: QA-FE-24-TC06
 ```
 
-### Priorytet — jak wybrać
+### Severity i priorytet — dwie różne osie
+
+Do tej pory mieliśmy tylko priorytet i wrzucaliśmy w niego dwie różne rzeczy naraz. Rozdzielamy je, bo się rozjeżdżają — i to jest normalne, nie błąd.
+
+**Severity — jak groźne dla użytkownika.** To Twoja ocena i dla Ciebie ta ważniejsza, bo widzisz aplikację jego oczami.
 
 | Etykieta | Kiedy |
 |---|---|
-| `priority-critical` | Nie da się korzystać z aplikacji, utrata danych, dziura bezpieczeństwa. |
-| `priority-high` | Główna funkcja nie działa i nie ma obejścia. |
-| `priority-medium` | Działa, ale źle. Jest obejście. **Domyślny wybór.** |
-| `priority-low` | Kosmetyka, literówka, drobiazg wizualny. |
+| `severity-critical` | Utrata danych, dziura bezpieczeństwa, aplikacji nie da się używać. |
+| `severity-major` | Główna funkcja nie działa i nie ma obejścia. |
+| `severity-minor` | Działa, ale źle. Jest obejście. **Domyślny wybór.** |
+| `severity-trivial` | Użytkownik nic nie traci — kosmetyka, literówka, drobiazg wizualny. |
 
-Nie zgaduj priorytetu na siłę — wybierz `priority-medium` i napisz w zgłoszeniu, jak bardzo to przeszkadza. Właściciel poprawi etykietę.
+**Priorytet — jak pilne dla nas.** To decyzja o kolejce pracy, nie ocena błędu.
+
+| Etykieta | Kiedy |
+|---|---|
+| `priority-critical` | Blokuje produkcję albo wydanie. |
+| `priority-high` | Robione przed wszystkim, co średnie i niskie. |
+| `priority-medium` | Domyślne dla planowanej pracy. |
+| `priority-low` | Warto zrobić, nic od tego nie zależy. |
+
+**Dlaczego to nie to samo.** Literówka na stronie głównej bywa `priority-critical`, bo wstyd przed użytkownikami — i jednocześnie `severity-trivial`, bo nikt przez nią nic nie traci. Odwrotnie też: utrata danych w panelu, z którego korzysta pięć osób, to `severity-critical` przy `priority-medium`. Bez rozdzielenia tych dwóch rzeczy nie da się sensownie ustawić kolejki.
+
+**Co robisz w praktyce:** `severity-*` nadajesz zawsze, bo to Twoja ocena i nikt nie zrobi jej lepiej. `priority-*` — jak nie wiesz, dajesz `priority-medium` i piszesz w zgłoszeniu, jak bardzo to przeszkadza. Właściciel poprawi.
+
+Jest jeszcze `escaped-to-prod` — **tej nie nadajesz.** Właściciel oznacza nią błędy znalezione przez użytkownika, a nie przez QA i nie przez CI. To licznik tego, ile nam ucieka mimo testów.
 
 ---
 
@@ -434,6 +451,21 @@ Dwie zakładki. `Przebieg` — jedenaście kolumn z [sekcji 5](#5-arkusz-testowy
 
 **Wystarczy sam arkusz, bez zaznaczania w tickecie?**
 Nie. Arkusz jest dowodem, ticket jest zapisem stanu. Muszą być oba.
+
+**Czy prawdziwi testerzy używają arkuszy, czy to nasza prowizorka?**
+Używają, masowo. W ankietach branżowych arkusze od lat są na szczycie odpowiedzi „w czym zarządzacie
+testami" — przed większością nazwanych narzędzi. Dedykowane systemy (Xray, TestRail, Zephyr) siedzą
+głównie tam, gdzie ktoś z zewnątrz może zażądać dowodu: medycyna, finanse, automotive, duże
+zespoły. Sporo nowoczesnych zespołów produktowych nie ma żadnego — testy siedzą w kodzie, reszta
+w ticketach. Wrażenie „wszyscy mają Xraya" bierze się z ogłoszeń o pracę, a te wymieniają narzędzia,
+żeby filtrować kandydatów, nie żeby opisać rzeczywistość.
+
+**To dlaczego arkusz tak uwiera?**
+Bo skleja **definicję** testu z jego **wynikiem** w jednym pliku, który kopiujesz na każdy przebieg.
+Historia się nie odkłada, stary arkusz gnije, a wiedza zostaje w głowie tego, kto klikał. To jest
+prawdziwy problem i nie jest Twoim wymysłem. My rozcinamy to inaczej niż płatne narzędzie, ale w tym
+samym miejscu: kroki żyją w tickecie QA, wynik w checkboxach i komentarzu, dowód w komentarzu.
+Ticket zamykasz raz i już go nie edytujesz — dlatego zostaje z niego zapis, a nie snapshot.
 
 **Krok przeszedł (`PASSED`) — czy muszę robić screenshot?**
 Zależy od kroku. Powtarzalny (otwarcie strony, walidacja) — nie. Jednorazowy (import, usunięcie,
