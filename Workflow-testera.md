@@ -20,9 +20,9 @@ Asystent bez tej strony zgaduje — i zgaduje źle. Podpowie „sprawdź zakład
 |---|---|---|
 | **Ticket QA** | Zgłoszenie na GitHubie z etykietą `qa`, tytuł `QA-FE-nn: ...`. To Twoje zadanie. Zawiera scenariusze do wykonania. | właściciel |
 | **Scenariusz** (`S01`, `S02`…) | Jeden obszar do przetestowania, np. „Zmiana adresu e-mail”. Grupuje kilka kroków. **Nieobowiązkowy** — krótki ticket bywa samą listą kroków, bez podziału na scenariusze. | właściciel |
-| **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok. To najmniejsza rzecz, która może dostać status. Numer jest unikalny w całym tickecie i nie zmienia się, gdy ticket zostanie poprawiony — patrz [sekcja 5](#5-arkusz-testowy). | właściciel |
+| **Test case** (`TC01`, `TC02`…) | Jeden konkretny krok. To najmniejsza rzecz, która może dostać status. Numer jest unikalny w całym tickecie i nie zmienia się, gdy ticket zostanie poprawiony — patrz [sekcja 5](#5-raport-z-przebiegu). | właściciel |
 | **AC** (*Acceptance criteria*, „Kryteria akceptacji”) | Sekcja na **dole** ticketu. Podsumowanie: co musi być prawdą, żeby cały ticket uznać za zaliczony. To **nie** jest lista kroków do wykonania — zaznaczasz ją dopiero przy zamykaniu. | właściciel |
-| **Arkusz testowy** | Twój arkusz Google z przebiegiem testów. Jeden arkusz = jeden ticket QA. | **tester** |
+| **Raport z przebiegu** | Jeden komentarz pod ticketem QA z wynikami całego przebiegu: nagłówek, linia `Result`, jedna linia na każdy test case, dowody pod liniami, które ich wymagają. Jeden przebieg = jeden komentarz. Nie ma arkusza ani folderu na dowody. | **tester** |
 | **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `type-bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
 | **Etykieta `qa-blocked`** | Znacznik: „ten przebieg stoi, bo czegoś brakuje od właściciela”. | **tester** |
 | **Retest** | Ponowne sprawdzenie po naprawie. Trafia do ticketu buga, nie do starego ticketu QA. | właściciel zleca |
@@ -36,11 +36,11 @@ Asystent bez tej strony zgaduje — i zgaduje źle. Podpowie „sprawdź zakład
 ```
 1. Dostajesz ticket QA
 2. Czytasz go w całości  →  czegoś brakuje?  →  etykieta qa-blocked + komentarz
-3. Tworzysz arkusz i wklejasz link w komentarzu
-4. Wykonujesz test case'y i wpisujesz wyniki do arkusza
+3. Kopiujesz szkielet raportu z dołu ticketu i wklejasz go jako komentarz
+4. Wykonujesz test case'y i wpisujesz wyniki do tego komentarza
 5. Każdy FAILED  →  osobny ticket buga
 6. Zaznaczasz checkboxy przy tym, co PASSED
-7. Piszesz komentarz podsumowujący
+7. Domykasz raport: linia Result i Conclusion
 8. Zamykasz ticket QA — zgłoszone bugi żyją dalej osobno
 ```
 
@@ -54,17 +54,17 @@ Czegoś brakuje? **Nie improwizuj i nie szukaj zamiennika.** Nadaj ticketowi ety
 
 Czytając ticket, zaznacz sobie od razu, które kroki są **jednorazowe** — import, usunięcie, zmiana statusu. Te kroki wymagają dowodu (screenshota) **także przy `PASSED`** — zasada jest w [sekcji 5](#dowód--kiedy-jest-obowiązkowy). Lepiej wiedzieć przed startem niż żałować po.
 
-### Krok 3: arkusz
+### Krok 3: szkielet raportu
 
-Zakładasz arkusz Google **na starcie, nie na końcu**, i od razu wklejasz link w komentarzu do ticketu. Szczegóły: [sekcja 5](#5-arkusz-testowy).
+Na dole ticketu jest sekcja `## Run report` z gotowym szkieletem. Kopiujesz go i wklejasz jako komentarz **na starcie, nie na końcu** — od tej chwili właściciel widzi, że przebieg trwa. Szczegóły: [sekcja 5](#5-raport-z-przebiegu).
 
 ### Krok 4–5: wykonanie
 
-Idziesz test case po test casie, po kolei. Do arkusza wpisujesz status i to, co **naprawdę zobaczyłeś** — nie to, co powinno się pojawić. Gdy coś nie zgadza się z ticketem, zajrzyj najpierw do [sekcji 10 — pułapki](#10-pułapki-które-już-nas-kosztowały).
+Idziesz test case po test casie, po kolei. Edytujesz swój komentarz z raportem: wpisujesz status i to, co **naprawdę zobaczyłeś** — nie to, co powinno się pojawić. Gdy coś nie zgadza się z ticketem, zajrzyj najpierw do [sekcji 10 — pułapki](#10-pułapki-które-już-nas-kosztowały).
 
 ### Krok 6–7: raport
 
-Zaznaczasz checkboxy ([sekcja 3](#3-checkboxy--kto-co-zaznacza)) i piszesz komentarz podsumowujący ([sekcja 7](#7-komentarze--co-i-kiedy-pisać)).
+Zaznaczasz checkboxy ([sekcja 3](#3-checkboxy--kto-co-zaznacza)) i domykasz raport: linia `Result` z liczbami i `Conclusion` ([sekcja 5](#liczby--linia-result)).
 
 ### Krok 8: koniec
 
@@ -85,12 +85,12 @@ To jest pytanie numer jeden, więc odpowiedź jest krótka i bez wyjątków.
 Zasady:
 
 - **Zaznaczasz tylko to, co zaliczone.** Checkbox = „wykonałem i było dobrze”.
-- **`FAILED` zostawiasz niezaznaczone.** Wynik jest w arkuszu i w tickecie buga — checkbox nie jest do tego.
+- **`FAILED` zostawiasz niezaznaczone.** Wynik jest w raporcie z przebiegu i w tickecie buga — checkbox nie jest do tego.
 - **`BLOCKED` zostawiasz niezaznaczone.** Plus etykieta `qa-blocked` i komentarz.
 - **Nigdy nie odznaczasz cudzej pracy** przy retestach ani przy poprawkach ticketu.
 - **AC oznaczonych `(owner-assisted)` lub `(owner-only)` nie zaznaczasz.** Nie wykonałeś ich, więc nie masz czym ich potwierdzić. Odhaczony warunek, którego nikt nie sprawdził, jest gorszy niż pusty — wygląda jak dowód, a nim nie jest.
 
-Checkbox nie odróżnia „nie zdałem” od „nie mogłem wykonać”. Od tego jest arkusz i komentarz — dlatego sam checkbox nigdy nie wystarczy.
+Checkbox nie odróżnia „nie zdałem” od „nie mogłem wykonać”. Od tego jest raport z przebiegu — dlatego sam checkbox nigdy nie wystarczy.
 
 ---
 
@@ -99,9 +99,9 @@ Checkbox nie odróżnia „nie zdałem” od „nie mogłem wykonać”. Od tego
 | Status | Znaczenie | Co musisz zrobić |
 |---|---|---|
 | `PASSED` | Wykonane, wynik zgodny z oczekiwaniem. | Zaznacz checkbox w tickecie. |
-| `FAILED` | Wykonane, wynik inny niż oczekiwany. | Wpisz do kolumny „Rzeczywisty rezultat”, załóż ticket buga, wpisz jego numer do arkusza. |
+| `FAILED` | Wykonane, wynik inny niż oczekiwany. | Załóż ticket buga, wpisz jego numer w linii kroku, a pod nią — co naprawdę się stało i zrzut ekranu. |
 | `BLOCKED` | **Nie dało się wykonać** — brakuje konta, pliku, danych, roli. | Napisz czego brakuje, nadaj ticketowi `qa-blocked`, napisz komentarz. |
-| `NOT RUN` | Nie wykonane z Twojej decyzji — np. krok `(owner-assisted)`, albo zabrakło czasu. | Napisz powód w kolumnie „Uwagi”. |
+| `NOT RUN` | Nie wykonane z Twojej decyzji — np. krok `(owner-assisted)`, albo zabrakło czasu. | Napisz powód w linii kroku, po myślniku. |
 
 ### Najważniejsza różnica w całym workflow
 
@@ -119,121 +119,139 @@ W ticketach zobaczysz kroki opisane jako `_(owner-assisted — SKIP unless the o
 
 ---
 
-## 5. Arkusz testowy
+## 5. Raport z przebiegu
 
-### Gdzie jest mój arkusz?
+### Gdzie piszę wyniki?
 
-**Nie ma „Twojego” stałego arkusza.** Zakładasz nowy dla każdego ticketu QA. Tak działa to od początku i tak zostaje: jeden ticket = jeden arkusz = jeden przebieg testów.
+**W komentarzu pod ticketem QA.** Jeden przebieg = jeden komentarz. Nie ma arkusza i nie ma
+folderu na dowody — wszystko, co dotyczy przebiegu, siedzi w tym jednym komentarzu, a zrzuty
+ekranu wklejasz prosto do niego (GitHub sam je hostuje).
 
-Dzięki temu arkusz jest zamkniętym raportem z jednego przebiegu, z datą i wersją aplikacji — a nie rosnącym plikiem, w którym po miesiącu nikt nie odróżni, co było testowane kiedy.
+Dzięki temu raport jest zamkniętym zapisem jednego przebiegu, z datą i testerem, przypiętym do
+ticketu, którego dotyczy. Drugi przebieg tego samego ticketu (inna przeglądarka, powtórka po
+poprawce ticketu) to **drugi komentarz**, nie edycja pierwszego.
 
-### Jak go założyć
+### Jak zacząć
 
-1. Google Sheets → nowy arkusz.
-2. Nazwa: `QA-FE-24 — kyomeo — 2026-08-21` (numer ticketu — Twój nick — data startu).
-3. Dwie zakładki: **`Przebieg`** i **`Podsumowanie`**.
-4. Udostępnianie: **„Każdy, kto ma link — Przeglądający”**. Link trafia do publicznego zgłoszenia na GitHubie.
-5. Wklej link w komentarzu do ticketu, zanim zaczniesz testować.
+1. Na dole ticketu jest sekcja `## Run report` z gotowym szkieletem w bloku kodu. Najedź na blok
+   i kliknij ikonę kopiowania w jego prawym górnym rogu.
+2. Wklej szkielet jako **nowy komentarz** pod ticketem — na starcie, nie na końcu. Właściciel
+   widzi, że przebieg trwa, a Ty masz gdzie wpisywać wyniki.
+3. W trakcie **edytujesz ten sam komentarz** (menu `…` → *Edit*): zmieniasz `NOT RUN` na właściwy
+   status, dopisujesz to, co trzeba, wklejasz zrzuty. GitHub pamięta historię edycji.
+4. Na koniec poprawiasz linię `Result` i dopisujesz `Conclusion`.
 
-> **Nigdy nie wklejaj do arkusza haseł, tokenów ani linków aktywacyjnych z maila.** Adresy e-mail używane w teście maskuj: `you+lotro-a@…`.
+Ticket bez sekcji `## Run report` (napisany, zanim ta sekcja powstała): szkielet piszesz sam —
+nagłówek jak w przykładzie niżej i jedna linia `- TCkk NOT RUN` na każdy checkbox, w kolejności
+z ticketu. Wklejony ticket wystarczy, żeby asystent napisał go za Ciebie.
 
-### Zakładka `Przebieg` — kolumny
+> **Nigdy nie wklejaj do raportu haseł, tokenów ani linków aktywacyjnych z maila** — komentarz jest
+> publiczny. Adresy e-mail używane w teście maskuj: `you+lotro-a@…`. To samo dotyczy zrzutów ekranu.
 
-Skopiuj ten wiersz nagłówka do arkusza:
+### Kształt raportu
 
-```
-Test ID	Scenariusz	Warunki wstępne	Kroki	Oczekiwany rezultat	Rzeczywisty rezultat	Status	Środowisko	Dowód	Bug	Uwagi
-```
+Raport piszesz **po angielsku**, jak wszystko na GitHubie; komunikaty z aplikacji cytujesz po
+polsku, 1:1. Tak wygląda skończony raport:
 
-| Kolumna | Co wpisujesz | Uwagi |
+````markdown
+## Run — 2026-09-03 — @kyomeo
+
+**Environment:** https://staging.lotro-translator.pl — Firefox 154 / Windows 11
+**Result:** 16 PASSED / 2 FAILED / 1 BLOCKED / 1 NOT RUN — pass rate 89%
+
+- TC01 PASSED
+- TC02 PASSED
+- TC03 FAILED #719
+  - Actual: the success message is shown in a red box.
+  - ![screenshot](https://github.com/user-attachments/assets/…)
+- TC04 PASSED — one-time
+  - ![screenshot](https://github.com/user-attachments/assets/…)
+- TC05 NOT RUN — owner-assisted
+- TC06 BLOCKED — no admin account handed over
+- TC07 PASSED
+…
+
+**Conclusion:** the e-mail change flow is ready; the red success box (#719) is the only open point.
+````
+
+Jedna linia na każdy test case, zawsze w tej samej gramatyce:
+
+| Kawałek linii | Co to jest | Uwagi |
 |---|---|---|
-| **Test ID** | `QA-FE-24-TC06` | Numer ticketu + id kroku, **przepisane z ticketu**. Ten sam ciąg trafia potem do tytułu buga. |
-| **Scenariusz** | `S03 — Zmiana adresu e-mail` | Przepisz z ticketu. Gdy ticket nie grupuje kroków, wpisz krótko, czego krok dotyczy. |
-| **Warunki wstępne** | `Zalogowany, dostęp do dwóch skrzynek` | Co musi być prawdą, zanim zaczniesz krok. |
-| **Kroki** | Przepisz treść `TC06` z ticketu. | Skracaj sensownie, nie zmieniaj znaczenia. |
-| **Oczekiwany rezultat** | To, czego ticket wymaga. | Jedno zdanie. |
-| **Rzeczywisty rezultat** | To, co **naprawdę** się stało. | Obowiązkowe przy `FAILED` **i przy `PASSED` kroku jednorazowego** (patrz niżej). Przy zwykłym, powtarzalnym `PASSED` możesz zostawić puste. |
-| **Status** | `PASSED` / `FAILED` / `BLOCKED` / `NOT RUN` | Wielkimi literami, bez wariantów typu „ok”. |
-| **Środowisko** | `Firefox 154 / Windows 11` albo `iPhone 17 / Safari` | Obowiązkowe przy `FAILED` — bez tego błąd może być nie do odtworzenia. |
-| **Dowód** | Link do zrzutu ekranu lub skopiowany tekst komunikatu. | Obowiązkowe przy `FAILED` **i przy `PASSED` kroku jednorazowego** — zasada niżej. Cytuj komunikaty 1:1, razem z polskimi znakami. |
-| **Bug** | `#719` | Numer zgłoszenia, które założyłeś dla tego `FAILED`. |
-| **Uwagi** | `(owner-assisted) — pominięte` | Obowiązkowe przy `NOT RUN` — wpisz powód. Poza tym miejsce na krótkie notatki. |
+| `TC06` | id kroku, **przepisane z ticketu** | Nie wymyślasz go i nie przenumerowujesz. Ten sam ciąg trafia potem do tytułu buga jako `QA-FE-24-TC06`. |
+| `PASSED` / `FAILED` / `BLOCKED` / `NOT RUN` | status | Wielkimi literami, bez wariantów typu „ok”. Znaczenie: [sekcja 4](#4-statusy--cztery-ani-jednego-więcej). |
+| `#719` | numer buga | **Obowiązkowy przy `FAILED`.** Jeden `FAILED` = jeden numer. |
+| `— powód` | dlaczego nie ma wyniku | **Obowiązkowy przy `BLOCKED` i `NOT RUN`**: `— owner-assisted`, `— no admin account handed over`, `— out of time`. |
+| `— one-time` | znacznik kroku jednorazowego | Dopisujesz przy `PASSED`, gdy krok zmienia lub niszczy stan; pod spodem idzie dowód (zasada niżej). |
+| wcięty podpunkt `- Actual: …` | co **naprawdę** się stało | Obowiązkowy przy `FAILED` i przy `PASSED` kroku jednorazowego. Nie to, co powinno się pojawić — to, co zobaczyłeś. |
+| wcięty podpunkt ze zrzutem | dowód | Przeciągnij plik do pola komentarza albo wklej ze schowka — GitHub sam wstawi `![…](…)`. |
 
-**`Test ID` przepisujesz z ticketu — nie wymyślasz go sam.** Każdy checkbox w tickecie zaczyna się
-od swojego id (`TC01`, `TC02`, …). Do arkusza wpisujesz numer ticketu i to id: `QA-FE-24-TC06`.
+Środowisko i przeglądarkę podajesz raz, w nagłówku. Gdy jeden krok sprawdzałeś w innej
+przeglądarce niż resztę, dopisz to w jego podpunkcie.
+
+### Test ID — skąd bierzesz numer kroku
+
+**Id przepisujesz z ticketu — nie wymyślasz go sam.** Każdy checkbox w tickecie zaczyna się od
+swojego id (`TC01`, `TC02`, …). W raporcie piszesz samo id; w tytule buga — numer ticketu i id:
+`QA-FE-24-TC06`.
 
 - **Id należy do kroku, a nie do jego miejsca na liście.** Numery nie zmieniają się, gdy ticket
   zostanie poprawiony: skasowany krok zostawia dziurę, a nowy dostaje pierwszy wolny numer. Dzięki
   temu `QA-FE-24-TC06` w tytule buga wskazuje ten sam krok także za miesiąc.
-- **Nazwa scenariusza (`S01 — …`) nie wchodzi do `Test ID`.** Część ticketów grupuje kroki
-  nagłówkami `### S01 — nazwa`, część nie. Grupa idzie do kolumny `Scenariusz`, a id zostaje jedno
-  i zawsze wygląda tak samo: `QA-FE-nn-TCkk`.
-- **Ticket bez id** (napisany, zanim ta zasada powstała): numerujesz po kolei — `TC01` to pierwszy
-  checkbox — i **piszesz o tym w komentarzu startowym**, żeby było wiadomo, skąd wzięły się numery.
-
-Przykład wypełnionego wiersza:
-
-| Test ID | Scenariusz | Status | Rzeczywisty rezultat | Środowisko | Bug |
-|---|---|---|---|---|---|
-| `QA-FE-24-TC06` | S03 — Zmiana e-maila | `FAILED` | Adres zmienił się poprawnie, ale komunikat „Adres e-mail Twojego konta został zmieniony” jest w czerwonej ramce. Sesja nie została zamknięta. | Firefox 154 / Windows 11 | #719 |
+- **Nazwa scenariusza (`S01 — …`) nie wchodzi do id.** Część ticketów grupuje kroki nagłówkami
+  `### S01 — nazwa`, część nie. W raporcie możesz wstawić nagłówek grupy nad jej liniami, ale id
+  zostaje jedno i zawsze wygląda tak samo: `QA-FE-nn-TCkk`.
+- **Ticket bez id** (napisany, zanim ta zasada powstała): numerujesz po
+  kolei — `TC01` to pierwszy checkbox — i **piszesz o tym pod nagłówkiem raportu**
+  („ids counted by position"), żeby było wiadomo, skąd wzięły się numery.
 
 ### Dowód — kiedy jest obowiązkowy
 
 Dowód jest obowiązkowy w dwóch sytuacjach:
 
-1. **Zawsze przy `FAILED`** — jak dotąd, bez zmian.
+1. **Zawsze przy `FAILED`.**
 2. **Przy `PASSED`, gdy krok jest jednorazowy** — czyli zmienia albo niszczy stan aplikacji:
-   import, usunięcie wiersza, zmiana statusu. Taki krok zużywa własne warunki wstępne — po
-   zakończeniu przebiegu nie da się już pokazać, jak było „przed”.
+   import, usunięcie wiersza, zmiana statusu. Taki krok zużywa własne
+   warunki wstępne — po zakończeniu przebiegu nie da się już pokazać, jak było „przed”. Autor
+   ticketu oznacza takie kroki `_(one-time — screenshot even on PASSED)_`, ale zasada obowiązuje
+   także wtedy, gdy nic nie jest oznaczone — to Ty widzisz, co krok robi.
 
 Reguła kciuka: **jeśli jutro nie da się tego pokazać drugi raz jednym kliknięciem — screenshot
 dziś.** Zwykły `PASSED` (otwarcie strony, walidacja formularza, treść listy) dowodu nie
 potrzebuje — aplikacja sama pokaże to jutro za darmo.
 
-Przy kroku jednorazowym **„Rzeczywisty rezultat” też przestaje być opcjonalny** — wpisz, co
-zobaczyłeś, oprócz linku w kolumnie `Dowód`.
+Przy kroku jednorazowym **podpunkt `Actual` też przestaje być opcjonalny** — wpisz, co
+zobaczyłeś, oprócz zrzutu.
 
 **Formy dowodu:**
 
 - **Screenshot** — domyślna forma. Najtańszy w zrobieniu i najtańszy w przejrzeniu.
-- **Nagranie ekranu** — akceptowane przy przepływach wielokrokowych, np. imporcie, który trwa
-  kilka minut. Nie zastępuje screenshotów tam, gdzie jeden obraz wystarczy.
+- **Nagranie ekranu** — akceptowane przy przepływach wielokrokowych. Nie zastępuje screenshotów
+  tam, gdzie jeden obraz wystarczy. GitHub przyjmuje `.mp4` i `.mov` tak samo jak obrazki.
+- **Cytat komunikatu** — uzupełnienie, nie zamiennik: komunikat przepisujesz 1:1, z polskimi
+  znakami, w podpunkcie `Actual`.
 
-**Gdzie trzymać dowody:** załóż folder na Google Drive o nazwie **takiej samej jak arkusz**
-(`QA-FE-nn — nick — data`), udostępnij „Każdy, kto ma link — Przeglądający” i wklejaj do kolumny
-`Dowód` linki do plików z tego folderu. Jeden przebieg = jeden arkusz = jeden folder. Obowiązuje
-ta sama zasada co przy arkuszu: **żadnych haseł, tokenów ani linków aktywacyjnych na zrzutach**,
-adresy e-mail maskuj.
+**Gdzie trzymać dowody:** w raporcie, pod linią kroku, którego dotyczą. Przeciągasz plik do pola
+edycji komentarza (albo wklejasz ze schowka), GitHub wgrywa go i wstawia link. Żadnych folderów,
+żadnych linków do Drive. Ta sama zasada, co dla tekstu: **żadnych haseł, tokenów ani linków
+aktywacyjnych na zrzutach**, adresy e-mail maskuj.
 
-### Zakładka `Podsumowanie` — nagłówek przebiegu i liczby
+### Liczby — linia `Result`
 
-To jest ta część, która robi różnicę: raport z przebiegu, a nie sama lista kroków.
-
-| Pole | Przykład |
-|---|---|
-| Ticket QA | `#701 — QA-FE-24` |
-| Tester | `@kyomeo` |
-| Środowisko | `https://staging.lotro-translator.pl` |
-| Przeglądarki / urządzenia | `Firefox 154 (Win 11)`, `iPhone 17 / Safari` |
-| Data startu / zakończenia | `2026-08-20` / `2026-08-21` |
-| Test case'ów łącznie | `18` |
-| PASSED / FAILED / BLOCKED / NOT RUN | `16 / 2 / 0 / 0` |
-| Wykonane (PASSED + FAILED) | `18` |
-| **Pass rate** | `89%` |
-| Zgłoszone błędy | `#719` |
-| Wniosek | jedno–dwa zdania: czy obszar nadaje się do wydania |
-
-Liczby licz formułami, nie ręcznie — ręczne psują się przy każdej poprawce:
+To jest ta część, która robi z listy kroków raport. Na koniec przebiegu poprawiasz drugą linię
+nagłówka:
 
 ```
-=COUNTIF(Przebieg!G:G;"PASSED")
-=COUNTIF(Przebieg!G:G;"FAILED")
-Pass rate:  =COUNTIF(Przebieg!G:G;"PASSED") / (COUNTIF(Przebieg!G:G;"PASSED")+COUNTIF(Przebieg!G:G;"FAILED"))
+**Result:** 16 PASSED / 2 FAILED / 1 BLOCKED / 1 NOT RUN — pass rate 89%
 ```
 
-*(W polskiej wersji Arkuszy funkcja nazywa się `LICZ.JEŻELI`. Kolumna `G` to `Status` — sprawdź, czy u Ciebie też.)*
-
-**Pass rate liczymy tylko z wykonanych kroków.** `BLOCKED` i `NOT RUN` nie wchodzą do mianownika — nie zostały wykonane, więc nie mówią nic o jakości aplikacji.
+- Liczysz po liście — po jednej linii na krok, więc suma czterech liczb to liczba test case'ów
+  w tickecie. Asystent policzy to za Ciebie z wklejonego raportu; właściciel i tak przeliczy.
+- **Pass rate liczymy tylko z wykonanych kroków:** `PASSED / (PASSED + FAILED)`. `BLOCKED`
+  i `NOT RUN` nie wchodzą do mianownika — nie zostały wykonane, więc nie mówią nic o jakości
+  aplikacji.
+- **`Conclusion`** to jedno–dwa zdania: czy obszar nadaje się do wydania i co jest jedynym
+  otwartym punktem. To pierwsza rzecz, którą właściciel czyta.
 
 ---
 
@@ -253,7 +271,7 @@ Ticket QA to zapis **wykonania testów**, a nie lista błędów do naprawy. Moż
 
 1. każdy test case ma status,
 2. każdy `FAILED` ma własny ticket buga,
-3. jest komentarz podsumowujący z linkiem do arkusza.
+3. raport z przebiegu jest domknięty: linia `Result` zgadza się z listą, każdy `FAILED` ma numer buga i dowód, każdy `BLOCKED` i `NOT RUN` ma powód.
 
 Którykolwiek warunek niespełniony — zostawiasz otwarty.
 
@@ -273,39 +291,28 @@ Komentarze na GitHubie piszesz **po angielsku** — tak jak zgłoszenia błędó
 repozytorium. Komunikaty z aplikacji cytujesz **po polsku, 1:1, dokładnie tak, jak są na ekranie**
 (ta sama zasada co przy [zgłaszaniu błędu](#8-zgłaszanie-błędu)).
 
-**Id kroku cytujesz 1:1 z ticketu** — tak samo w komentarzu, jak w tytule buga. Nie skracasz go
-i nie przenumerowujesz pod swój arkusz: to jest ten ciąg, po którym właściciel odnajdzie krok.
+**Id kroku cytujesz 1:1 z ticketu** — tak samo w raporcie, jak w tytule buga. Nie skracasz go
+i nie przenumerowujesz: to jest ten ciąg, po którym właściciel odnajdzie krok.
 
-W tickecie QA piszesz dokładnie trzy rodzaje komentarzy.
+W tickecie QA piszesz dokładnie dwa rodzaje komentarzy.
 
-**1. Start — link do arkusza** (przy rozpoczęciu):
+**1. Raport z przebiegu** — jeden komentarz: wklejony ze szkieletu **na starcie**, edytowany
+w trakcie, domknięty linią `Result` i `Conclusion` na końcu. Kształt i zasady:
+[sekcja 5](#5-raport-z-przebiegu). Ten komentarz zastępuje dawny „Start" i dawne
+„Podsumowanie" — nie piszesz ich osobno.
 
-```markdown
-Start. Test sheet: <link>
-```
-
-**2. Pytanie** — zawsze, gdy coś wygląda dziwnie, a nie jesteś pewien, czy to błąd. Jeden taki komentarz jest tańszy niż zgłoszenie, które okaże się działaniem zamierzonym. Puste komunikaty przy logowaniu i publiczne linki do pobierania **zwykle są celowe** — zapytaj, które to.
-
-**3. Podsumowanie** (na koniec):
-
-```markdown
-Run complete.
-
-Sheet: <link>
-Result: 16 PASSED / 2 FAILED / 0 BLOCKED / 0 NOT RUN — pass rate 89%
-Environment: Firefox 154 (Win 11), iPhone 17 / Safari
-
-Failed:
-- TC06 → #719
-- TC07 → #686 (same session issue)
-
-Blocked: none
-```
+**2. Pytanie** — zawsze, gdy coś wygląda dziwnie, a nie jesteś pewien, czy to błąd. Jeden taki
+komentarz jest tańszy niż zgłoszenie, które okaże się działaniem zamierzonym. Puste komunikaty
+przy logowaniu i publiczne linki do pobierania **zwykle są celowe** — zapytaj, które to.
 
 ### Czego **nie** robić w komentarzach
 
 - **Nie opisuj tam znalezionego błędu.** Komentarz w tickecie QA ginie. Błąd = osobne zgłoszenie, zawsze.
-- **Nie wklejaj samego arkusza jako całego raportu.** Arkusz jest dowodem, komentarz jest raportem. Muszą być oba.
+- **Nie zakładaj drugiego komentarza dla tego samego przebiegu.** Wyniki dopisujesz, edytując
+  raport. Drugi komentarz-raport pod tym samym ticketem to drugi przebieg — inna przeglądarka
+  albo powtórka po poprawce ticketu — i tak go czyta właściciel.
+- **Nie wklejaj raportu zamiast zaznaczania checkboxów.** Raport mówi, jak poszło; checkboxy
+  pokazują stan na pierwszy rzut oka. Muszą być oba.
 
 ---
 
@@ -351,6 +358,7 @@ This is a success message, so it should use the green success style.
 #### Related
 - QA ticket: #701
 - Test ID: QA-FE-24-TC06
+- Run report: <link to your run comment — menu `…` → Copy link>
 ```
 
 ### Severity i priorytet — dwie różne osie
@@ -443,16 +451,16 @@ Nie. Bugi zamyka właściciel, po wdrożeniu poprawki i zdanym reteście.
 **Zgłosiłem błąd — czy mam czekać z zamknięciem ticketu QA na poprawkę?**
 Nie. Przebieg jest wykonany, więc zamykasz ticket QA. Błąd żyje we własnym zgłoszeniu i to je zamknie właściciel.
 
-**Gdzie jest mój arkusz?**
-Zakładasz nowy do każdego ticketu. Nazwa: `QA-FE-nn — nick — data`. Link wklejasz w komentarzu na starcie.
+**Gdzie piszę wyniki?**
+W jednym komentarzu pod ticketem QA — szkielet kopiujesz z sekcji `## Run report` na dole ticketu, wklejasz na starcie i edytujesz do końca przebiegu.
 
-**Co ma być w arkuszu?**
-Dwie zakładki. `Przebieg` — jedenaście kolumn z [sekcji 5](#5-arkusz-testowy). `Podsumowanie` — nagłówek przebiegu i liczby.
+**Co ma być w raporcie?**
+Nagłówek (data, nick, środowisko, przeglądarka), linia `Result`, jedna linia na każdy test case z [sekcji 5](#5-raport-z-przebiegu), dowody pod liniami, które ich wymagają, `Conclusion` na końcu.
 
-**Wystarczy sam arkusz, bez zaznaczania w tickecie?**
-Nie. Arkusz jest dowodem, ticket jest zapisem stanu. Muszą być oba.
+**Wystarczy sam raport, bez zaznaczania w tickecie?**
+Nie. Raport mówi, jak poszło, checkboxy pokazują stan na pierwszy rzut oka. Muszą być oba.
 
-**Czy prawdziwi testerzy używają arkuszy, czy to nasza prowizorka?**
+**Czy prawdziwi testerzy używają arkuszy? Bo my już nie.**
 Używają, masowo. W ankietach branżowych arkusze od lat są na szczycie odpowiedzi „w czym zarządzacie
 testami" — przed większością nazwanych narzędzi. Dedykowane systemy (Xray, TestRail, Zephyr) siedzą
 głównie tam, gdzie ktoś z zewnątrz może zażądać dowodu: medycyna, finanse, automotive, duże
@@ -460,17 +468,16 @@ zespoły. Sporo nowoczesnych zespołów produktowych nie ma żadnego — testy s
 w ticketach. Wrażenie „wszyscy mają Xraya" bierze się z ogłoszeń o pracę, a te wymieniają narzędzia,
 żeby filtrować kandydatów, nie żeby opisać rzeczywistość.
 
-**To dlaczego arkusz tak uwiera?**
+**To dlaczego z arkusza zrezygnowaliśmy?**
 Bo skleja **definicję** testu z jego **wynikiem** w jednym pliku, który kopiujesz na każdy przebieg.
 Historia się nie odkłada, stary arkusz gnije, a wiedza zostaje w głowie tego, kto klikał. To jest
-prawdziwy problem i nie jest Twoim wymysłem. My rozcinamy to inaczej niż płatne narzędzie, ale w tym
-samym miejscu: kroki żyją w tickecie QA, wynik w checkboxach i komentarzu, dowód w komentarzu.
-Ticket zamykasz raz i już go nie edytujesz — dlatego zostaje z niego zapis, a nie snapshot.
+prawdziwy problem i nie jest Twoim wymysłem. Rozcinamy to tak samo jak płatne narzędzie, tylko
+w GitHubie: kroki żyją w tickecie QA, wynik w checkboxach i w raporcie z przebiegu, dowód w tym
+samym komentarzu ([sekcja 5](#5-raport-z-przebiegu)). Ticket zamykasz raz i już go nie edytujesz —
+dlatego zostaje z niego zapis, a nie snapshot. Od 2026-09-03 arkusza nie ma w ogóle.
 
 **Krok przeszedł (`PASSED`) — czy muszę robić screenshot?**
-Zależy od kroku. Powtarzalny (otwarcie strony, walidacja) — nie. Jednorazowy (import, usunięcie,
-zmiana statusu) — tak, screenshot do folderu na Drive i link w kolumnie `Dowód`.
-Reguła kciuka: jeśli jutro nie da się tego pokazać drugi raz jednym kliknięciem — screenshot dziś.
+Zależy od kroku. Powtarzalny (otwarcie strony, walidacja) — nie. Jednorazowy (import, usunięcie, zmiana statusu) — tak: zrzut wklejasz w raporcie pod linią kroku i dopisujesz `— one-time`. Reguła kciuka: jeśli jutro nie da się tego pokazać drugi raz jednym kliknięciem — screenshot dziś.
 
 **Znalazłem coś dziwnego, ale poza zakresem mojego ticketu. Co robię?**
 Zakładasz normalne zgłoszenie buga. W polu `Affects` piszesz „found while testing #701, outside its scope”.
@@ -511,7 +518,7 @@ Tytuł `QA-FE-nn: ...`, etykieta `qa`. Treść, od góry:
    - **Id jest unikalne w całym tickecie.** Nie zaczyna się od nowa w kolejnym scenariuszu.
    - **Id należy do kroku, a nie do jego miejsca na liście.** Skasowany krok zostawia dziurę,
      a nowy dostaje pierwszy wolny numer. Numeru raz użytego nie nadajesz drugi raz. Id wychodzi
-     z ticketu do arkusza, do tytułów bugów i do innych ticketów, więc przenumerowanie po cichu
+     z ticketu do raportu z przebiegu, do tytułów bugów i do innych ticketów, więc przenumerowanie po cichu
      psuje wszystkie te odwołania. Dziura jest nieszkodliwa, powtórzony numer nie jest.
    - **Grupowanie w `### S01 — nazwa` jest opcjonalne.** Pomaga na długim tickecie z kilkoma
      obszarami (tak zrobiono w `QA-FE-24`); na krótkim, jednowątkowym tickecie to zbędny
@@ -522,6 +529,10 @@ Tytuł `QA-FE-nn: ...`, etykieta `qa`. Treść, od góry:
    `_(owner-assisted — SKIP unless the owner runs it)_`.
 5. **`## Acceptance criteria`** — podsumowanie na dole. To nie jest lista kroków do wykonania —
    patrz [sekcja 1](#1-słownik--przeczytaj-raz-wróć-gdy-trzeba).
+6. **`## Run report`** — szkielet raportu do skopiowania, w bloku kodu: nagłówek z [sekcji 5](#kształt-raportu)
+   i jedna linia `- TCkk NOT RUN` na każdy krok, w kolejności z ticketu; kroki `(owner-assisted)`
+   dostają od razu `— owner-assisted`. W repozytorium generuje go polecenie `/qa-ticket`
+   (i `/qa-run` dla starszych ticketów); pisząc ticket ręcznie, przepisujesz id z listy kroków.
 
 Ticket piszesz **po angielsku**, jak wszystko na GitHubie.
 
@@ -542,9 +553,9 @@ Na górę ticketu idzie jedna linijka:
 - **Każda linia scenariusza musi być sprawdzalna z przeglądarki na stagingu.** Krok, który wymaga
   serwera, kluczy albo danych, których tester nie ma, dostaje `_(owner-assisted)_` — albo nie
   wchodzi do ticketu.
-- **Kroki jednorazowe możesz oznaczyć jako wymagające dowodu.** Autor ticketu może dopisać przy
-  konkretnym TC „screenshot → kolumna `Dowód`” (tak robi to np. `QA-FE-27` przy krokach
-  „przed” i „po”). To tylko podkreślenie — domyślna zasada z
+- **Kroki jednorazowe oznaczasz `_(one-time — screenshot even on PASSED)_`** — przy krokach,
+  które zmieniają albo niszczą stan (import, usunięcie, zmiana statusu). To
+  podkreślenie dla testera i sygnał dla sprawdzenia raportu; domyślna zasada z
   [sekcji 5](#dowód--kiedy-jest-obowiązkowy) obowiązuje także wtedy, gdy nic nie jest oznaczone.
 - **Oceniaj zachowanie, nie brzmienie.** Nie cytuj w tickecie komunikatów, które pojawiają się
   dopiero **po wykonaniu akcji** — pisząc ticket, nie masz jak ich zweryfikować, a to one zmieniają
