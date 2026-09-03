@@ -141,6 +141,11 @@ poprawce ticketu) to **drugi komentarz**, nie edycja pierwszego.
    status, dopisujesz to, co trzeba, wklejasz zrzuty. GitHub pamięta historię edycji.
 4. Na koniec poprawiasz linię `Result` i dopisujesz `Conclusion`.
 
+**Nie musisz pisać tego sam.** Podaj asystentowi wyniki po polsku, jak leci („1–5 ok, 6 padł:
+lista dalej pokazuje stary tytuł, 9 pomijam”), a on odda gotowy komentarz do wklejenia — wystarczy,
+że ma tę stronę i ticket. Ty dokładasz tylko zrzuty ekranu: przeciągasz plik w miejsce, które
+asystent oznaczył. Kto pracuje w repozytorium z Claude Code, ma to samo jako `/qa-run <numer> report`.
+
 Ticket bez sekcji `## Run report` (napisany, zanim ta sekcja powstała): szkielet piszesz sam —
 nagłówek jak w przykładzie niżej i jedna linia `- TCkk NOT RUN` na każdy checkbox, w kolejności
 z ticketu. Wklejony ticket wystarczy, żeby asystent napisał go za Ciebie.
