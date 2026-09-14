@@ -331,7 +331,7 @@ przy logowaniu i publiczne linki do pobierania **zwykle są celowe** — zapytaj
 
 ### Kształt zgłoszenia
 
-- **Tytuł:** `BUG: QA-FE-24-TC06 — Success message after e-mail change is red instead of green`
+- **Tytuł:** `Success message after e-mail change is red instead of green (QA-FE-24-TC06)` — bez `BUG:` na początku (to mówi etykieta `type-bug`), id kroku na końcu w nawiasie
 - **Etykiety:** `type-bug` + **severity** (`severity-*`) + **priorytet** (`priority-*`) — to dwie różne osie, patrz niżej
 - **Język:** angielski. Komunikaty z aplikacji cytujesz **po polsku, dokładnie tak, jak są na ekranie**.
 - **Jeden błąd = jedno zgłoszenie.** Dwa problemy w jednym kroku to dwa zgłoszenia.
