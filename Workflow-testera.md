@@ -2,11 +2,25 @@
 
 Ta strona jest **jedynym źródłem prawdy** o tym, jak pracujemy przy testach manualnych. Jeżeli ktoś powiedział Ci coś innego na Discordzie, w komentarzu albo pół roku temu — **wygrywa ta strona**. Jeżeli czegoś tu nie ma, napisz o to pytanie w komentarzu do ticketu, a odpowiedź wyląduje tutaj.
 
-Testujemy **wyłącznie na środowisku staging**, **wyłącznie przez przeglądarkę**. Nie potrzebujesz repozytorium, Dockera ani niczego instalować.
+## Trzy rodzaje zadań
+
+Jak w firmie z osobnym zespołem QA, masz trzy rodzaje zadań. Różnią się tym, **co** sprawdzasz, **skąd** wiesz, że czeka, i **gdzie** zapisujesz wynik.
+
+| Zadanie | Co sprawdzasz | Skąd wiesz, że czeka | Gdzie zapisujesz wynik | Gdzie testujesz |
+|---|---|---|---|---|
+| **Ticket QA** (`QA-FE-nn`) | cały obszar aplikacji, według scenariuszy z ticketu | ticket jest przypisany do Ciebie | raport z przebiegu pod ticketem — sekcje 2–13 | staging, przeglądarka |
+| **Sprawdzenie zmiany na stagingu** | jedną zmianę, która już działa na stagingu (mergnięty PR) | jesteś przypisany do mergniętego PR | komentarz pod PR — [sekcja 14](#14-sprawdzenie-zmiany-na-stagingu) | staging, przeglądarka |
+| **Sprawdzenie PR przed merge** | zmianę, której jeszcze nie ma na `main` | właściciel prosi Cię o review PR | review PR: *Approve* / *Request changes* — [sekcja 15](#15-sprawdzenie-pr-przed-merge-localhost) | **localhost** — wyjątek |
+
+**Regułą jest staging i sama przeglądarka.** Do ticketów QA i sprawdzeń na stagingu nie potrzebujesz repozytorium, Dockera ani niczego instalować. Jedyny wyjątek to sprawdzenie PR przed merge — i tylko wtedy, gdy właściciel wprost o nie poprosi.
+
+**Gdy czeka kilka rzeczy naraz:** najpierw sprawdzenie PR przed merge, potem sprawdzenie zmiany na stagingu, na końcu ticket QA. Na sprawdzenie zmiany właściciel czeka z decyzją o wydaniu na produkcję; ticket QA może poczekać dzień.
+
+> Workflow jest **identyczny** jak w projekcie TheKittySaver. Jeśli testujesz oba, uczysz się tego raz. Różnią się adres środowiska, przykłady i dwie rzeczy przy PR: w LOTRO sprawdzenie zmiany nie kończy się etykietą (w TheKittySaver kończy się `staging-checked`), a lokalny stack nie potrzebuje sekretu od właściciela.
 
 ## 0. Zanim zaczniesz sesję testów
 
-**Wklej tę stronę do swojego asystenta (Gemini, ChatGPT, Claude — obojętnie), zanim wkleisz mu ticket.** Otwórz ją, `Ctrl+A`, `Ctrl+C`, wklej w rozmowie jako pierwszą wiadomość. Robisz to raz na sesję, nie raz na ticket.
+**Wklej tę stronę do swojego asystenta (Gemini, ChatGPT, Claude — obojętnie), zanim wkleisz mu ticket albo opis PR.** Otwórz ją, `Ctrl+A`, `Ctrl+C`, wklej w rozmowie jako pierwszą wiadomość. Robisz to raz na sesję, nie raz na ticket.
 
 Asystent bez tej strony zgaduje — i zgaduje źle. Podpowie „sprawdź zakładkę Network" (u nas nic tam nie ma), wymyśli status, którego nie mamy, napisze raport po polsku zamiast po angielsku albo każe Ci założyć zgłoszenie na rzecz zamierzoną. Ticket opisuje **co** sprawdzić; ta strona mówi **jak** to zaraportować. Ticket nie powtarza tych zasad i nie będzie ich powtarzał.
 
@@ -26,6 +40,9 @@ Asystent bez tej strony zgaduje — i zgaduje źle. Podpowie „sprawdź zakład
 | **Bug ticket** | Osobne zgłoszenie na GitHubie z etykietą `type-bug`. Jeden błąd = jedno zgłoszenie. | **tester** |
 | **Etykieta `qa-blocked`** | Znacznik: „ten przebieg stoi, bo czegoś brakuje od właściciela”. | **tester** |
 | **Retest** | Ponowne sprawdzenie po naprawie. Trafia do ticketu buga, nie do starego ticketu QA. | właściciel zleca |
+| **PR** (*pull request*) | Propozycja zmiany w kodzie. Po *merge* zmiana trafia na `main` i sama wdraża się na staging. Kroki, po których widać ją w przeglądarce, są w sekcji `## How to check on staging` w opisie PR. | właściciel |
+| **Sprawdzenie zmiany na stagingu** | Przejście kroków z `## How to check on staging` na stagingu, po merge. Wynik: jeden komentarz pod PR. | **tester**, gdy właściciel go przypisze |
+| **Sprawdzenie PR przed merge** | Te same kroki, ale na localhost, zanim PR trafi na `main`. Wynik: review PR. | **tester**, tylko na prośbę właściciela |
 
 **Zapamiętaj jedno zdanie:** *scenariusze wykonujesz krok po kroku, AC podsumowujesz na koniec — i tylko to, co sam pokryłeś.*
 
@@ -267,6 +284,8 @@ nagłówka:
 | **Ticket QA** (`qa`) | **tester** | gdy przebieg jest zaraportowany i nic nie jest `BLOCKED` |
 | **Ticket buga** (`type-bug`) | **właściciel** | gdy poprawka jest wdrożona **i** retest zdany |
 | **Epic** (`QA-FE-00`) | **właściciel** | po całej serii |
+| **Twoje sprawdzenie zmiany na stagingu** (mergnięty PR) | **tester** — usuwa się z *Assignees* | gdy nic nie jest `BLOCKED` ani `NOT RUN — out of time` — [sekcja 14](#werdykt--co-robisz-na-końcu) |
+| **PR przed merge** | **właściciel** — merge albo zamknięcie | Twoje review to werdykt, nie merge — [sekcja 15](#werdykt) |
 
 Zamykasz **swój przebieg**, nie cudzą pracę. Buga, którego zgłosiłeś, nie zamykasz **nigdy** — nawet gdy po naprawie sam sprawdziłeś, że działa. O tym decyduje właściciel, bo tylko on wie, czy poprawka jest wdrożona na wszystkich środowiskach.
 
@@ -299,7 +318,7 @@ repozytorium. Komunikaty z aplikacji cytujesz **po polsku, 1:1, dokładnie tak, 
 **Id kroku cytujesz 1:1 z ticketu** — tak samo w raporcie, jak w tytule buga. Nie skracasz go
 i nie przenumerowujesz: to jest ten ciąg, po którym właściciel odnajdzie krok.
 
-W tickecie QA piszesz dokładnie dwa rodzaje komentarzy.
+W tickecie QA piszesz dokładnie dwa rodzaje komentarzy. **Pod PR** piszesz tylko wynik sprawdzenia — komentarz ([sekcja 14](#14-sprawdzenie-zmiany-na-stagingu)) albo review ([sekcja 15](#15-sprawdzenie-pr-przed-merge-localhost)) — pytania o jego kroki i, po poprawce, krótką notkę o ponownym sprawdzeniu kroku ([sekcja 14](#po-poprawce)).
 
 **1. Raport z przebiegu** — jeden komentarz: wklejony ze szkieletu **na starcie**, edytowany
 w trakcie, domknięty linią `Result` i `Conclusion` na końcu. Kształt i zasady:
@@ -366,6 +385,16 @@ This is a success message, so it should use the green success style.
 - Run report: <link to your run comment — menu `…` → Copy link>
 ```
 
+### Błąd ze sprawdzenia zmiany na stagingu
+
+Szablon jest ten sam. Zmieniają się trzy miejsca:
+
+- **Tytuł:** zamiast id kroku — numer PR i kroku: `Success message after e-mail change is red instead of green (PR #456, step 3)`.
+- **`Affects`:** `Step 3 of "How to check on staging" (PR: #456)`.
+- **`Related`:** link do PR i do Twojego komentarza ze sprawdzeniem — zamiast ticketu QA i test ID.
+
+Błąd znaleziony **przed merge** zwykle nie dostaje zgłoszenia — idzie do review ([sekcja 15](#czym-różni-się-od-sprawdzenia-na-stagingu)).
+
 ### Severity i priorytet — dwie różne osie
 
 Do tej pory mieliśmy tylko priorytet i wrzucaliśmy w niego dwie różne rzeczy naraz. Rozdzielamy je, bo się rozjeżdżają — i to jest normalne, nie błąd.
@@ -425,11 +454,13 @@ To nie są teoretyczne przestrogi. Każda z nich to prawdziwe zgłoszenie, któr
 | **Ściganie dokładnego brzmienia napisów** | Jeśli ticket mówi „powinien pojawić się komunikat o błędnym haśle”, a aplikacja pisze to innymi słowami, ale poprawnie — to jest `PASSED`. Wyjątek: gdy ticket wyraźnie każe skopiować dokładny tekst. |
 | **Założenie, że ticket ma rację** | Tickety pisane są z dokumentacji, a produkt idzie dalej. Gdy aplikacja przeczy **ticketowi**, to zwykle ticket jest stary — zgłoś to jako pytanie, nie jako błąd. Co innego, gdy aplikacja przeczy **sama sobie** (regulamin kontra zachowanie, dwa ekrany z różnymi zasadami): to jest błąd, zakładasz zgłoszenie — [sekcja 8](#zanim-założysz-zgłoszenie). |
 | **`PASSED` bez screenshota przy kroku jednorazowym** | Jedyny wiersz na stagingu z przejściem Unprocessed → Superseded (67.6) przeszedł test bez zrzutu ekranu, a późniejszy scenariusz go usunął. Twierdzenie „przed importem był Unprocessed” opiera się dziś wyłącznie na słowie testera i **nie da się go już nigdy zweryfikować** — wiersza nie ma. Trzeba było założyć osobny ticket (#730), żeby pokazać przejście jeszcze raz. Dlatego kroki jednorazowe wymagają dowodu także przy `PASSED` — [sekcja 5](#dowód--kiedy-jest-obowiązkowy). |
+| **`502` albo strona błędu w trakcie wdrożenia** | Staging wdraża się po każdym merge i na czas podmiany wersji znika na kilka–kilkanaście sekund. W TheKittySaver 14.09, przy sprawdzaniu zmiany, strona odpowiedziała `502` dokładnie w tych sekundach — żeby to ustalić, trzeba było czytać logi serwera. Jednorazowy `502`, który po minucie i F5 znika, zapisujesz z godziną w podpunkcie `Actual` i idziesz dalej. Powtarza się po odświeżeniu → normalne zgłoszenie. |
 
 ---
 
 ## 11. Rytm pracy
 
+- **Najpierw sprawdzenia PR, potem tickety QA** — kolejność jest [na górze strony](#trzy-rodzaje-zadań). Sprawdzenie zmiany na stagingu zrób najlepiej w dniu, w którym Cię przypisano: właściciel czeka na nie z decyzją o wydaniu na produkcję.
 - **Maksymalnie 3 tickety QA naraz na osobę.** Ticket sprawdzony dziś, a wykonany za trzy tygodnie, jest znowu nieaktualny.
 - **Każde zgłoszenie dostaje werdykt tego samego dnia** — `valid` / `by design + dlaczego` / `needs retest`. To zobowiązanie właściciela. Jeśli werdyktu nie ma po dobie, przypomnij w komentarzu.
 - **Kolejność ticketów bywa istotna.** Jeśli ticket mówi „wykonaj po #269”, to nie jest sugestia — import potrafi przestawić dane, na których opiera się inny scenariusz.
@@ -448,7 +479,7 @@ Też nie. Zostawiasz pusty, nadajesz `qa-blocked` i piszesz komentarz.
 Tak, przy zamykaniu — ale tylko te, które faktycznie pokryłeś. Linie `(owner-assisted)` i `(owner-only)` zostawiasz puste.
 
 **Kiedy zamykam ticket QA?**
-Sam, zaraz po komentarzu podsumowującym — o ile każdy krok ma status i żaden nie jest `BLOCKED`.
+Sam, zaraz po domknięciu raportu z przebiegu (linia `Result` i `Conclusion`) — o ile każdy krok ma status i żaden nie jest `BLOCKED`.
 
 **Czy mogę zamknąć buga, którego sam zgłosiłem?**
 Nie. Bugi zamyka właściciel, po wdrożeniu poprawki i zdanym reteście.
@@ -495,6 +526,21 @@ Nie. `NOT RUN` i idziesz dalej.
 
 **Aplikacja robi coś innego, niż mówi ticket. Błąd czy nie?**
 Najpierw pytanie w komentarzu. Ticket bywa nieaktualny częściej niż aplikacja.
+
+**Mam sprawdzać PR? Przecież nie testujemy PR-ów.**
+Nie testujesz PR-a, tylko zmianę, która już działa na stagingu. PR to miejsce, gdzie ta zmiana ma kroki (`## How to check on staging`) i gdzie zostaje wynik. W firmie z tablicą zadań to kolumna „Ready for QA” — u nas jej rolę gra mergnięty PR. Szczegóły: [sekcja 14](#14-sprawdzenie-zmiany-na-stagingu).
+
+**Czemu nie osobny ticket QA na każdy PR?**
+Bo byłby drugim zapisem tej samej rzeczy — kroki i wynik już są w PR. Osobny ticket QA powstaje tylko wtedy, gdy sprawdzenie jest większe niż kroki z PR — [sekcja 14](#kiedy-jednak-osobny-ticket-qa).
+
+**Skąd wiem, które PR czekają na mnie?**
+Z dwóch wyszukiwań: mergnięte PR przypisane do Ciebie (sprawdzenie na stagingu) — https://github.com/koniecdev/LotroKoniecDev/pulls?q=is%3Apr+is%3Amerged+assignee%3A%40me — i otwarte PR, w których ktoś prosi Cię o review (sprawdzenie przed merge) — https://github.com/koniecdev/LotroKoniecDev/pulls?q=is%3Apr+is%3Aopen+review-requested%3A%40me . Przypisanie albo prośba o review to cały sygnał; GitHub wyśle Ci też powiadomienie.
+
+**Co kończy sprawdzenie zmiany, skoro w LOTRO nie ma etykiety?**
+Komentarz z wynikiem i usunięcie się z *Assignees*. Na produkcję wypuszcza właściciel — Twój komentarz jest dla niego dowodem.
+
+**Czy mogę sam z siebie sprawdzić PR na localhost?**
+Nie. Tylko wtedy, gdy właściciel poprosi Cię o review — [sekcja 15](#15-sprawdzenie-pr-przed-merge-localhost).
 
 ---
 
@@ -567,6 +613,162 @@ Na górę ticketu idzie jedna linijka:
   się najczęściej. Wolno cytować **statyczne etykiety widoczne na stronie**: nazwę strony, napis na
   przycisku, nagłówek kolumny. Zamiast „pojawia się komunikat »Hasło zostało zmienione«” napisz
   „pojawia się potwierdzenie zmiany hasła”.
+
+---
+
+## 14. Sprawdzenie zmiany na stagingu
+
+### Co to jest
+
+Każda zmiana w aplikacji przychodzi jako **PR**. Po *merge* trafia na `main` i sama wdraża się na staging. Na produkcję idzie dopiero wtedy, gdy właściciel zatwierdzi wdrożenie w GitHubie — a przy zmianie, którą widać w przeglądarce, chce przed tym wiedzieć, że ktoś ją sprawdził.
+
+W firmie z zespołem QA to krok „Ready for QA”: zadanie wdrożone na środowisko testowe czeka, aż tester je sprawdzi. U nas tę rolę gra **mergnięty PR**:
+
+- ma kroki — sekcję `## How to check on staging` w opisie PR, po angielsku, z polskimi napisami z aplikacji; w LOTRO dopisuje ją właściciel, zanim Cię przypisze,
+- pod nim zapisujesz wynik, a właściciel czyta go przed wydaniem na produkcję.
+
+W LOTRO nie ma etykiety `staging-checked` (jest w TheKittySaver) — Twój komentarz jest jedynym zapisem sprawdzenia.
+
+**Nie testujesz PR-a. Sprawdzasz zmianę, która już działa na stagingu.** Ticket, którego dotyczy PR, zostawiasz w spokoju: nie otwierasz go ponownie i nie zakładasz nowego ticketu QA.
+
+### Skąd wiesz, co czeka
+
+Właściciel **przypisuje Cię** do mergniętego PR (pole *Assignees*), a GitHub wysyła Ci powiadomienie. Twoja kolejka to jedno wyszukiwanie — zapisz je w zakładkach:
+
+https://github.com/koniecdev/LotroKoniecDev/pulls?q=is%3Apr+is%3Amerged+assignee%3A%40me
+
+Po skończonym sprawdzeniu usuwasz się z *Assignees*, więc PR znika z tej listy. PR, do którego nikt Cię nie przypisał, zostawiasz.
+
+**PR bez sekcji `## How to check on staging`?** Nie wymyślasz kroków. Napisz pytanie pod PR i zostań przypisany, dopóki właściciel jej nie dopisze.
+
+### Zanim zaczniesz — dwie rzeczy
+
+**1. Czy zmiana jest już na stagingu?** Stopka LOTRO nie pokazuje wersji, więc sam tego nie sprawdzisz. Dlatego właściciel przypisuje Cię dopiero wtedy, gdy wdrożenie na staging się skończyło. Gdy kroki zupełnie nie pasują do tego, co widzisz (nie ma przycisku z pierwszego kroku), najpierw pytanie pod PR — to może być stara wersja, a nie błąd.
+
+**2. Czy masz wszystko, czego wymagają kroki?** Konto w odpowiednim stanie, dane, plik `exported.txt` od właściciela, konto admina — autor PR wypisuje to nad krokami. Brakuje czegoś, czego nie zrobisz sam w przeglądarce → ten krok jest `BLOCKED`.
+
+### Kształt komentarza
+
+Jeden komentarz pod PR. Statusy znaczą to samo co w [sekcji 4](#4-statusy--cztery-ani-jednego-więcej), dowody — jak w [sekcji 5](#dowód--kiedy-jest-obowiązkowy). Inne jest tylko to, co robisz po wyniku: PR nie ma checkboxów, a na PR **nie nadajesz `qa-blocked`** — co robisz przy każdym wyniku, mówi [werdykt niżej](#werdykt--co-robisz-na-końcu). Zmieniają się nagłówek i to, że zamiast `TCkk` piszesz numer kroku z opisu PR. Asystentowi wklejasz tę stronę i sekcję `## How to check on staging` — napisze komentarz tak samo jak raport z przebiegu.
+
+````markdown
+## Staging check — 2026-09-14 — @kyomeo
+
+**Environment:** https://staging.lotro-translator.pl — Firefox 155 / Windows 11 — started 20:05
+**Result:** 3 PASSED / 1 FAILED / 0 BLOCKED / 1 NOT RUN
+
+- Step 1 PASSED
+- Step 2 PASSED
+  - Extra: an address without "@" is refused with a message under the field.
+- Step 3 FAILED #123
+  - Actual: the success message is shown in a red box.
+  - ![screenshot](https://github.com/user-attachments/assets/…)
+- Step 4 PASSED — one-time
+  - Actual: the confirmation is shown, and the account page shows the new address.
+  - ![screenshot](https://github.com/user-attachments/assets/…)
+- Step 5 NOT RUN — owner-assisted
+
+**Conclusion:** the e-mail change works, but the success message looks like an error (#123).
+````
+
+Zasady:
+
+- **Godzina startu w nagłówku jest obowiązkowa.** Stopka nie pokazuje wersji, więc czas jest jedynym, co wiąże sprawdzenie z wdrożeniem.
+- **Jedna linia na każdy krok z PR**, z numerem przepisanym z opisu PR. Nie łączysz kroków („Steps 1–2”) i żadnego nie pomijasz — krok bez wyniku dostaje `NOT RUN` z powodem.
+- **Linia `Result` jak w [sekcji 5](#liczby--linia-result), ale bez pass rate** — przy kilku krokach nic nie mówi.
+- **To, co sprawdziłeś poza krokami**, wpisujesz jako podpunkt `- Extra: …` pod krokiem, którego dotyczy. Nie wchodzi do `Result`. Błąd znaleziony w ten sposób to normalne zgłoszenie ([sekcja 8](#8-zgłaszanie-błędu)).
+- **Krok jest niejasny albo aplikacja przeczy tylko krokowi?** Najpierw pytanie w komentarzu pod PR — opis PR bywa nieprecyzyjny tak samo jak ticket ([sekcja 10](#10-pułapki-które-już-nas-kosztowały)).
+- **`Conclusion` mówi wprost**, czy zmiana działa, a jeśli nie — co jest otwarte.
+
+### Werdykt — co robisz na końcu
+
+| Wynik | *Assignees* | Co jeszcze |
+|---|---|---|
+| Każdy krok `PASSED` | usuwasz się | nic — właściciel przeczyta komentarz |
+| Choć jeden `FAILED`, nic `BLOCKED` | usuwasz się | każdy `FAILED` to osobne zgłoszenie ([sekcja 8](#błąd-ze-sprawdzenia-zmiany-na-stagingu)), jego numer w linii kroku |
+| Choć jeden `BLOCKED` | **zostajesz** | w `Conclusion` napisz, czego brakuje; gdy właściciel dostarczy, dokańczasz **w tym samym komentarzu** |
+| Reszta `PASSED`, ale krok `NOT RUN — owner-assisted` | usuwasz się | w `Conclusion`: „step N waits for the owner” |
+
+Nie zdążyłeś (`NOT RUN — out of time`)? Zostajesz przypisany i kończysz w tym samym komentarzu.
+
+### Po poprawce
+
+`FAILED` wraca do właściciela jako zgłoszenie. Poprawka przychodzi w **nowym PR** i właściciel przypisze Cię do jego sprawdzenia — jego kroki zawierają ten, który oblał. Gdy nowy PR przejdzie, pod pierwotnym PR piszesz krótki komentarz: `Step 3 re-checked on #789 — PASSED: <link to the comment>`.
+
+### Kiedy jednak osobny ticket QA
+
+Tylko wtedy, gdy sprawdzenie jest większe niż kroki z PR: wymaga kilku sesji, danych od właściciela albo obu środowisk. Taki ticket pisze właściciel ([sekcja 13](#13-pisanie-ticketu-qa)). Sam nie zamieniasz kroków z PR na ticket QA.
+
+---
+
+## 15. Sprawdzenie PR przed merge (localhost)
+
+### Co to jest i kiedy
+
+Wyjątek od reguły „staging i przeglądarka”. Przechodzisz te same kroki `## How to check on staging`, ale na własnym komputerze i **zanim** PR trafi na `main`. Właściciel prosi o to przy zmianach ryzykownych — takich, w których błąd wykryty dopiero na stagingu kosztowałby kolejną rundę poprawek i wdrożeń. W TheKittySaver tak było z #819: review przed merge znalazło błąd, zanim trafił na `main`.
+
+W firmie to „testowanie na branchu”. Robi się je rzadko, bo jest drogie: środowisko stawiasz sam.
+
+- **Tylko na wyraźną prośbę.** Sygnałem jest prośba o review: właściciel dodaje Cię w polu *Reviewers*, a GitHub wysyła powiadomienie. Kolejka:
+  https://github.com/koniecdev/LotroKoniecDev/pulls?q=is%3Apr+is%3Aopen+review-requested%3A%40me
+- **Nie recenzujesz kodu.** Oceniasz zachowanie aplikacji. Jeśli przy okazji zobaczysz w kodzie możliwą przyczynę błędu, dopisz ją jako `Hint (not verified)` — to podpowiedź, nie obowiązek.
+- **Nie zastępuje sprawdzenia na stagingu.** Localhost to nie staging: maile lądują w Mailpit zamiast w skrzynce, serwer logowania i baza są lokalne, dane są tylko Twoje. Po merge i tak może przyjść sprawdzenie zmiany ([sekcja 14](#14-sprawdzenie-zmiany-na-stagingu)).
+
+### Środowisko
+
+Instrukcja uruchomienia jest w repozytorium: https://github.com/koniecdev/LotroKoniecDev#run-the-tms-locally-dev. W skrócie: Docker Desktop i .NET SDK, potem `pwsh ./scripts/up.ps1`, jednorazowo `dotnet dev-certs https --trust`, a na końcu trzy aplikacje w osobnych terminalach — logowanie (`src/AuthSystem/LotroKoniecDev.AuthSystem.API`), TMS (`src/TranslationSystem/LotroKoniecDev.TranslationSystem.API`) i frontend (`src/Frontend/LotroKoniecDev.Frontend`) → https://localhost:7017.
+
+- **Sprawdzasz dokładnie ten commit, którego dotyczy prośba.** Przed startem: `git fetch`, `git switch <branch z PR>`, `git pull`. Skrót commita (`git rev-parse --short HEAD`) idzie do nagłówka review. Właściciel dopisał poprawkę → pobierasz ją, zanim zaczniesz retest.
+- **Konto zakładasz lokalnie.** Lokalny stack ma własny serwer logowania i własną bazę, więc konto ze stagingu tu nie działa. Maile (np. potwierdzenie konta) czytasz w Mailpit: http://localhost:8025.
+- **Konto admina i pliki `exported.txt`**, jeśli kroki ich wymagają, dostarcza właściciel — brak = `BLOCKED`.
+
+### Sekrety
+
+Do lokalnego stacku LOTRO **nie potrzebujesz żadnego sekretu od właściciela** — `scripts/up.ps1` sam tworzy lokalny plik `.env` z wartościami do pracy na własnym komputerze. Ten plik zostaje u Ciebie: nie commitujesz go i nie wklejasz jego zawartości do review ani do asystenta. Gdyby ktoś poprosił Cię o sekret ze stagingu albo produkcji do pracy lokalnej, to pomyłka — napisz do właściciela.
+
+### Kształt review
+
+Review wysyłasz z PR: zakładka **Files changed** → przycisk review (*Review changes* / *Submit review*) → treść → werdykt → wysłanie. Linie kroków piszesz tak samo jak w [sekcji 14](#kształt-komentarza); inne są nagłówek, commit zamiast godziny i opis błędu.
+
+````markdown
+## Pre-merge check — 2026-09-13 — @kyomeo
+
+**Environment:** local stack (`scripts/up.ps1` + auth, TMS and frontend on the host, https://localhost:7017) — commit `e4129a6` — Firefox 155 / Windows 11
+**Scope:** all 5 steps of "How to check on staging"
+**Result:** 4 PASSED / 1 FAILED / 0 BLOCKED / 0 NOT RUN
+
+- Step 1 PASSED
+- Step 2 PASSED
+- Step 3 FAILED
+  - Steps to reproduce: sign in, open `/account`, change the e-mail address and confirm it from the mail in Mailpit.
+  - Actual: the message „Adres e-mail Twojego konta został zmieniony” is shown in a red box.
+  - Expected (PR body, step 3): a green success message.
+  - ![screenshot](https://github.com/user-attachments/assets/…)
+- Step 4 PASSED — one-time
+  - ![screenshot](https://github.com/user-attachments/assets/…)
+- Step 5 PASSED
+
+**Hint (not verified):** the message seems to be rendered with the error style.
+**Conclusion:** the e-mail change works; only the success message looks like an error.
+````
+
+### Czym różni się od sprawdzenia na stagingu
+
+- **`FAILED` nie dostaje zgłoszenia.** Tego błędu nie ma na `main`, więc nie ma czego zgłaszać: kroki, `Actual`, `Expected` i dowód idą do review, pod linię kroku. Właściciel poprawia go w tym samym PR.
+- **Wyjątek: błąd, który już jest na `main`.** Podejrzewasz, że jest starszy niż PR? Sprawdź go na stagingu. Powtarza się tam → normalne zgłoszenie ([sekcja 8](#8-zgłaszanie-błędu)) i jego numer w linii. Nie masz jak sprawdzić → napisz to w review wprost; właściciel zdecyduje.
+- **`Scope`** mówi, które kroki przeszedłeś. Przy reteście zwykle nie wszystkie.
+
+### Werdykt
+
+| Wynik kroków ze `Scope` | Werdykt w GitHubie |
+|---|---|
+| wszystkie `PASSED` | **Approve** |
+| choć jeden `FAILED` | **Request changes** |
+| nic `FAILED`, ale coś `BLOCKED` albo `NOT RUN` | **Comment** — w `Conclusion` napisz, czego brakuje |
+
+- **Approve to nie merge.** Merge robi właściciel. Twoje Approve jest werdyktem testera, który właściciel czyta przed merge.
+- **Retest po poprawce:** właściciel pisze pod PR, co zmienił i które kroki powtórzyć, i ponownie prosi Cię o review. Robisz **nowe review** — nie edytujesz starego — z nowym commitem w nagłówku i `Scope` ograniczonym do tych kroków. Jedno review = jeden przebieg, jak raport w [sekcji 5](#5-raport-z-przebiegu).
+- **Numery kroków się nie przesuwają.** Gdy poprawka wymaga nowego kroku, właściciel dopisuje go na końcu listy, więc numer z Twojego pierwszego review dalej wskazuje ten sam krok.
 
 ---
 
