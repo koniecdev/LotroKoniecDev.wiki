@@ -8,6 +8,10 @@ Dokumentacja biznesowa projektu: jak działa produkt i jak testujemy. Pełna lis
 
 Zanim zapytasz o cokolwiek związanego z przebiegiem testów — sprawdź tam. Jeśli odpowiedzi nie ma, zadaj pytanie w komentarzu do ticketu, a odpowiedź trafi na tę stronę.
 
+## Konto użytkownika
+
+**[Rejestracja i zmiana adresu e-mail](Rejestracja-i-zmiana-adresu-e-mail)** — co odpowiadają oba formularze i jakie maile przychodzą. Żaden z nich nie mówi obcej osobie, czy adres ma już konto.
+
 ## Jak działa produkt — czytaj w tej kolejności
 
 Pięć stron niżej to jedna historia pocięta na kawałki. Czytane od góry do dołu składają się na cały cykl życia tekstu w projekcie, a każda następna zakłada, że znasz poprzednią.
