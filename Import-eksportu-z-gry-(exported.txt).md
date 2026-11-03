@@ -157,11 +157,11 @@ To poprawna architektura: program konsolowy na Windows bez problemu rozmawia z s
 
 ## Co jest planem, a nie stanem obecnym
 
-Zbiorczo dla całej dokumentacji importu — świadomie, żeby tester nie wziął tego za funkcję:
+Zbiorczo dla całej dokumentacji importu — świadomie, żeby czytelnik nie wziął tego za funkcję:
 
 - watcher z mailem o nowej wersji (ticket #85, post-MVP) — oznaczony „docelowo” w [Wersji gry](Wersja-gry-‐-GameVersion);
 - odcisk zawartości plików gry w eksporcie (nie istnieje, nie ma ticketu) — oznaczony „gdybyśmy kiedyś chcieli” w [Wersji gry](Wersja-gry-‐-GameVersion);
 - ślad po użyciu checkboxa „Zezwól na masowe usuwanie” (nie istnieje) — oznaczony wprost w sekcji o progu 20% w [Imporcie do TMS](Import-do-TMS);
 - zmiana kolejności argumentów przez tłumacza (rozbieżność wiki ↔ produkt) — oznaczona wyżej, w sekcji o `args_order`.
 
-Szkic notatek, z którego powstał [Mechanizm diff](Mechanizm-diff), jest w historii tej strony (rewizja z 26.08.2026, sprzed poprawki) — nie zostaje w treści, bo część zapisanych tam założeń nie zgadza się z tym, co produkt robi dzisiaj, a tester czyta tę stronę jak stan faktyczny.
+Szkic notatek, z którego powstał [Mechanizm diff](Mechanizm-diff), jest w historii tej strony (rewizja z 26.08.2026, sprzed poprawki) — nie zostaje w treści, bo część zapisanych tam założeń nie zgadza się z tym, co produkt robi dzisiaj, a czytelnik czyta tę stronę jak stan faktyczny.

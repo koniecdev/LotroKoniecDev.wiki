@@ -70,7 +70,7 @@ Technicznie porównanie działa na treści: import zestawia przychodzący plik z
 
 Wersja gry robi trzy inne rzeczy:
 
-1. **Daje wspólny język.** „Tłumaczenie pokrywa 49.4”, „ten tekst zniknął w 48.1 i wrócił w 49” — bez numeru mamy tylko daty importów, co działa tak samo, ale rozmawia się o tym o wiele gorzej. Porządek w głowie i w komunikacji z testerami i graczami.
+1. **Daje wspólny język.** „Tłumaczenie pokrywa 49.4”, „ten tekst zniknął w 48.1 i wrócił w 49” — bez numeru mamy tylko daty importów, co działa tak samo, ale rozmawia się o tym o wiele gorzej. Porządek w głowie i w komunikacji z graczami.
 2. **Zmusza człowieka do zadania sobie pytania.** Bez wersji założenie „importowany plik jest z najnowszej gry” jest ukryte — nikt go nie wypowiada, więc nikt go nie sprawdza. Z wersją admin musi wybrać z listy, do której wersji wgrywa. To moment, w którym ma szansę pomyśleć: „chwila, ten plik robiłem przed patchem”. System nadal nic nie sprawdza, ale wymusza sprawdzenie na człowieku.
 3. **Zapisuje się przy każdym tekście.** Każdy wiersz w bazie nosi wersję, w której się pojawił, w której ostatni raz zmienił mu się angielski i w której zniknął z gry. Z tego robi się zdanie „ten tekst zniknął w 48.1”.
 

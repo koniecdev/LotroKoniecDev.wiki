@@ -1,12 +1,6 @@
 # LotroKoniecDev — wiki
 
-Dokumentacja biznesowa projektu: jak działa produkt i jak testujemy. Pełna lista stron jest z prawej strony.
-
-## Dla testerów
-
-**[Workflow testera](Workflow-testera)** — jedyne źródło prawdy o tym, jak testujemy: statusy, checkboxy, raport z przebiegu w komentarzu, zgłaszanie błędów, kto co zamyka.
-
-Zanim zapytasz o cokolwiek związanego z przebiegiem testów — sprawdź tam. Jeśli odpowiedzi nie ma, zadaj pytanie w komentarzu do ticketu, a odpowiedź trafi na tę stronę.
+Dokumentacja biznesowa projektu: jak działa produkt. Pełna lista stron jest z prawej strony.
 
 ## Konto użytkownika
 

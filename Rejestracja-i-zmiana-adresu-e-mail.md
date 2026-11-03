@@ -47,7 +47,3 @@ Inne odpowiedzi formularza:
 - Do sprawdzenia, co przychodzi przy adresie z kontem, potrzebujesz **dwóch skrzynek**, do których masz dostęp: jedną zakładasz konto, drugą próbujesz zarejestrować lub zmienić adres na tę pierwszą.
 - Strona nigdy nie powie „konto już istnieje” — błędem jest dopiero sytuacja, w której powie.
 - Dwa razy ten sam formularz z tym samym adresem w ciągu kwadransa to dwie z trzech prób limitu. Jeśli testujesz kilka scenariuszy na jednej skrzynce, licz się z komunikatem o limicie.
-
-## Powiązane artykuły
-
-- **[Workflow testera](Workflow-testera)** — jak zgłaszać wyniki i błędy.
