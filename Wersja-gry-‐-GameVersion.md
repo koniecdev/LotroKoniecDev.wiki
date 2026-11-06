@@ -56,7 +56,7 @@ Kilka rzeczy, na które można się nadziać:
 - Wersję dodaje tylko admin.
 - Wersji ze statusem `Processed` nie da się usunąć.
 - Wersje `Unprocessed` i `Superseded` można usunąć.
-- Numer wersji może mieć maksymalnie 12 znaków.
+- Numer wersji może mieć maksymalnie 11 znaków, licząc kropki (np. `123.456.789`).
 - Zera z przodu też są wycinane: wpisane `047` zapisze się jako `47`.
 ## `exported.txt` nie wie, z której wersji gry pochodzi
 
