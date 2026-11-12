@@ -1,0 +1,40 @@
+# Wersje systemu
+
+Ta strona mówi, co znaczy numer wydania naszego systemu i kiedy przyjdzie wersja 1.0. Chodzi o wersję **naszego** projektu, nie gry: numer patcha LOTRO opisuje strona [Wersja gry — GameVersion](Wersja-gry-‐-GameVersion).
+
+## Numer wydania
+
+Każde wydanie ma numer w formie `vX.Y.Z`, na przykład `v0.1.0`.
+
+- **Y** (środkowa liczba) rośnie, kiedy dochodzi coś, co zauważy tłumacz albo gracz.
+- **Z** (ostatnia liczba) rośnie, kiedy wydanie zawiera tylko poprawki.
+- **X** zmienia się raz: z 0 na 1, przy wydaniu dla graczy.
+
+Nie każda zmiana dostaje numer. Każda zmiana i tak trafia na serwer. Numer to zakładka, która mówi: „to jest wydanie”. Numerów nie przypisujemy z góry do funkcji, bo kolejność prac się zmienia. Numer po prostu rośnie przy kolejnym wydaniu.
+
+## Teraz: wersje 0.x
+
+0.x znaczy: system działa i jest używany, ale wciąż się zmienia.
+
+Pierwsza oficjalna wersja to **0.1.0**. Wychodzi, kiedy praca tłumaczy trafia do codziennej kopii zapasowej. Od 11 listopada 2026 na stronie pracuje tłumacz spoza projektu, a jego pracy nie da się odtworzyć ręcznie.
+
+## 1.0: wydanie dla graczy
+
+Wersja 1.0 wychodzi, kiedy wszystkie punkty poniżej są prawdą:
+
+1. **Gracz instaluje jeden program, klika „Graj” i gra po polsku.** Nie instaluje .NET, nie uruchamia plików `.bat` i nie wpisuje adresu serwera.
+2. **Aktualizacja gry niczego nie psuje** i nie wymaga od gracza ręcznej pracy.
+3. **Praca tłumaczy jest bezpieczna przed awarią i przed wandalem.** Jest codzienna kopia zapasowa, jedno konto nie zniszczy całego dorobku, a zmiany jednej osoby da się cofnąć bez cofania całej bazy.
+4. **Admin może odesłać tłumaczenie z powodem**, a tłumacz ten powód widzi.
+5. **Przed wydaniem jest przegląd bezpieczeństwa** wszystkich ścieżek w systemie.
+
+Tickety, które do tego prowadzą, zbiera epic [#1346](https://github.com/koniecdev/LotroKoniecDev/issues/1346).
+
+## Po 1.0
+
+- **Katalog treści gry** (questy, przedmioty i reszta danych z LOTRO Companion) przychodzi w wersjach 1.x. Katalog nigdy nie zmienia tłumaczeń ani pliku, który pobiera gracz, więc gracz nic bez niego nie traci. Przyspiesza za to pracę tłumaczy.
+- Wszystko, co w backlogu ma etykietę `post-mvp`, przychodzi po 1.0.
+
+## Powiązane artykuły
+
+- **[Wersja gry — GameVersion](Wersja-gry-‐-GameVersion)**: numer patcha gry, czyli zupełnie inny numer niż ten na tej stronie.

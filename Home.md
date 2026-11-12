@@ -6,6 +6,10 @@ Dokumentacja biznesowa projektu: jak działa produkt. Pełna lista stron jest z 
 
 **[Rejestracja i zmiana adresu e-mail](Rejestracja-i-zmiana-adresu-e-mail)** — co odpowiadają oba formularze i jakie maile przychodzą. Żaden z nich nie mówi obcej osobie, czy adres ma już konto.
 
+## Wydania
+
+**[Wersje systemu](Wersje-systemu)** — co znaczy numer wydania, takiego jak `v0.1.0`, i kiedy przyjdzie wersja 1.0.
+
 ## Jak działa produkt — czytaj w tej kolejności
 
 Pięć stron niżej to jedna historia pocięta na kawałki. Czytane od góry do dołu składają się na cały cykl życia tekstu w projekcie, a każda następna zakłada, że znasz poprzednią.
