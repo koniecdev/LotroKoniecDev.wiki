@@ -25,8 +25,12 @@ Wersja 1.0 wychodzi, kiedy wszystkie punkty poniżej są prawdą:
 1. **Gracz instaluje jeden program, klika „Graj” i gra po polsku.** Nie instaluje .NET, nie uruchamia plików `.bat` i nie wpisuje adresu serwera.
 2. **Aktualizacja gry niczego nie psuje** i nie wymaga od gracza ręcznej pracy.
 3. **Praca tłumaczy jest bezpieczna przed awarią i przed wandalem.** Jest codzienna kopia zapasowa, jedno konto nie zniszczy całego dorobku, a zmiany jednej osoby da się cofnąć bez cofania całej bazy.
-4. **Admin może odesłać tłumaczenie z powodem**, a tłumacz ten powód widzi.
-5. **Przed wydaniem jest przegląd bezpieczeństwa** wszystkich ścieżek w systemie.
+4. **Tekst zatwierdza ktoś inny niż jego autor.** Rolę Recenzent nadaje admin. Recenzent albo admin zatwierdza tłumaczenie albo odsyła je z powodem, a tłumacz ten powód widzi. Autor nigdy nie zatwierdza własnego tekstu. Konta prosto z rejestracji nie mają roli Recenzent, więc nawet kilka takich kont nie wypchnie niczego do gry.
+5. **Jest glosariusz.** To jedna lista ustalonych terminów, którą prowadzą recenzenci i admin. Zmiana hasła obowiązuje od razu i zostaje w historii. Edytor pokazuje termin i jego polską wersję, kiedy termin występuje w tłumaczonym tekście.
+6. **Powtarzalne teksty nie wymagają powtarzalnej pracy.** Teksty, które różnią się tylko liczbą, tłumaczy się raz, jednym wzorem dla całej grupy. Długie identyczne zdanie (od czterech słów) kopiuje się samo do pozostałych wierszy z tym samym tekstem. Krótki tekst (od jednego do trzech słów) dostaje tylko podpowiedź, bo to samo krótkie słowo znaczy w różnych miejscach co innego. Grupa i jej kopie przechodzą jednym akceptem.
+7. **Admin może wgrać szkice tłumaczeń z AI.** Szkic ma w historii oznaczenie AI i czeka na akcept recenzenta. Sam nigdy nie trafia do gry i nie zastępuje tekstu, który napisał człowiek.
+8. **Wiemy, co znaczą znaczniki gramatyczne** na końcu nazw w tekstach gry (na przykład `[m]` albo `[p]`) i jak gra skleja nazwy z kilku części. Tłumacz ma jasną regułę, co z nimi robić.
+9. **Przed wydaniem jest przegląd bezpieczeństwa** wszystkich ścieżek w systemie.
 
 Tickety, które do tego prowadzą, zbiera epic [#1346](https://github.com/koniecdev/LotroKoniecDev/issues/1346).
 
