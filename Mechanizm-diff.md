@@ -31,7 +31,7 @@ Po pierwszym imporcie na czystą bazę wypełnione są tylko: klucz, angielski, 
 | `Approved` | Zatwierdzone | polski przeszedł review |
 | `NeedsReview` | Do ponownego sprawdzenia | polski istnieje, ale angielski pod spodem się zmienił |
 
-**Do `polish.txt` trafiają wyłącznie wiersze `Zatwierdzone`, które nie zniknęły z gry.** To jedyna bariera przed wandalizmem: bez niej wystarczyłby jeden troll wpisujący bzdury, żeby poszły prosto do gry. Czego przy tym brakuje — nie ma jawnej historii zmian tłumaczenia, więc po takim incydencie nie da się pokazać, kto co zmienił, ani cofnąć tego jednym ruchem (ticket #50, post-MVP).
+**Do `polish.txt` trafiają wyłącznie wiersze `Zatwierdzone`, które nie zniknęły z gry.** To jedyna bariera przed wandalizmem: bez niej wystarczyłby jeden troll wpisujący bzdury, żeby poszły prosto do gry. Czego przy tym brakuje — dziś nie ma jawnej historii zmian tłumaczenia, więc po takim incydencie nie da się pokazać, kto co zmienił, ani cofnąć tego jednym ruchem. Historia i przywracanie wcześniejszej wersji są w drodze (#50).
 
 ## Co się dzieje z tekstem przy imporcie
 
@@ -78,11 +78,17 @@ Nic go nie powiadamia — ani mail, ani komunikat po zalogowaniu. Zmiana jest wi
 - w edytorze pojawia się dodatkowy panel **„Poprzednia wersja angielska (do porównania)”**, czyli dokładnie ten angielski, pod który powstał obecny polski tekst;
 - teksty usunięte z gry po prostu znikają z listy i z licznika postępu.
 
-Kiedy tłumacz zapisze poprawkę, wiersz wraca do statusu **Wersja robocza** — niezależnie od tego, z czego startował. Zatwierdzenie kasuje `PreviousSourceText`, bo od tego momentu nie ma już starego angielskiego do porównywania.
+> **Nowa reguła, wchodzi z #1384 (jeszcze nie działa na produkcji).** Zapis tłumacza nie zmienia tego, co dostają gracze. Każdy zapis to propozycja, która czeka na recenzenta albo admina. Do `polish.txt` dalej trafia ostatni zatwierdzony tekst, dopóki ktoś nie zatwierdzi nowej propozycji. Nowy zapis zastępuje propozycję, która jeszcze czeka, a stara zostaje w historii jako „zastąpiona”.
+>
+> Do czasu wdrożenia #1384 działa stara reguła: kiedy tłumacz zapisze poprawkę, wiersz wraca do statusu **Wersja robocza** — niezależnie od tego, z czego startował — i wypada z `polish.txt`, dopóki ktoś go znowu nie zatwierdzi.
+
+Zatwierdzenie kasuje `PreviousSourceText`, bo od tego momentu nie ma już starego angielskiego do porównywania.
 
 ## Zatwierdzanie tekstu „Do ponownego sprawdzenia”
 
 Recenzent może zatwierdzić taki wiersz **bez żadnej edycji**. To świadoma ścieżka: „przeczytałem nowy angielski, stare tłumaczenie nadal pasuje”. Tak działa scenariusz, w którym SSG tylko dopisało przed tekstem nick gracza.
+
+Gdy wejdzie reguła, że nikt nie zatwierdza własnego tekstu (#1368), ten przypadek będzie z niej wyjęty: tekst był już w grze, więc ponownie zatwierdzić go może także jego autor.
 
 Ma to swoją cenę i warto ją znać: zatwierdzony wiersz dostaje odcisk **nowego** angielskiego, więc Patcher wgra go graczom. Kliknięcie „Zatwierdź” na tekście do ponownego sprawdzenia jest decyzją, a nie formalnością.
 
@@ -92,5 +98,5 @@ Dotyczy to również zaznaczania wielu wierszy na liście i przycisku **„Zatwi
 
 - Nie kasuje niczego na stałe. Usunięcie tekstu z gry to zawsze oznaczenie wiersza, nigdy `DELETE`.
 - Nie zna wersji gry inaczej niż jako stempel. Całe porównanie działa na treści; numer wersji tylko się przy wierszach zapisuje.
-- Nie prowadzi historii tłumaczeń. Wiadomo, kto wpisał i kto zatwierdził **ostatnią** wersję tekstu, i nic poza tym (#50).
+- Nie prowadzi historii tłumaczeń i nie dopisze do niej niczego także po wejściu propozycji (#1384): import zmienia tylko angielski i status. Dziś wiadomo, kto wpisał i kto zatwierdził **ostatnią** wersję tekstu, i nic poza tym; historia jest w drodze (#50).
 - Nie zapisuje samego faktu importu. Nie ma tabeli importów ani listy „co zrobił import z 25.08” — bilans widać tylko raz, na ekranie zaraz po imporcie.
