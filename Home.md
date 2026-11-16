@@ -28,7 +28,7 @@ SSG wypuszcza patch do gry
 1. **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))** — zacznij tutaj. Skąd biorą się teksty gry, czym różni się TMS od Patchera i co znaczy każda kolumna wiersza. Kolejne strony używają tych pojęć i nie tłumaczą ich drugi raz.
 2. **[Wersja gry — GameVersion](Wersja-gry-‐-GameVersion)** — po co w ogóle unieważniamy tłumaczenia: SSG zmienia angielski, a stary polski zaczyna kłamać. Do tego numeracja wersji, trzy statusy i powód, dla którego wersję wpisuje człowiek, a nie automat.
 3. **[Import exported.txt do TMS](Import-do-TMS)** — sam moment wgrania pliku: kto ma do tego prawo, co system sprawdza, kiedy odrzuca całość i co admin widzi po imporcie.
-4. **[Mechanizm diff](Mechanizm-diff)** — co import zrobił z pojedynczym tekstem: cztery statusy tłumaczenia i los tekstu nowego, zmienionego, usuniętego i przywróconego.
+4. **[Mechanizm diff](Mechanizm-diff)** — co import zrobił z pojedynczym tekstem: pięć statusów tłumaczenia i los tekstu nowego, zmienionego, usuniętego i przywróconego.
 5. **[Opóźniony import](Opóźniony-import)** — domknięcie: co się dzieje w oknie między patchem SSG a wgraniem pliku. Gracz nie traci nic, tłumacz traci część pracy do obejrzenia drugi raz — i dlaczego akurat tak.
 
 Jeśli szukasz jednej konkretnej rzeczy, nie musisz czytać po kolei. Każda strona kończy się listą **Powiązane artykuły**, więc równie dobrze wchodzi się w to z dowolnego miejsca.

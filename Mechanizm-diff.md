@@ -13,7 +13,7 @@ Po imporcie każdy pojedynczy tekst z gry jest jednym wierszem w tabeli `Transla
 | `ArgsOrder`, `ArgsId` | kolumny argumentów z eksportu |
 | `TranslatedText` | polskie tłumaczenie, jeśli już powstało |
 | `PreviousSourceText` | poprzedni angielski — wypełniany tylko wtedy, gdy jest co porównywać (patrz niżej) |
-| `Status` | jeden z czterech statusów |
+| `Status` | jeden z pięciu statusów |
 | `IntroducedInVersion` | wersja gry, w której ten tekst pojawił się u nas pierwszy raz |
 | `LastSourceChangeInVersion` | wersja gry, w której SSG ostatnio zmieniło mu angielski |
 | `RemovedInVersion` | wersja gry, w której tekst zniknął z gry; puste = tekst jest w grze |
@@ -22,7 +22,7 @@ Po imporcie każdy pojedynczy tekst z gry jest jednym wierszem w tabeli `Transla
 
 Po pierwszym imporcie na czystą bazę wypełnione są tylko: klucz, angielski, kolumny argumentów, `IntroducedInVersion` i daty. Reszta jest pusta, a każdy wiersz ma status `Nieprzetłumaczone`.
 
-## Cztery statusy
+## Pięć statusów
 
 | Status w bazie | Etykieta na stronie | Znaczenie |
 |---|---|---|
@@ -30,8 +30,21 @@ Po pierwszym imporcie na czystą bazę wypełnione są tylko: klucz, angielski, 
 | `Draft` | Wersja robocza | ktoś wpisał polski, nikt tego jeszcze nie zatwierdził |
 | `Approved` | Zatwierdzone | polski przeszedł review |
 | `NeedsReview` | Do ponownego sprawdzenia | polski istnieje, ale angielski pod spodem się zmienił |
+| `NothingToTranslate` | Nie do tłumaczenia | w angielskim nie ma nic do przetłumaczenia, a polskiego nie ma (patrz niżej) |
 
 **Do `polish.txt` trafiają wyłącznie wiersze `Zatwierdzone`, które nie zniknęły z gry.** To jedyna bariera przed wandalizmem: bez niej wystarczyłby jeden troll wpisujący bzdury, żeby poszły prosto do gry. Czego przy tym brakuje — dziś nie ma jawnej historii zmian tłumaczenia, więc po takim incydencie nie da się pokazać, kto co zmienił, ani cofnąć tego jednym ruchem. Historia i przywracanie wcześniejszej wersji są w drodze (#50).
+
+### Wiersze bez niczego do tłumaczenia
+
+> **Nowa reguła, wchodzi z #1421 i #1422 (jeszcze nie działa na produkcji).**
+
+Część tekstów gry nie ma w sobie nic do przełożenia na polski. Są puste, mają same kropki albo sam znak nowej linii, albo są notatkami, które twórcy gry zostawili dla siebie (`DNT`, `TBD`). Bez osobnego statusu wiszą na liście jako praca do zrobienia i zaniżają postęp. W listopadzie 2026 było ich około 57 tysięcy, czyli 7% wszystkich tekstów.
+
+- Status **Nie do tłumaczenia** nadaje import, sam, wierszowi bez polskiego. Dzieje się tak, kiedy po usunięciu placeholderów `<--DO_NOT_TOUCH!-->` i znaczników gramatycznych (na przykład `[ps]`) nie zostaje żadna litera, albo kiedy angielski jest na stałej liście notatek twórców gry: zaczyna się od słowa `DNT`, jest dokładnie `TBD` albo dokładnie `This is your objective description.`.
+- Wiersz z polskim nigdy nie dostaje tego statusu od reguły. Nic nie zastępuje tekstu, który napisał człowiek.
+- Admin może ten status nadać albo zdjąć ręcznie, tylko na wierszu bez polskiego. Zmiana trafia do historii wiersza.
+- Takiego wiersza nie ma na liście tłumaczy (filtr statusu dalej go pokazuje), nie liczy się do żadnego licznika postępu i nie trafia do `polish.txt`. Tłumacz nie może wpisać do niego polskiego. Jeśli tekst jednak trzeba przetłumaczyć, admin najpierw zdejmuje status.
+- Gdy gra zmieni angielski takiego wiersza, reguła sprawdza nowy tekst od nowa. Ręczna decyzja admina dotyczyła starego tekstu i nie przechodzi na nowy.
 
 ## Co się dzieje z tekstem przy imporcie
 
@@ -39,7 +52,7 @@ Porównanie idzie po kluczu `FileId` + `GossipId`, a treść porównuje się skr
 
 ### Tekst nowy (klucza nie było w bazie)
 
-Wpada jako `Nieprzetłumaczone` ze stemplem `IntroducedInVersion`. Tak wygląda nowy quest pack.
+Wpada jako `Nieprzetłumaczone` ze stemplem `IntroducedInVersion`. Tak wygląda nowy quest pack. Tekst, w którym nie ma nic do przetłumaczenia, wpada jako `Nie do tłumaczenia` (#1421).
 
 ### Tekst bez zmian
 
@@ -49,7 +62,8 @@ Nic się nie dzieje. To jest normalny los zdecydowanej większości wierszy przy
 
 Angielski w bazie zostaje nadpisany nowym i dostaje stempel `LastSourceChangeInVersion`. Co dalej — zależy od tego, czy było już polskie tłumaczenie:
 
-- **Był `Nieprzetłumaczone`** — tylko podmiana angielskiego. `PreviousSourceText` zostaje pusty, bo nie ma czego z czym porównywać.
+- **Był `Nieprzetłumaczone`** — tylko podmiana angielskiego. `PreviousSourceText` zostaje pusty, bo nie ma czego z czym porównywać. Jeśli w nowym angielskim nie ma nic do przetłumaczenia, wiersz dostaje `Nie do tłumaczenia` (#1421).
+- **Był `Nie do tłumaczenia`** — reguła sprawdza nowy angielski od nowa: wiersz zostaje przy tym statusie albo wraca do `Nieprzetłumaczone` (#1421).
 - **Był `Wersja robocza` albo `Zatwierdzone`** — status leci na `Do ponownego sprawdzenia`, a stary angielski ląduje w `PreviousSourceText`. Tłumaczenia **nie kasujemy**: bardzo często nadal jest w większości dobre (SSG dopisało jedno zdanie albo przestawiło szyk) i wyrzucenie go byłoby marnowaniem cudzej pracy.
 - **Był już `Do ponownego sprawdzenia`** — status zostaje, a `PreviousSourceText` **nie** jest nadpisywany. Celowo: tłumacz ma dalej widzieć ten angielski, pod który pisał swój tekst, a nie wersję pośrednią, której nigdy nie widział.
 
