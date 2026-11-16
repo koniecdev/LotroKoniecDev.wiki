@@ -12,6 +12,8 @@ Każde wydanie ma numer w formie `vX.Y.Z`, na przykład `v0.1.0`.
 
 Nie każda zmiana dostaje numer. Każda zmiana i tak trafia na serwer. Numer to zakładka, która mówi: „to jest wydanie”. Numerów nie przypisujemy z góry do funkcji, bo kolejność prac się zmienia. Numer po prostu rośnie przy kolejnym wydaniu.
 
+Aplikacja dla graczy ma własne numery w formie `desktop-vX.Y.Z` (pierwsza to `desktop-v0.1.0`), niezależne od wydań serwera `vX.Y.Z` (decyzja właściciela w [#45](https://github.com/koniecdev/LotroKoniecDev/issues/45), 16.11.2026).
+
 ## Teraz: wersje 0.x
 
 0.x znaczy: system działa i jest używany, ale wciąż się zmienia.
