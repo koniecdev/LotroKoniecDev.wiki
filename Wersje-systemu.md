@@ -34,9 +34,12 @@ Wersja 1.0 wychodzi, kiedy wszystkie punkty poniżej są prawdą:
 
 Tickety, które do tego prowadzą, zbiera epic [#1346](https://github.com/koniecdev/LotroKoniecDev/issues/1346).
 
+## Niezależnie od 1.0
+
+- **Katalog treści gry** (questy, przedmioty i reszta danych z LOTRO Companion) nie jest warunkiem wydania 1.0. Powstaje już teraz i wchodzi do systemu, kiedy będzie gotowy, także przed 1.0 (decyzja właściciela z 16.11.2026). Katalog nigdy nie zmienia tłumaczeń ani pliku, który pobiera gracz, więc gracz nic bez niego nie traci. Przyspiesza za to pracę tłumaczy.
+
 ## Po 1.0
 
-- **Katalog treści gry** (questy, przedmioty i reszta danych z LOTRO Companion) przychodzi w wersjach 1.x. Katalog nigdy nie zmienia tłumaczeń ani pliku, który pobiera gracz, więc gracz nic bez niego nie traci. Przyspiesza za to pracę tłumaczy.
 - Wszystko, co w backlogu ma etykietę `post-mvp`, przychodzi po 1.0.
 
 ## Powiązane artykuły
