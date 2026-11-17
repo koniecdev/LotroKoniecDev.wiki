@@ -47,6 +47,8 @@ Po 1.0 kolejne wydania 1.x dokładają to, co zabezpiecza i przyspiesza pracę t
 
 Każde takie wydanie podnosi środkową liczbę, w kolejności, w jakiej funkcje są gotowe.
 
+Tickety zbiera epic [#1455](https://github.com/koniecdev/LotroKoniecDev/issues/1455).
+
 ## Niezależnie od 1.0
 
 - **Katalog treści gry** (questy, przedmioty i reszta danych z LOTRO Companion) nie jest warunkiem wydania 1.0. Powstaje już teraz i wchodzi do systemu, kiedy będzie gotowy, także przed 1.0 (decyzja właściciela z 16.11.2026). Katalog nigdy nie zmienia tłumaczeń ani pliku, który pobiera gracz, więc gracz nic bez niego nie traci. Przyspiesza za to pracę tłumaczy.
