@@ -22,20 +22,30 @@ Pierwsza oficjalna wersja to **0.1.0**. Wychodzi, kiedy praca tłumaczy trafia d
 
 ## 1.0: wydanie dla graczy
 
-Wersja 1.0 wychodzi, kiedy wszystkie punkty poniżej są prawdą:
+Wersja 1.0 wychodzi, kiedy zwykły gracz może dostać polski tekst przez aplikację, bez wiersza poleceń. Muszą być prawdą wszystkie punkty poniżej (decyzja właściciela z 17.11.2026):
 
 1. **Gracz instaluje jeden program, klika „Graj” i gra po polsku.** Nie instaluje .NET, nie uruchamia plików `.bat` i nie wpisuje adresu serwera.
-2. **Aktualizacja gry niczego nie psuje** i nie wymaga od gracza ręcznej pracy.
-3. **Praca tłumaczy jest bezpieczna przed awarią i przed wandalem.** Jest codzienna kopia zapasowa, jedno konto nie zniszczy całego dorobku, a zmiany jednej osoby da się cofnąć bez cofania całej bazy.
-4. **Tekst zatwierdza ktoś inny niż jego autor.** Rolę Recenzent nadaje admin. Recenzent albo admin zatwierdza tłumaczenie albo odsyła je z powodem, a tłumacz ten powód widzi. Autor nigdy nie zatwierdza własnego tekstu. Konta prosto z rejestracji nie mają roli Recenzent, więc nawet kilka takich kont nie wypchnie niczego do gry.
-5. **Jest glosariusz.** To jedna lista ustalonych terminów, którą prowadzą recenzenci i admin. Zmiana hasła obowiązuje od razu i zostaje w historii. Edytor pokazuje termin i jego polską wersję, kiedy termin występuje w tłumaczonym tekście.
-6. **Powtarzalne teksty nie wymagają powtarzalnej pracy.** Teksty, które różnią się tylko liczbą, tłumaczy się raz, jednym wzorem dla całej grupy. Długie identyczne zdanie (od czterech słów) kopiuje się samo do pozostałych wierszy z tym samym tekstem. Krótki tekst (od jednego do trzech słów) dostaje tylko podpowiedź, bo to samo krótkie słowo znaczy w różnych miejscach co innego. Grupa i jej kopie przechodzą jednym akceptem.
-7. **Admin może wgrać szkice tłumaczeń z AI.** Szkic ma w historii oznaczenie AI i czeka na akcept recenzenta. Sam nigdy nie trafia do gry i nie zastępuje tekstu, który napisał człowiek. Szkice robi narzędzie z repozytorium projektu: wybiera teksty, podaje modelowi kontekst i glosariusz, a placeholdery i znaczniki sprawdza, zanim szkic trafi do pliku.
-8. **Wiemy, co znaczą znaczniki gramatyczne** na końcu nazw w tekstach gry (na przykład `[m]` albo `[p]`) i jak gra skleja nazwy z kilku części. Tłumacz ma jasną regułę, co z nimi robić.
-9. **Przed wydaniem jest przegląd bezpieczeństwa** wszystkich ścieżek w systemie.
-10. **Wiersze, w których nie ma nic do tłumaczenia, nie udają pracy.** Puste teksty, same kropki i notatki twórców gry (na przykład `DNT`) mają własny status. Nie ma ich na liście tłumaczy i nie zaniżają postępu. Admin może taki status nadać albo zdjąć ręcznie.
+2. **Edycja na stronie nie zabiera graczom polskiego tekstu.** Zapis tworzy propozycję, a gra dalej ma ostatni zatwierdzony tekst, dopóki nowa wersja nie zostanie zatwierdzona. Tłumaczyć może każde nowe konto, więc żadna edycja nie może sama zmienić tego, co widzi gracz.
+3. **Aplikacja i instalator są podpisane.** Przy instalacji Windows pokazuje wydawcę zamiast „nieznany wydawca”. Podpis daje SignPath Foundation (decyzja właściciela w [#1443](https://github.com/koniecdev/LotroKoniecDev/issues/1443), 17.11.2026).
+4. **Przed wydaniem jest przegląd bezpieczeństwa ścieżki gracza:** instalatora, samoaktualizacji aplikacji oraz pobierania i wgrywania pliku tłumaczenia.
 
 Tickety, które do tego prowadzą, zbiera epic [#1346](https://github.com/koniecdev/LotroKoniecDev/issues/1346).
+
+## Wersje 1.x: praca tłumaczy
+
+Po 1.0 kolejne wydania 1.x dokładają to, co zabezpiecza i przyspiesza pracę tłumaczy. Te punkty były warunkami 1.0 do 17.11.2026, kiedy właściciel uznał, że aplikacja dla graczy nie może na nie czekać:
+
+- **Aktualizacja gry niczego nie psuje** i nie wymaga od gracza ręcznej pracy.
+- **Praca tłumaczy jest bezpieczna przed awarią i przed wandalem.** Jest codzienna kopia zapasowa, jedno konto nie zniszczy całego dorobku, a zmiany jednej osoby da się cofnąć bez cofania całej bazy.
+- **Tekst zatwierdza ktoś inny niż jego autor.** Rolę Recenzent nadaje admin. Recenzent albo admin zatwierdza tłumaczenie albo odsyła je z powodem, a tłumacz ten powód widzi. Autor nigdy nie zatwierdza własnego tekstu. Konta prosto z rejestracji nie mają roli Recenzent, więc nawet kilka takich kont nie wypchnie niczego do gry.
+- **Jest glosariusz.** To jedna lista ustalonych terminów, którą prowadzą recenzenci i admin. Zmiana hasła obowiązuje od razu i zostaje w historii. Edytor pokazuje termin i jego polską wersję, kiedy termin występuje w tłumaczonym tekście.
+- **Powtarzalne teksty nie wymagają powtarzalnej pracy.** Teksty, które różnią się tylko liczbą, tłumaczy się raz, jednym wzorem dla całej grupy. Długie identyczne zdanie (od czterech słów) kopiuje się samo do pozostałych wierszy z tym samym tekstem. Krótki tekst (od jednego do trzech słów) dostaje tylko podpowiedź, bo to samo krótkie słowo znaczy w różnych miejscach co innego. Grupa i jej kopie przechodzą jednym akceptem.
+- **Admin może wgrać szkice tłumaczeń z AI.** Szkic ma w historii oznaczenie AI i czeka na akcept recenzenta. Sam nigdy nie trafia do gry i nie zastępuje tekstu, który napisał człowiek. Szkice robi narzędzie z repozytorium projektu: wybiera teksty, podaje modelowi kontekst i glosariusz, a placeholdery i znaczniki sprawdza, zanim szkic trafi do pliku.
+- **Wiemy, co znaczą znaczniki gramatyczne** na końcu nazw w tekstach gry (na przykład `[m]` albo `[p]`) i jak gra skleja nazwy z kilku części. Tłumacz ma jasną regułę, co z nimi robić.
+- **Jest przegląd bezpieczeństwa** wszystkich pozostałych ścieżek w systemie.
+- **Wiersze, w których nie ma nic do tłumaczenia, nie udają pracy.** Puste teksty, same kropki i notatki twórców gry (na przykład `DNT`) mają własny status. Nie ma ich na liście tłumaczy i nie zaniżają postępu. Admin może taki status nadać albo zdjąć ręcznie.
+
+Każde takie wydanie podnosi środkową liczbę, w kolejności, w jakiej funkcje są gotowe.
 
 ## Niezależnie od 1.0
 
