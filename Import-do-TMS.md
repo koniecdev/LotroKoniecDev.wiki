@@ -75,6 +75,8 @@ Zatwierdzanie jest w tym miejscu jedyną barierą przed wandalizmem: bez niego w
 
 To jest decyzja, a nie efekt uboczny implementacji: plik dla graczy jest budowany z góry i przeliczany po zatwierdzeniu tłumaczenia, po edycji zatwierdzonego wiersza i po przetworzeniu wersji gry (ustalenie właściciela z 11.06.2026). Endpoint pobierania nigdy nie generuje pliku na żądanie — oddaje gotowy plik i jego ETag, żeby setki Patcherów nie liczyły w kółko tego samego.
 
+> **Zmiana, wchodzi z #1384 (jeszcze nie działa na produkcji).** Edycja zatwierdzonego wiersza przestanie przeliczać plik. Każdy zapis tłumacza będzie propozycją, a do `polish.txt` dalej trafi ostatni zatwierdzony tekst. Plik przeliczy się dopiero wtedy, gdy recenzent albo admin zatwierdzi nową propozycję (spec 0014, opis w [Mechanizm diff](Mechanizm-diff)).
+
 ## Ponowny import do wersji przetworzonej
 
 Jest możliwy — import przyjmuje każdą wersję poza zastąpioną. Powód: pomyłka. Ktoś wgrywa przez przypadek stary `exported.txt` (np. z 48, z własnego dysku) do wersji 49.4, która właśnie wyszła. Ponowny import poprawnego pliku do tej samej wersji jest wtedy naprawą: porównanie zobaczy różnicę między starym a nowym angielskim i ustawi teksty tak, jak powinny być.
