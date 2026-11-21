@@ -71,7 +71,7 @@ Tak, bez niczyjego zatwierdzania. Po udanym imporcie system przelicza gotowy `po
 
 Co się w tym pliku zmienia: wypadają wiersze unieważnione (nowy angielski → status „do ponownego sprawdzenia”) i te usunięte z gry, wracają te, które SSG przywróciło. Nowych tłumaczeń nie przybywa — do pliku trafiają wyłącznie wiersze **zatwierdzone**.
 
-Zatwierdzanie jest w tym miejscu jedyną barierą przed wandalizmem: bez niego wystarczyłby jeden troll wpisujący bzdury, żeby trafiły prosto do gry. Czego przy tym brakuje — system nie prowadzi jawnej historii zmian tłumaczenia, więc po takim incydencie nie ma jak pokazać, kto co zmienił, ani cofnąć tego jednym ruchem (ticket #50, post-MVP).
+Zatwierdzanie jest w tym miejscu jedyną barierą przed wandalizmem: bez niego wystarczyłby jeden troll wpisujący bzdury, żeby trafiły prosto do gry. Czego przy tym brakuje — system nie prowadzi jawnej historii zmian tłumaczenia, więc po takim incydencie nie ma jak pokazać, kto co zmienił, ani cofnąć tego jednym ruchem (historia zmian jest w drodze: ticket #50, spec 0014).
 
 To jest decyzja, a nie efekt uboczny implementacji: plik dla graczy jest budowany z góry i przeliczany po zatwierdzeniu tłumaczenia, po edycji zatwierdzonego wiersza i po przetworzeniu wersji gry (ustalenie właściciela z 11.06.2026). Endpoint pobierania nigdy nie generuje pliku na żądanie — oddaje gotowy plik i jego ETag, żeby setki Patcherów nie liczyły w kółko tego samego.
 
