@@ -1,0 +1,46 @@
+# Mowa postaci i cudzysłowy
+
+Jak w polskim tłumaczeniu zapisać słowa postaci i cytaty, żeby tekst wyglądał w grze tak jak oryginał.
+
+## Mowa postaci zostaje w apostrofach `'`
+
+W LOTRO apostrof oznacza mowę postaci. Dzięki niemu w oknie zadania od razu widać, co mówi postać, a co jest opisem albo celem. Polszczyzna normalnie tak nie zapisuje dialogu, ale tu trzymamy się konwencji gry, a nie typografii języka.
+
+Zasady:
+
+- Mowa zaczyna się i kończy apostrofem `'`, tak jak w angielskim.
+- Gdy mowa ma kilka akapitów, każdy akapit zaczyna się od `'`, a zamyka się tylko ostatni. Dokładnie jak w oryginale.
+- Zwykły apostrof `'`, a nie „…”, nie ’ i nie `"`.
+
+```
+EN: 'The Age of the Elves is over.'
+PL: 'Czas elfów dobiegł końca.'
+
+EN: 'First we rest.\n\n'Then we ride to Bree.'
+PL: 'Najpierw odpoczniemy.\n\n'Potem ruszymy do Bree.'
+
+EN: Strider says, 'Get set...'
+PL: Obieżyświat mówi: 'Uwaga...'
+```
+
+Dlaczego tak, a nie po polsku:
+
+- Tak robią wszystkie inne języki gry. Oficjalne wersje niemiecka i francuska oraz fanowskie tłumaczenie hiszpańskie zostawiają apostrof w ponad 99% wypowiedzi, które w oryginale go mają.
+- Rosyjski zespół fanów, odkąd sam tłumaczy, też trzyma się oryginału. Starsza część ich gry jest bez apostrofów, bo tłumaczył ją wcześniej kto inny. Zespół mówi, że problemy z wyglądem tekstu w grze pojawiają się wtedy, gdy struktura tekstu odbiega od oryginału.
+
+## Znaku `"` nie używamy nigdy
+
+W angielskich tekstach gry nie ma ani jednego `"`. Nie wpisujemy go też w polskim, ani w mowie, ani w cytacie.
+
+## Inne cytaty: polskie „…”
+
+Tytuł, nazwa klawisza albo nazwa przedmiotu, które angielski bierze w apostrofy, ale które nie są mową, piszemy w polskich cudzysłowach „…”.
+
+```
+EN: Find the book 'Tales of the North'
+PL: Znajdź książkę „Opowieści z Północy”
+```
+
+## Powiązane artykuły
+
+- **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))**: skąd biorą się teksty gry i co znaczy każda kolumna wiersza.

@@ -10,6 +10,10 @@ Dokumentacja biznesowa projektu: jak działa produkt. Pełna lista stron jest z 
 
 **[Wersje systemu](Wersje-systemu)** — co znaczy numer wydania, takiego jak `v0.1.0`, i kiedy przyjdzie wersja 1.0.
 
+## Tłumaczenie
+
+**[Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy)** — mowa postaci zostaje w apostrofach `'` jak w oryginale, `"` nie używamy nigdy, inne cytaty idą w „…”.
+
 ## Jak działa produkt — czytaj w tej kolejności
 
 Pięć stron niżej to jedna historia pocięta na kawałki. Czytane od góry do dołu składają się na cały cykl życia tekstu w projekcie, a każda następna zakłada, że znasz poprzednią.
