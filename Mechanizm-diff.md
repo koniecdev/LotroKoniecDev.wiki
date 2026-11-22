@@ -34,6 +34,8 @@ Po pierwszym imporcie na czystą bazę wypełnione są tylko: klucz, angielski, 
 
 **Do `polish.txt` trafiają wyłącznie wiersze `Zatwierdzone`, które nie zniknęły z gry.** To jedyna bariera przed wandalizmem: bez niej wystarczyłby jeden troll wpisujący bzdury, żeby poszły prosto do gry. Czego przy tym brakuje — dziś nie ma jawnej historii zmian tłumaczenia, więc po takim incydencie nie da się pokazać, kto co zmienił, ani cofnąć tego jednym ruchem. Historia i przywracanie wcześniejszej wersji są w drodze (#50).
 
+> **Wyjątek, wchodzi z #1384 i #1388 (jeszcze nie działa na produkcji).** Tuż po wdrożeniu #1384 poprzednia wersja aplikacji może jeszcze przez chwilę zapisywać zmiany. Jeśli w tym czasie wiersz wypadnie z `polish.txt` (np. tłumacz zapisze poprawkę według starej reguły), a w propozycjach ma już zatwierdzony tekst, to po naprawie takich wierszy (#1388) dostanie status **Do ponownego sprawdzenia**, nawet jeśli angielski się nie zmienił. System nie wie już wtedy, pod który angielski ten tekst zatwierdzono, a automatyczne zatwierdzenie mogłoby wpuścić do gry polski napisany pod starszy angielski. Taki wiersz zostaje poza `polish.txt`, dopóki ktoś nie kliknie „Zatwierdź”, jak każdy inny tekst do ponownego sprawdzenia (spec 0014, „The deploy-window exception to the status rules”).
+
 ### Wiersze bez niczego do tłumaczenia
 
 > **Nowa reguła, wchodzi z #1421 i #1422 (jeszcze nie działa na produkcji).**
