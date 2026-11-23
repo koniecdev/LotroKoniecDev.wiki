@@ -82,7 +82,9 @@ Sprawdzane jest to w dwóch miejscach i w dwóch różnych momentach:
 - **Przy imporcie** liczy się tylko format kolumny: `NULL` albo liczby rozdzielone `-`. Cokolwiek innego (litera, spacja, przecinek) odrzuca **cały** import.
 - **Przy wgrywaniu do gry** Patcher sprawdza, czy te pozycje pasują do konkretnego tekstu — czyli czy jest ich dokładnie tyle, ile argumentów ma ten tekst w grze. Wiersz, który nie pasuje, jest pomijany i zgłoszony jako ostrzeżenie; reszta pliku wchodzi normalnie.
 
-> **Stan produktu na 26.08.2026:** w TMS nie ma pola do zmiany kolejności argumentów. Tłumacz wpisuje wyłącznie polski tekst, a `args_order` w `polish.txt` jest zawsze przepisane z eksportu. Zmiana szyku argumentów po polsku nie jest więc dziś wykonalna ze strony. To rozbieżność wiki ↔ produkt: artykuł jej nie rozstrzyga, decyzja należy do właściciela.
+> **Stan produktu na 23.11.2026:** w TMS nie ma jeszcze pola do zmiany kolejności argumentów. Tłumacz wpisuje wyłącznie polski tekst, a `args_order` w `polish.txt` jest zawsze przepisane z eksportu, więc dziś nie da się tego zrobić ze strony.
+>
+> **Decyzja właściciela z 23.11.2026:** tłumacz ma móc zmieniać kolejność. W edytorze pod polskim tekstem z co najmniej dwoma placeholderami będzie lista przy każdym z nich („Znacznik 1 = argument nr …”). Ticket #1532; czeka na test w grze (#1433) i dwie poprawki Patchera (#1409, #1525).
 
 ## Kolumna 5 — `args_id`
 
@@ -162,6 +164,6 @@ Zbiorczo dla całej dokumentacji importu — świadomie, żeby czytelnik nie wzi
 - watcher z mailem o nowej wersji (ticket #85, post-MVP) — oznaczony „docelowo” w [Wersji gry](Wersja-gry-‐-GameVersion);
 - odcisk zawartości plików gry w eksporcie (nie istnieje, nie ma ticketu) — oznaczony „gdybyśmy kiedyś chcieli” w [Wersji gry](Wersja-gry-‐-GameVersion);
 - ślad po użyciu checkboxa „Zezwól na masowe usuwanie” (nie istnieje) — oznaczony wprost w sekcji o progu 20% w [Imporcie do TMS](Import-do-TMS);
-- zmiana kolejności argumentów przez tłumacza (rozbieżność wiki ↔ produkt) — oznaczona wyżej, w sekcji o `args_order`.
+- zmiana kolejności argumentów przez tłumacza (decyzja właściciela z 23.11.2026: będzie, ticket #1532) — oznaczona wyżej, w sekcji o `args_order`.
 
 Szkic notatek, z którego powstał [Mechanizm diff](Mechanizm-diff), jest w historii tej strony (rewizja z 26.08.2026, sprzed poprawki) — nie zostaje w treści, bo część zapisanych tam założeń nie zgadza się z tym, co produkt robi dzisiaj, a czytelnik czyta tę stronę jak stan faktyczny.
