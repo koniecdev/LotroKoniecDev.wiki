@@ -43,4 +43,6 @@ PL: Znajdź książkę „Opowieści z Północy”
 
 ## Powiązane artykuły
 
+- **[Zasady tłumaczenia](Zasady-tłumaczenia)**: znaczniki, styl i nazwy, czyli reszta zasad dla tłumaczy.
+- **[Słownik](Słownik)**: ustalone tłumaczenia nazw.
 - **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))**: skąd biorą się teksty gry i co znaczy każda kolumna wiersza.

@@ -1,0 +1,108 @@
+# Zasady tłumaczenia
+
+Jak zapisać polski tekst, żeby działał w grze i przeszedł przegląd. Przeczytaj tę stronę przed pierwszym tłumaczeniem. Ustalone nazwy są na osobnej stronie: **[Słownik](Słownik)**.
+
+Ta strona jest wiążąca. Na Discordzie dyskutujemy, a gdy coś ustalimy, trafia tutaj albo do Słownika. Jeśli Discord i wiki mówią co innego, obowiązuje wiki.
+
+## Jak wygląda praca
+
+1. Załóż konto na [lotro-translator.pl](https://lotro-translator.pl) i potwierdź adres e-mail. Każde nowe konto może od razu tłumaczyć.
+2. Zapisany tekst to wersja robocza. Do pliku, który pobierają gracze, trafia dopiero wtedy, gdy zatwierdzi go recenzent albo admin.
+3. Uwagi z przeglądu pojawiają się na Discordzie, na kanale **#do-sprawdzenia**. Wiersz z uwagą czeka na poprawkę. Wiersz bez uwagi zostaje zatwierdzony.
+4. Poprawka zatwierdzonego tekstu cofa go do wersji roboczej. Czeka wtedy na ponowne zatwierdzenie, a do tego czasu gracze mają starszą wersję.
+
+Edytor sam ostrzega przed drobnymi błędami: spacją na początku lub końcu, dwiema spacjami z rzędu, znakiem `"`, inną liczbą `\n`, innym znakiem lub znacznikiem na końcu i brakującym apostrofem. Ostrzeżenie nie blokuje zapisu, ale recenzent cofnie taki wiersz, więc popraw je od razu. Tekstu z inną liczbą `<--DO_NOT_TOUCH!-->` niż w angielskim strona w ogóle nie zapisze.
+
+## Znaczniki techniczne
+
+Gra czyta te znaczniki jak polecenia. Przepisz je dokładnie, a tłumacz tylko tekst wokół nich.
+
+### `<--DO_NOT_TOUCH!-->`
+
+W tym miejscu gra wstawia tekst: imię postaci gracza, liczbę, nazwę przedmiotu albo nazwę klasy.
+
+- Przepisz znacznik bez zmian, tyle razy, ile jest w angielskim.
+- Kolejność znaczników musi na razie zostać taka jak w angielskim, bo strona nie pozwala jeszcze jej zmienić. Jeśli polskie zdanie potrzebuje innej kolejności, przebuduj zdanie.
+- Gra wstawia tekst w mianowniku i go nie odmienia. Zbuduj zdanie tak, żeby mianownik pasował.
+- Imię gracza w zwrocie do niego oddzielamy przecinkiem.
+
+```
+EN: 'Well done, <--DO_NOT_TOUCH!-->.'
+PL: 'Dobra robota, <--DO_NOT_TOUCH!-->.'
+
+EN: He wishes for you to learn from a <--DO_NOT_TOUCH!--> who can help hone your skills.
+źle:   Pragnie, aby nauka u <--DO_NOT_TOUCH!--> pomogła ci...      (gra wstawi „u Strażnik”)
+dobrze: Pragnie, aby nauka u przedstawiciela klasy <--DO_NOT_TOUCH!--> pomogła ci...
+```
+
+### `\n`: nowa linia
+
+`\n` to dwa wpisane znaki: ukośnik i litera n. Gra robi z nich nową linię. Wstaw tyle samo `\n`, ile ma angielski, w tych samych miejscach. **Nie naciskaj Enter** w polu tekstu: Enter to inny znak niż `\n` i recenzent cofnie taki wiersz.
+
+### `\q`: cudzysłów w grze
+
+Gra zapisuje cudzysłów jako `\q`. Przepisz `\q` tam, gdzie jest w angielskim. Znaku `"` nie używamy nigdy. Więcej: [Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy).
+
+### Kolory i podkreślenia
+
+Znaczniki takie jak `<rgb=#FF0000>`…`</rgb>` albo `<u>`…`</u>` zostają. Tłumaczysz tylko tekst między nimi.
+
+```
+EN: <rgb=#FF0000>NOTE: Select Harthalín and type '/mumble' to advance the quest.</rgb>
+PL: <rgb=#FF0000>UWAGA: Zaznacz Harthalín i wpisz '/mumble', aby kontynuować zadanie.</rgb>
+```
+
+### Znaczniki na końcu nazw: `[m]`, `[f]`, `[e]`, `[ps]` i inne
+
+Zostaw znacznik dokładnie taki jak w angielskim, z tą samą wielkością liter. Pełna zasada dla tych znaczników czeka na test w grze (#1433). Do tego czasu nie zmieniamy ich i nie usuwamy.
+
+`[f]` oznacza postać kobiecą, więc piszemy formę żeńską. `[m]` oznacza formę męską.
+
+```
+EN: Vault-keeper[f]      PL: Skarbniczka[f]
+EN: Minstrel Trainer[f]  PL: Trenerka Minstreli[f]
+EN: Wooden Spear[E]      PL: Drewniana Włócznia[E]
+```
+
+### Warianty `#1:{…|…}`
+
+Tekst w klamrach to kilka wersji zdania, a gra wybiera jedną z nich, na przykład według rasy gracza. Przetłumacz każdą wersję. Znaczniki `#1:` albo `#-1:`, klamry, kreski `|` i dopiski w nawiasach, takie jak `[O]` czy `[U,D,L]`, zostają bez zmian.
+
+```
+EN: #-1:{Speak with Mundo Sackville-Baggins[O]|Speak with Jon Brackenbrook in Archet[U,D,L]}
+PL: #-1:{Porozmawiaj z Mundo Sackville-Bagginsem[O]|Porozmawiaj z Jonem Brackenbrookiem w Archet[U,D,L]}
+```
+
+## Styl
+
+- **Do gracza mówimy na „ty”** (decyzja z 17.11.2026).
+- **Cele zadań piszemy w trybie rozkazującym:** „Pokonaj”, „Porozmawiaj z…”, „Zbierz”, a nie „Pokonać” (decyzja z 17.11.2026).
+- **Mowa postaci zostaje w apostrofach `'`.** Każdy akapit wypowiedzi zaczyna się od `'`, a zamyka się tylko ostatni. Szczegóły: [Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy).
+- **Znak na końcu jak w oryginale:** kropka, wykrzyknik, pytajnik, wielokropek albo brak znaku. Po wielokropku przed następnym słowem stawiamy spację.
+- **Polska interpunkcja:** przecinek przed „aby”, „by”, „że”, „który”, „gdy”, „jakby”, a także przed zwrotem do kogoś i po nim. W zwrocie do kogoś używamy wołacza: „Trzymaj się, Amdirze!”, „Podoba ci się mój but, Kluczniku?”.
+- **Żadnych angielskich słów w polskim tekście**, chyba że Słownik mówi, że dana nazwa zostaje po angielsku.
+- **Ten sam angielski tekst tłumaczymy tak samo.** Edytor pokazuje panel z wierszami, które mają ten sam angielski tekst: sprawdź go przed zapisem.
+
+## Nazwy
+
+- **Nazwy zbudowane z angielskich słów tłumaczymy na polski według ich znaczenia** (decyzja z 26.11.2026). W powieści angielski gra rolę Wspólnej Mowy Śródziemia, a Tolkien prosił tłumaczy, żeby takie nazwy przekładali na swój język. Przykłady: Blackwold to „Czarnolesi”, Neekerbreeker to „Skręcikark”.
+- **Jeśli nazwa jest w polskim przekładzie książek, bierzemy ją stamtąd.** Zatwierdzone teksty idą za przekładem Marii Skibniewskiej: Obieżyświat, Shire, Rivendell, Ostatni Przyjazny Dom, Strażnicy.
+- **Nazwy w innych językach Śródziemia zostają bez zmian**, a tylko je odmieniamy: Othrongroth, Skorgrím, „Amdir” i „Amdirowi”.
+- **Imiona i nazwiska postaci zostawiamy, jak u Skibniewskiej**, i odmieniamy po polsku: Baggins i „Bagginsem”, Brackenbrook i „Brackenbrooka”.
+- **Jedna nazwa wszędzie.** Przed użyciem nowej nazwy sprawdź Słownik i wyszukiwarkę na liście tłumaczeń. Jeśli nazwy tam nie ma, zapytaj na kanale **#słownik**.
+
+## Czego nie tłumaczymy
+
+- **Tytuł gry:** „The Lord of the Rings Online” zostaje po angielsku.
+- **Słowa komend czatu**, czyli to, co gracz wpisuje po „/”, na przykład `friend`, `quit` albo `say`. Na razie zostają po angielsku, bo nie sprawdziliśmy jeszcze, czy przetłumaczona komenda działa w grze.
+- **Znaczniki techniczne** opisane wyżej.
+
+## Gdy nie wiesz
+
+Pytanie o nazwę zadaj na kanale **#słownik**, każde inne na **#tłumacze**. Wiersz, w którym nie masz pewności, możesz zostawić bez tłumaczenia albo zapisać i napisać o nim na Discordzie. Recenzent wstrzyma go do czasu ustalenia.
+
+## Powiązane artykuły
+
+- **[Słownik](Słownik)**: ustalone tłumaczenia nazw, które wracają w wielu tekstach.
+- **[Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy)**: apostrofy, `"` i polskie „…”.
+- **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))**: skąd biorą się teksty gry, dla ciekawych techniki.

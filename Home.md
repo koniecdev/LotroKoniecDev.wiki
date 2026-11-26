@@ -2,6 +2,16 @@
 
 Dokumentacja biznesowa projektu: jak działa produkt. Pełna lista stron jest z prawej strony.
 
+## Dla tłumaczy: zacznij tutaj
+
+Chcesz tłumaczyć? Przeczytaj te trzy strony w tej kolejności. Reszta wiki opisuje, jak działa system, i do tłumaczenia nie jest potrzebna.
+
+1. **[Zasady tłumaczenia](Zasady-tłumaczenia)** — jak wygląda praca, jak przepisać znaczniki gry (`<--DO_NOT_TOUCH!-->`, `\n`, `\q`), styl i to, kiedy nazwy tłumaczymy, a kiedy zostawiamy.
+2. **[Słownik](Słownik)** — ustalone tłumaczenia nazw, które wracają w wielu tekstach, i sprawy, które jeszcze czekają na decyzję.
+3. **[Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy)** — mowa postaci zostaje w apostrofach `'` jak w oryginale, `"` nie używamy nigdy, inne cytaty idą w „…”.
+
+Rozmowy o tłumaczeniu toczą się na [Discordzie „LOTRO po polsku”](https://discord.gg/sncXwa64Ex). Gdy coś ustalimy, trafia na te strony.
+
 ## Konto użytkownika
 
 **[Rejestracja i zmiana adresu e-mail](Rejestracja-i-zmiana-adresu-e-mail)** — co odpowiadają oba formularze i jakie maile przychodzą. Żaden z nich nie mówi obcej osobie, czy adres ma już konto.
@@ -9,10 +19,6 @@ Dokumentacja biznesowa projektu: jak działa produkt. Pełna lista stron jest z 
 ## Wydania
 
 **[Wersje systemu](Wersje-systemu)** — co znaczy numer wydania, takiego jak `v0.1.0`, i kiedy przyjdzie wersja 1.0.
-
-## Tłumaczenie
-
-**[Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy)** — mowa postaci zostaje w apostrofach `'` jak w oryginale, `"` nie używamy nigdy, inne cytaty idą w „…”.
 
 ## Jak działa produkt — czytaj w tej kolejności
 
