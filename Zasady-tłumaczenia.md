@@ -94,7 +94,7 @@ PL: #-1:{Porozmawiaj z Mundo Sackville-Bagginsem[O]|Porozmawiaj z Jonem Brackenb
 ## Czego nie tłumaczymy
 
 - **Tytuł gry:** „The Lord of the Rings Online” zostaje po angielsku.
-- **Słowa komend czatu**, czyli to, co gracz wpisuje po „/”, na przykład `friend`, `quit` albo `say`. Na razie zostają po angielsku, bo nie sprawdziliśmy jeszcze, czy przetłumaczona komenda działa w grze.
+- **Słowa komend czatu**, czyli to, co gracz wpisuje po „/”, na przykład `friend`, `quit` albo `say`. Na razie zostają po angielsku, bo nie sprawdziliśmy jeszcze, czy przetłumaczona komenda działa w grze (#1581).
 - **Znaczniki techniczne** opisane wyżej.
 
 ## Gdy nie wiesz
