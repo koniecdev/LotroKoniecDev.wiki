@@ -28,6 +28,7 @@ Wersja 1.0 wychodzi, kiedy zwykły gracz może dostać polski tekst przez aplika
 2. **Edycja na stronie nie zabiera graczom polskiego tekstu.** Zapis tworzy propozycję, a gra dalej ma ostatni zatwierdzony tekst, dopóki nowa wersja nie zostanie zatwierdzona. Tłumaczyć może każde nowe konto, więc żadna edycja nie może sama zmienić tego, co widzi gracz.
 3. **Aplikacja i instalator są podpisane.** Przy instalacji Windows pokazuje wydawcę zamiast „nieznany wydawca”. Podpis daje SignPath Foundation (decyzja właściciela w [#1443](https://github.com/koniecdev/LotroKoniecDev/issues/1443), 17.11.2026).
 4. **Przed wydaniem jest przegląd bezpieczeństwa ścieżki gracza:** instalatora, samoaktualizacji aplikacji oraz pobierania i wgrywania pliku tłumaczenia.
+5. **Polskie litery widać na każdym ekranie gry.** Dziś kilka ekranów, na przykład tworzenie postaci i ekran startowy, używa czcionki bez polskich liter i pokazuje w ich miejscu „?”. Najpierw sprawdzamy, czy te ekrany mogą użyć innej czcionki z gry, która ma polskie litery. Litery dorysowujemy tylko tam, gdzie to nie pomoże (decyzja właściciela z 27.11.2026, [#1584](https://github.com/koniecdev/LotroKoniecDev/issues/1584)).
 
 Tickety, które do tego prowadzą, zbiera epic [#1346](https://github.com/koniecdev/LotroKoniecDev/issues/1346).
 

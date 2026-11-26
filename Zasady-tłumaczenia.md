@@ -84,6 +84,10 @@ PL: #-1:{Porozmawiaj z Mundo Sackville-Bagginsem[O]|Porozmawiaj z Jonem Brackenb
 - **Żadnych angielskich słów w polskim tekście**, chyba że Słownik mówi, że dana nazwa zostaje po angielsku.
 - **Ten sam angielski tekst tłumaczymy tak samo.** Edytor pokazuje panel z wierszami, które mają ten sam angielski tekst: sprawdź go przed zapisem.
 
+### Ekrany bez polskich liter
+
+Kilka ekranów gry używa czcionki bez polskich liter i pokazuje w ich miejscu „?”. Znamy dwa takie ekrany: tworzenie postaci i ekran startowy. Dopóki tego nie naprawimy ([#1584](https://github.com/koniecdev/LotroKoniecDev/issues/1584)), na takim ekranie najpierw szukaj słowa bez polskich liter. Jeśli takiego nie ma, napisz słowo bez nich: „Upadek Ludzkosci” (decyzja z 27.11.2026). Po naprawie te wiersze dostaną polskie litery z powrotem.
+
 ## Nazwy
 
 - **Nazwy zbudowane z angielskich słów tłumaczymy na polski według ich znaczenia** (decyzja z 26.11.2026). W powieści angielski gra rolę Wspólnej Mowy Śródziemia, a Tolkien prosił tłumaczy, żeby takie nazwy przekładali na swój język. Przykłady: Blackwold to „Czarnolesi”, Neekerbreeker to „Skręcikark”.
