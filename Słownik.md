@@ -33,6 +33,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Blackwold, Blackwolds | Czarnolesi | 26.11.2026; „Gniazdo Czarnolesich”, „Pokonaj Czarnolesich” |
+| Dourhand | Srogoręki | krasnoludy Skorgríma; liczba mnoga „Srogoręcy”, „ród Srogorękich” |
 | Dwarf | Krasnolud | |
 | Easterling | Easterling | liczba mnoga „Easterlingowie” |
 | Elf | Elf | liczba mnoga „Elfowie” |
@@ -50,6 +51,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
 | Fellowship | Drużyna | 25.11.2026 |
 | Friend | Znajomy | lista znajomych; komenda czatu `friend` zostaje po angielsku |
+| Loot All | Weź wszystko | przycisk okna łupu; w tekście w „…” |
 | Kinship | Kompania | 25.11.2026 |
 | Raid | Rajd | |
 
@@ -61,6 +63,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Bounder | Pogranicznik | 23.11.2026 |
 | Cook | Kucharz | |
 | Forester | Leśniczy | |
+| Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
 | Jeweller | Jubiler | |
 | Tailor | Krawiec | |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
@@ -75,13 +78,20 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
 | Bree-land | Ziemie Bree | |
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
+| Great Barrow | Kurhan Królewski | Othrongroth |
 | Hunter's Lodge | Domek Myśliwski | |
 | Last Homely House | Ostatni Przyjazny Dom | |
 | Middle-earth | Śródziemie | |
+| Mirkwood | Mroczna Puszcza | |
 | Old East Path | Stara Wschodnia Ścieżka | |
+| Refuge of Edhelion | Schronienie w Edhelionie | |
 | Rivendell | Rivendell | |
 | Shire | Shire | |
+| Silver Deep | Srebrna Grota | |
+| The Carrock | Samotna Skała | jak w „Hobbicie” Skibniewskiej |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
+| The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
+| Thorin's Hall | Komnaty Thorina | |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 
 ## Stworzenia
@@ -90,12 +100,15 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | … Base | … Zwyczajny | zwykły przeciwnik danego rodzaju: „Craban Zwyczajny”, „Ryś Zwyczajny” |
 | Bog-lurker | Czyhacz Bagienny | |
+| Barrow-wight | upiór kurhanów | „upiory kurhanów” |
 | Craban | Craban | 20.11.2026 |
 | Darkwater | Czarnowód | 23.11.2026; to stwór, nie miejsce |
+| Gaunt-lord | Władca Upiorów | Thadúr, „pradawny Władca Upiorów” |
 | Gaunt Man | Wychudzony Człowiek | |
 | Huorn | Huorn | |
 | Neekerbreeker | Skręcikark | 23.11.2026 |
 | Sickle-fly | Mucha sierpowata | |
+| Tomb-wight | upiór grobowy | inny stwór niż Barrow-wight |
 
 ## Przedmioty i statystyki
 
@@ -113,6 +126,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Power Cost | Koszt Mocy | „Koszt Mocy Okrzyków”, czyli „X Power Cost” to „Koszt Mocy X” |
 | Shoulderpads, Shoulderguards | Naramienniki | 24.11.2026 |
 | Staff | Kostur | |
+| Wrath | Gniew | zasób Beorningów |
 
 ## Tytuły zadań
 
