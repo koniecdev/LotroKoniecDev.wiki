@@ -8,8 +8,9 @@ Ta strona jest wiążąca. Na Discordzie dyskutujemy, a gdy coś ustalimy, trafi
 
 1. Załóż konto na [lotro-translator.pl](https://lotro-translator.pl) i potwierdź adres e-mail. Każde nowe konto może od razu tłumaczyć.
 2. Zapisany tekst to wersja robocza. Do pliku, który pobierają gracze, trafia dopiero wtedy, gdy zatwierdzi go recenzent albo admin.
-3. Uwagi z przeglądu pojawiają się na Discordzie, na kanale **#do-sprawdzenia**. Wiersz z uwagą czeka na poprawkę. Wiersz bez uwagi zostaje zatwierdzony.
-4. Poprawka zatwierdzonego tekstu cofa go do wersji roboczej. Czeka wtedy na ponowne zatwierdzenie, a do tego czasu gracze mają starszą wersję.
+3. Dołącz do [Discorda „LOTRO po polsku”](https://discord.gg/sncXwa64Ex). Kanały **#do-sprawdzenia** i **#słownik** może czytać każdy. Żeby pisać na kanałach tłumaczy, poproś o rolę Tłumacz na kanale **#ogólny**.
+4. Uwagi z przeglądu pojawiają się na kanale **#do-sprawdzenia**. Wiersz z uwagą czeka na poprawkę. Wiersz bez uwagi zostaje zatwierdzony.
+5. Poprawka zatwierdzonego tekstu cofa go do wersji roboczej. Czeka wtedy na ponowne zatwierdzenie, a do tego czasu gracze mają starszą wersję.
 
 Edytor sam ostrzega przed drobnymi błędami: spacją na początku lub końcu, dwiema spacjami z rzędu, znakiem `"`, inną liczbą `\n`, innym znakiem lub znacznikiem na końcu i brakującym apostrofem. Ostrzeżenie nie blokuje zapisu, ale recenzent cofnie taki wiersz, więc popraw je od razu. Tekstu z inną liczbą `<--DO_NOT_TOUCH!-->` niż w angielskim strona w ogóle nie zapisze.
 
@@ -99,7 +100,7 @@ PL: #-1:{Porozmawiaj z Mundo Sackville-Bagginsem[O]|Porozmawiaj z Jonem Brackenb
 
 ## Gdy nie wiesz
 
-Pytanie o nazwę zadaj na kanale **#słownik**, każde inne na **#tłumacze**. Wiersz, w którym nie masz pewności, możesz zostawić bez tłumaczenia albo zapisać i napisać o nim na Discordzie. Recenzent wstrzyma go do czasu ustalenia.
+Pytanie o nazwę zadaj na kanale **#słownik**, każde inne na **#tłumacze**. Bez roli Tłumacz pisz na **#ogólny**. Wiersz, w którym nie masz pewności, możesz zostawić bez tłumaczenia albo zapisać i napisać o nim na Discordzie. Recenzent wstrzyma go do czasu ustalenia.
 
 ## Powiązane artykuły
 
