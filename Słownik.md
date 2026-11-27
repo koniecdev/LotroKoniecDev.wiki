@@ -40,6 +40,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Half-orc | Pół-ork | |
 | High Elf | Elf Wysokiego Rodu | |
 | Hobbit | Hobbit | |
+| Longbeards | Długobrodzi | krasnoludy Dwalina; „krasnolud z Długobrodych” |
 | Ranger (Dúnedain) | Strażnik | liczba mnoga „Strażnicy” |
 | River Hobbit | Hobbit Rzeczny | |
 | Stout-axe | Krzepki Topór | krasnoludy |
@@ -48,12 +49,15 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 | Angielski | Polski | Uwagi |
 |---|---|---|
+| Alerts | Powiadomienia | 27.11.2026; „Pokaż oczekujące powiadomienia!” |
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
 | Friend | Znajomy | lista znajomych; komenda czatu `friend` zostaje po angielsku |
 | Loot All | Weź wszystko | przycisk okna łupu; w tekście w „…” |
-| Kinship | Kompania | 25.11.2026 |
+| Outfit | Przebranie | 27.11.2026; zakładka wyglądu: „Przebranie: Głowa”, „Przebranie 1” |
+| Kinship | Kompania | 25.11.2026; dopełniacz „Kompanii” |
+| Mail | Poczta | „Nowa Poczta” |
 | Raid | Rajd | |
 | Title, Titles | Tytuł, Tytuły | nagroda, którą daje między innymi czyn; to nie to samo co Deed |
 
@@ -67,6 +71,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Forester | Leśniczy | |
 | Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
 | Jeweller | Jubiler | |
+| Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
 | Tailor | Krawiec | |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
 | Watcher | Stróż | 20.11.2026 |
@@ -84,18 +89,24 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Hunter's Lodge | Domek Myśliwski | |
 | Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
+| Lone-lands | Samotne Krainy | „kupcy Samotnych Krain” |
 | Middle-earth | Śródziemie | |
 | Mirkwood | Mroczna Puszcza | |
+| North Downs | Północne Wzgórza | 27.11.2026 |
 | Old East Path | Stara Wschodnia Ścieżka | |
 | Refuge of Edhelion | Schronienie w Edhelionie | |
 | Rivendell | Rivendell | |
+| Rockbelly Pit | Jama Skalnego Brzucha | 27.11.2026; Brama Thorina |
 | Shire | Shire | |
 | Silver Deep | Srebrna Grota | |
+| The Berghold | Warownia Berghold | 27.11.2026; Brama Thorina |
 | The Carrock | Samotna Skała | jak w „Hobbicie” Skibniewskiej |
 | The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
-| Thorin's Hall | Komnaty Thorina | |
+| Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Komnatami Thorina, z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
+| Thorin's Hall | Komnaty Thorina | także „tych Komnat”, gdy postać mówi o tym miejscu; nigdy „Hala” |
+| Trestlebridge | Mostowisko | 27.11.2026; zatwierdzone wiersze z „Trestlebridge” czekają na zmianę |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 
 ## Stworzenia
@@ -103,6 +114,8 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | … Base | … Zwyczajny | zwykły przeciwnik danego rodzaju: „Craban Zwyczajny”, „Ryś Zwyczajny” |
+| Barghest | Barghest | „barghesty”, nigdy „bargest” |
+| Barrow-hound | Kurhanowy Ogar | 27.11.2026 |
 | Bog-lurker | Czyhacz Bagienny | |
 | Barrow-wight | upiór kurhanów | „upiory kurhanów” |
 | Craban | Craban | 20.11.2026 |
@@ -118,10 +131,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 | Angielski | Polski | Uwagi |
 |---|---|---|
+| Boots, Shoes | Buty, Trzewiki | dwa różne przedmioty: „Buty Łuskowe”, „Trzewiki Łuskowe” |
 | Dye | Barwnik | |
 | Embers | Żar | |
 | Evade | Unik | „Szansa na Unik” |
 | Fate | Los | 27.11.2026; statystyka, obok Siła, Zwinność, Żywotność, Wola: „Płaszcz Losu”, „Zmniejsza Wolę i Los”, „Opis Losu”. W zwykłym tekście „fate” tłumacz swobodnie |
+| Feign Death | Pozorowanie Śmierci | umiejętność |
 | Finesse | Precyzja | |
 | Gauntlets | Rękawice | 23.11.2026 |
 | Gloves | Rękawiczki | 23.11.2026 |
@@ -131,6 +146,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Power Cost | Koszt Mocy | „Koszt Mocy Okrzyków”, czyli „X Power Cost” to „Koszt Mocy X” |
 | Shoulderpads, Shoulderguards | Naramienniki | 24.11.2026 |
 | Staff | Kostur | |
+| War-steed | Wierzchowiec Bojowy | 27.11.2026; „Zwinność Wierzchowca Bojowego” |
 | Wrath | Gniew | zasób Beorningów |
 
 ## Tytuły zadań
@@ -148,6 +164,7 @@ Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zes
 
 - **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
+- **Healing:** „Uzdrawianie” (tak jest zatwierdzone „Healing” i „Healing Skills”) czy „Leczenie” (tak jest zatwierdzone „Incoming Healing”, „Otrzymywane Leczenie”, i Cure). Jedno słowo dla Healing wszędzie.
 - **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
 - **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie.
 - **Dopiski, których nie ma w oryginale:** czy wolno je dodawać.
