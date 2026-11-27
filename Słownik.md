@@ -49,11 +49,13 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
+| Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
 | Friend | Znajomy | lista znajomych; komenda czatu `friend` zostaje po angielsku |
 | Loot All | Weź wszystko | przycisk okna łupu; w tekście w „…” |
 | Kinship | Kompania | 25.11.2026 |
 | Raid | Rajd | |
+| Title, Titles | Tytuł, Tytuły | nagroda, którą daje między innymi czyn; to nie to samo co Deed |
 
 ## Postacie i zawody
 
@@ -80,6 +82,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
 | Great Barrow | Kurhan Królewski | Othrongroth |
 | Hunter's Lodge | Domek Myśliwski | |
+| Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
 | Middle-earth | Śródziemie | |
 | Mirkwood | Mroczna Puszcza | |
@@ -89,6 +92,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Shire | Shire | |
 | Silver Deep | Srebrna Grota | |
 | The Carrock | Samotna Skała | jak w „Hobbicie” Skibniewskiej |
+| The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
 | Thorin's Hall | Komnaty Thorina | |
@@ -117,6 +121,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Dye | Barwnik | |
 | Embers | Żar | |
 | Evade | Unik | „Szansa na Unik” |
+| Fate | Los | 27.11.2026; statystyka, obok Siła, Zwinność, Żywotność, Wola: „Płaszcz Losu”, „Zmniejsza Wolę i Los”, „Opis Losu”. W zwykłym tekście „fate” tłumacz swobodnie |
 | Finesse | Precyzja | |
 | Gauntlets | Rękawice | 23.11.2026 |
 | Gloves | Rękawiczki | 23.11.2026 |
@@ -133,6 +138,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Book 1, Chapter 4: … | Księga 1, Rozdział 4: … | |
+| Epic - Vol. I, Book 10: … | Epos - Tom I, Księga 10: … | 27.11.2026; liczby dokładnie jak w oryginale (rzymskie przy „Tom”); „Epos - Tom II, Prolog”, „Epos: Cienie Angmaru - Księga 1”. Przymiotnik w innych nazwach zostaje: „Epickie Bitwy” |
 | Instance: … | Instancja: … | |
 | Intro: … | Wstęp: … | |
 
@@ -140,10 +146,9 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zespół ich nie ustali. Dyskusja toczy się na kanale **#słownik**.
 
-- **Epic i Volume:** zatwierdzone jest „Epicki - Tom II, Prolog”, w wersjach roboczych jest też „Epos - Tom 4, Księga 1”. Trzeba wybrać jedną formę.
 - **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
-- **Deed**, **Fate**, **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Inn of the Forsaken**, **Etten**.
+- **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
 - **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie.
 - **Dopiski, których nie ma w oryginale:** czy wolno je dodawać.
 
