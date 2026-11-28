@@ -8,9 +8,14 @@ Ta strona jest wiążąca. Na Discordzie dyskutujemy, a gdy coś ustalimy, trafi
 
 1. Załóż konto na [lotro-translator.pl](https://lotro-translator.pl) i potwierdź adres e-mail. Każde nowe konto może od razu tłumaczyć.
 2. Zapisany tekst to wersja robocza. Do pliku, który pobierają gracze, trafia dopiero wtedy, gdy zatwierdzi go recenzent albo admin.
+
+   > **Zmiana, wchodzi z #1384 (jeszcze nie działa na produkcji).** Każdy zapis będzie propozycją, która czeka na recenzenta albo admina. Do pliku dla graczy trafi dopiero po zatwierdzeniu, a do tego czasu gracze dostają ostatni zatwierdzony tekst tego wiersza (opis w [Mechanizm diff](Mechanizm-diff)).
+
 3. Dołącz do [Discorda „LOTRO po polsku”](https://discord.gg/sncXwa64Ex). Kanały **#do-sprawdzenia** i **#słownik** może czytać każdy. Żeby pisać na kanałach tłumaczy, poproś o rolę Tłumacz na kanale **#ogólny**.
 4. Uwagi z przeglądu pojawiają się na kanale **#do-sprawdzenia**. Wiersz z uwagą czeka na poprawkę. Wiersz bez uwagi zostaje zatwierdzony.
 5. Poprawka zatwierdzonego tekstu cofa go do wersji roboczej. Czeka wtedy na ponowne zatwierdzenie, a do tego czasu gracze mają starszą wersję.
+
+   > **Zmiana, wchodzi z #1384 (jeszcze nie działa na produkcji).** Poprawka zatwierdzonego tekstu nie cofnie go do wersji roboczej. Wiersz zostanie zatwierdzony, gracze dalej dostaną ostatni zatwierdzony tekst, a poprawka poczeka na zatwierdzenie z etykietą „Poprawka czeka”.
 
 Edytor sam ostrzega przed drobnymi błędami: spacją na początku lub końcu, dwiema spacjami z rzędu, znakiem `"`, inną liczbą `\n`, innym znakiem lub znacznikiem na końcu i brakującym apostrofem. Ostrzeżenie nie blokuje zapisu, ale recenzent cofnie taki wiersz, więc popraw je od razu. Tekstu z inną liczbą `<--DO_NOT_TOUCH!-->` niż w angielskim strona w ogóle nie zapisze.
 
