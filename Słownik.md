@@ -104,8 +104,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
-| Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Komnatami Thorina, z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
-| Thorin's Hall | Komnaty Thorina | także „tych Komnat”, gdy postać mówi o tym miejscu; nigdy „Hala” |
+| Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (jego nazwa czeka w „Do ustalenia”), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
 | Trestlebridge | Mostowisko | 27.11.2026; zatwierdzone wiersze z „Trestlebridge” czekają na zmianę |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 
@@ -165,6 +164,7 @@ Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zes
 - **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
 - **Healing:** „Uzdrawianie” (tak jest zatwierdzone „Healing” i „Healing Skills”) czy „Leczenie” (tak jest zatwierdzone „Incoming Healing”, „Otrzymywane Leczenie”, i Cure). Jedno słowo dla Healing wszędzie.
+- **Thorin's Hall:** „Hale Thorina” (liczba mnoga, jak na polskiej wiki lotr.fandom.com) czy „Hala Thorina” (liczba pojedyncza, jak „Hall” w grze i jak w szkicach). „Komnaty Thorina” odpadają (28.11.2026), więc wiersza z „Halą” nie poprawiamy na „Komnaty”.
 - **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
 - **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie.
 - **Dopiski, których nie ma w oryginale:** czy wolno je dodawać.

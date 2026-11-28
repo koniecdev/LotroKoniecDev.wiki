@@ -97,6 +97,7 @@ Kilka ekranów gry używa czcionki bez polskich liter i pokazuje w ich miejscu �
 
 - **Nazwy zbudowane z angielskich słów tłumaczymy na polski według ich znaczenia** (decyzja z 26.11.2026). W powieści angielski gra rolę Wspólnej Mowy Śródziemia, a Tolkien prosił tłumaczy, żeby takie nazwy przekładali na swój język. Przykłady: Blackwold to „Czarnolesi”, Neekerbreeker to „Skręcikark”.
 - **Jeśli nazwa jest w polskim przekładzie książek, bierzemy ją stamtąd.** Zatwierdzone teksty idą za przekładem Marii Skibniewskiej: Obieżyświat, Shire, Rivendell, Ostatni Przyjazny Dom, Strażnicy.
+- **Spór o nazwę można rozstrzygnąć polską wiki [lotr.fandom.com](https://lotr.fandom.com/pl/)** (decyzja z 28.11.2026). Gdy nazwy nie ma w Słowniku, a zespół się nie zgadza, jej polska nazwa jest dobrą podstawą decyzji.
 - **Nazwy w innych językach Śródziemia zostają bez zmian**, a tylko je odmieniamy: Othrongroth, Skorgrím, „Amdir” i „Amdirowi”.
 - **Imiona i nazwiska postaci zostawiamy, jak u Skibniewskiej**, i odmieniamy po polsku: Baggins i „Bagginsem”, Brackenbrook i „Brackenbrooka”.
 - **Jedna nazwa wszędzie.** Przed użyciem nowej nazwy sprawdź Słownik i wyszukiwarkę na liście tłumaczeń. Jeśli nazwy tam nie ma, zapytaj na kanale **#słownik**.
