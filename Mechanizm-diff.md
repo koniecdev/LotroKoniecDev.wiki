@@ -98,6 +98,8 @@ Nic go nie powiadamia — ani mail, ani komunikat po zalogowaniu. Zmiana jest wi
 
 > **Nowa reguła, wchodzi z #1384 (jeszcze nie działa na produkcji).** Zapis tłumacza nie zmienia tego, co dostają gracze. Każdy zapis to propozycja, która czeka na recenzenta albo admina. Do `polish.txt` dalej trafia ostatni zatwierdzony tekst, dopóki ktoś nie zatwierdzi nowej propozycji. Nowy zapis zastępuje propozycję, która jeszcze czeka, a stara zostaje w historii jako „zastąpiona”.
 >
+> Zapis nie zdejmuje też statusu **Do ponownego sprawdzenia**, więc panel „Poprzednia wersja angielska” trzyma angielski z pierwszego unieważnienia, dopóki ktoś nie zatwierdzi wiersza. Przykład: polski powstał pod angielski A, aktualizacja zmienia angielski na B, tłumacz zapisuje nowy polski pod B, a kolejna aktualizacja zmienia angielski na C. Panel dalej pokazuje A, nie B. Decyzja właściciela z 29.11.2026 w #1384: tak zostaje, bo dokładny panel wymagałby zapamiętania angielskiego przy każdej propozycji.
+>
 > Do czasu wdrożenia #1384 działa stara reguła: kiedy tłumacz zapisze poprawkę, wiersz wraca do statusu **Wersja robocza** — niezależnie od tego, z czego startował — i wypada z `polish.txt`, dopóki ktoś go znowu nie zatwierdzi.
 
 Zatwierdzenie kasuje `PreviousSourceText`, bo od tego momentu nie ma już starego angielskiego do porównywania.
