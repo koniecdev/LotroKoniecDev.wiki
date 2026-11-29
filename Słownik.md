@@ -58,6 +58,8 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Outfit | Przebranie | 27.11.2026; zakładka wyglądu: „Przebranie: Głowa”, „Przebranie 1” |
 | Kinship | Kompania | 25.11.2026; dopełniacz „Kompanii” |
 | Mail | Poczta | „Nowa Poczta” |
+| Monster Play | Gra Potworem | „Trener Gry Potworem”, „Dołącz do gry potworem” |
+| Quest Tracker | Aktywne Zadania | „na liście Aktywnych Zadań” |
 | Raid | Rajd | |
 | Title, Titles | Tytuł, Tytuły | nagroda, którą daje między innymi czyn; to nie to samo co Deed |
 
@@ -72,6 +74,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
 | Jeweller | Jubiler | |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
+| Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Tailor | Krawiec | |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
 | Watcher | Stróż | 20.11.2026 |
@@ -92,6 +95,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Lone-lands | Samotne Krainy | „kupcy Samotnych Krain” |
 | Middle-earth | Śródziemie | |
 | Mirkwood | Mroczna Puszcza | |
+| Mirkstone Tunnels | Tunele Mrocznogłazu | 29.11.2026; Brama Thorina |
 | North Downs | Północne Wzgórza | 27.11.2026 |
 | Old East Path | Stara Wschodnia Ścieżka | |
 | Refuge of Edhelion | Schronienie w Edhelionie | |
@@ -99,8 +103,10 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Rockbelly Pit | Jama Skalnego Brzucha | 27.11.2026; Brama Thorina |
 | Shire | Shire | |
 | Silver Deep | Srebrna Grota | |
+| Skorgrím's Tomb | Grobowiec Skorgríma | 29.11.2026; w zdaniu „w grobowcu Skorgríma” |
 | The Berghold | Warownia Berghold | 27.11.2026; Brama Thorina |
 | The Carrock | Samotna Skała | jak w „Hobbicie” Skibniewskiej |
+| The Dwarf-holds | Krasnoludzkie Fortece | 29.11.2026 |
 | The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
@@ -116,14 +122,18 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Barghest | Barghest | „barghesty”, nigdy „bargest” |
 | Barrow-hound | Kurhanowy Ogar | 27.11.2026 |
 | Bog-lurker | Czyhacz Bagienny | |
+| Boggart | Bogin | 29.11.2026 |
 | Barrow-wight | upiór kurhanów | „upiory kurhanów” |
 | Craban | Craban | 20.11.2026 |
+| Critter, Critter … | Stworzonko, zdrobnienie zwierzęcia | 29.11.2026; małe nieszkodliwe zwierzęta: „Króliczek”, „Żabka”, „Zagraj jako Stworzonko” |
+| Darkclaw | Mrokszpon | 29.11.2026 |
 | Darkwater | Czarnowód | 23.11.2026; to stwór, nie miejsce |
 | Gaunt-lord | Władca Upiorów | Thadúr, „pradawny Władca Upiorów” |
 | Gaunt Man | Wychudzony Człowiek | |
 | Huorn | Huorn | |
 | Neekerbreeker | Skręcikark | 23.11.2026 |
 | Sickle-fly | Mucha sierpowata | |
+| The Dead | Polegli | kategoria stworów: „Czyn Pogromcy - Polegli”; w mowie postaci „Umarli” |
 | Tomb-wight | upiór grobowy | inny stwór niż Barrow-wight |
 
 ## Przedmioty i statystyki
@@ -139,10 +149,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Finesse | Precyzja | |
 | Gauntlets | Rękawice | 23.11.2026 |
 | Gloves | Rękawiczki | 23.11.2026 |
+| Greater …, Major … | Mocna …, Silna … | trucizny i jady: „Mocny Jad”, „Silna Trucizna” |
 | Helm, Helmet | Hełm | |
 | Hobbit-toughness | Hobbicki Hart | |
+| Injury | Uraz | „Drobny Uraz”, „Poważny Uraz”; Wound to „Rana” |
 | kingsfoil | królewskie ziele | |
+| Mounted | W siodle | 29.11.2026; stan w opisie każdego wierzchowca |
 | Power Cost | Koszt Mocy | „Koszt Mocy Okrzyków”, czyli „X Power Cost” to „Koszt Mocy X” |
+| … Recipe | Przepis na … | „Przepis na Tartę Borówkową[e]” |
 | Shoulderpads, Shoulderguards | Naramienniki | 24.11.2026 |
 | Staff | Kostur | |
 | War-steed | Wierzchowiec Bojowy | 27.11.2026; „Zwinność Wierzchowca Bojowego” |
@@ -164,7 +178,8 @@ Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zes
 - **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
 - **Healing:** „Uzdrawianie” (tak jest zatwierdzone „Healing” i „Healing Skills”) czy „Leczenie” (tak jest zatwierdzone „Incoming Healing”, „Otrzymywane Leczenie”, i Cure). Jedno słowo dla Healing wszędzie.
-- **Thorin's Hall:** „Hale Thorina” (liczba mnoga, jak na polskiej wiki lotr.fandom.com) czy „Hala Thorina” (liczba pojedyncza, jak „Hall” w grze i jak w szkicach). „Komnaty Thorina” odpadają (28.11.2026), więc wiersza z „Halą” nie poprawiamy na „Komnaty”.
+- **Thorin's Hall:** „Hale Thorina” (liczba mnoga, jak na polskiej wiki lotr.fandom.com) czy „Hala Thorina” (liczba pojedyncza, jak „Hall” w grze i jak w szkicach). „Komnaty Thorina” odpadają (28.11.2026), więc wiersza z „Halą” nie poprawiamy na „Komnaty”. Od 29.11.2026 zatwierdzone są obie formy: „Hale Thorina” w samej nazwie miejsca, „Hala Thorina” w tekstach zadań. Po decyzji jedną z nich trzeba będzie poprawić.
+- **Wildwood** (las w Ziemiach Bree): sama „Puszcza” (puszcza to już dziki las), „Dzika Puszcza” albo „Dziki Bór”.
 - **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
 - **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie.
 - **Dopiski, których nie ma w oryginale:** czy wolno je dodawać.
