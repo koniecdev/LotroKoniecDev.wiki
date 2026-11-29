@@ -34,7 +34,7 @@ Po pierwszym imporcie na czystą bazę wypełnione są tylko: klucz, angielski, 
 
 **Do `polish.txt` trafiają wyłącznie wiersze `Zatwierdzone`, które nie zniknęły z gry.** To jedyna bariera przed wandalizmem: bez niej wystarczyłby jeden troll wpisujący bzdury, żeby poszły prosto do gry. Czego przy tym brakuje — dziś nie ma jawnej historii zmian tłumaczenia, więc po takim incydencie nie da się pokazać, kto co zmienił, ani cofnąć tego jednym ruchem. Historia i przywracanie wcześniejszej wersji są w drodze (#50).
 
-> **Nowa etykieta, wchodzi z #1384 (jeszcze nie działa na produkcji).** Wiersz `Zatwierdzone`, który ma nowszą propozycję czekającą na zatwierdzenie, dostaje na liście etykietę **Poprawka czeka** i ma swój filtr. To nie jest nowy status: wiersz zostaje `Zatwierdzone`, a do `polish.txt` dalej trafia jego ostatni zatwierdzony tekst (ustalenie właściciela z 28.11.2026).
+> **Etykieta „Poprawka czeka” (#1384, od v0.8.0, 30.11.2026).** Wiersz `Zatwierdzone`, który ma nowszą propozycję czekającą na zatwierdzenie, dostaje na liście etykietę **Poprawka czeka** i ma swój filtr. To nie jest nowy status: wiersz zostaje `Zatwierdzone`, a do `polish.txt` dalej trafia jego ostatni zatwierdzony tekst (ustalenie właściciela z 28.11.2026).
 
 > **Wyjątek, wchodzi z #1388 (jeszcze nie działa na produkcji).** Tuż po wdrożeniu #1384 poprzednia wersja aplikacji może jeszcze przez chwilę zapisywać zmiany. Jeśli w tym czasie wiersz wypadnie z `polish.txt` (np. tłumacz zapisze poprawkę według starej reguły), a w propozycjach ma już zatwierdzony tekst, to po naprawie takich wierszy (#1388) dostanie status **Do ponownego sprawdzenia**, nawet jeśli angielski się nie zmienił. System nie wie już wtedy, pod który angielski ten tekst zatwierdzono, a automatyczne zatwierdzenie mogłoby wpuścić do gry polski napisany pod starszy angielski. Taki wiersz zostaje poza `polish.txt`, dopóki ktoś nie kliknie „Zatwierdź”, jak każdy inny tekst do ponownego sprawdzenia (spec 0014, „The deploy-window exception to the status rules”).
 
@@ -96,11 +96,11 @@ Nic go nie powiadamia — ani mail, ani komunikat po zalogowaniu. Zmiana jest wi
 - w edytorze pojawia się dodatkowy panel **„Poprzednia wersja angielska (do porównania)”**, czyli dokładnie ten angielski, pod który powstał obecny polski tekst;
 - teksty usunięte z gry po prostu znikają z listy i z licznika postępu.
 
-> **Nowa reguła, wchodzi z #1384 (jeszcze nie działa na produkcji).** Zapis tłumacza nie zmienia tego, co dostają gracze. Każdy zapis to propozycja, która czeka na recenzenta albo admina. Do `polish.txt` dalej trafia ostatni zatwierdzony tekst, dopóki ktoś nie zatwierdzi nowej propozycji. Nowy zapis zastępuje propozycję, która jeszcze czeka, a stara zostaje w historii jako „zastąpiona”.
+> **Reguła zapisu (#1384, od v0.8.0, 30.11.2026).** Zapis tłumacza nie zmienia tego, co dostają gracze. Każdy zapis to propozycja, która czeka na recenzenta albo admina. Do `polish.txt` dalej trafia ostatni zatwierdzony tekst, dopóki ktoś nie zatwierdzi nowej propozycji. Nowy zapis zastępuje propozycję, która jeszcze czeka, a stara zostaje w historii jako „zastąpiona”.
 >
 > Zapis nie zdejmuje też statusu **Do ponownego sprawdzenia**, więc panel „Poprzednia wersja angielska” trzyma angielski z pierwszego unieważnienia, dopóki ktoś nie zatwierdzi wiersza. Przykład: polski powstał pod angielski A, aktualizacja zmienia angielski na B, tłumacz zapisuje nowy polski pod B, a kolejna aktualizacja zmienia angielski na C. Panel dalej pokazuje A, nie B. Decyzja właściciela z 29.11.2026 w #1384: tak zostaje, bo dokładny panel wymagałby zapamiętania angielskiego przy każdej propozycji.
 >
-> Do czasu wdrożenia #1384 działa stara reguła: kiedy tłumacz zapisze poprawkę, wiersz wraca do statusu **Wersja robocza** — niezależnie od tego, z czego startował — i wypada z `polish.txt`, dopóki ktoś go znowu nie zatwierdzi.
+> Do v0.8.0 działała stara reguła: kiedy tłumacz zapisał poprawkę, wiersz wracał do statusu **Wersja robocza** — niezależnie od tego, z czego startował — i wypadał z `polish.txt`, dopóki ktoś go znowu nie zatwierdził.
 
 Zatwierdzenie kasuje `PreviousSourceText`, bo od tego momentu nie ma już starego angielskiego do porównywania.
 
