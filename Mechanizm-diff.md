@@ -36,8 +36,6 @@ Po pierwszym imporcie na czystą bazę wypełnione są tylko: klucz, angielski, 
 
 > **Etykieta „Poprawka czeka” (#1384, od v0.8.0, 30.11.2026).** Wiersz `Zatwierdzone`, który ma nowszą propozycję czekającą na zatwierdzenie, dostaje na liście etykietę **Poprawka czeka** i ma swój filtr. To nie jest nowy status: wiersz zostaje `Zatwierdzone`, a do `polish.txt` dalej trafia jego ostatni zatwierdzony tekst (ustalenie właściciela z 28.11.2026).
 
-> **Wyjątek, wchodzi z #1388 (jeszcze nie działa na produkcji).** Tuż po wdrożeniu #1384 poprzednia wersja aplikacji może jeszcze przez chwilę zapisywać zmiany. Jeśli w tym czasie wiersz wypadnie z `polish.txt` (np. tłumacz zapisze poprawkę według starej reguły), a w propozycjach ma już zatwierdzony tekst, to po naprawie takich wierszy (#1388) dostanie status **Do ponownego sprawdzenia**, nawet jeśli angielski się nie zmienił. System nie wie już wtedy, pod który angielski ten tekst zatwierdzono, a automatyczne zatwierdzenie mogłoby wpuścić do gry polski napisany pod starszy angielski. Taki wiersz zostaje poza `polish.txt`, dopóki ktoś nie kliknie „Zatwierdź”, jak każdy inny tekst do ponownego sprawdzenia (spec 0014, „The deploy-window exception to the status rules”).
-
 ### Wiersze bez niczego do tłumaczenia
 
 > **Nowa reguła, wchodzi z #1421 i #1422 (jeszcze nie działa na produkcji).**
