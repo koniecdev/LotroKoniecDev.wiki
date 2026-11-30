@@ -34,6 +34,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | Blackwold, Blackwolds | Czarnolesi | 26.11.2026; „Gniazdo Czarnolesich”, „Pokonaj Czarnolesich” |
 | Dourhand | Srogoręki | krasnoludy Skorgríma; liczba mnoga „Srogoręcy”, „ród Srogorękich” |
+| Durin's Folk | Lud Durina | „bestia, którą Lud Durina zwie Szronopłaszczem” |
 | Dwarf | Krasnolud | |
 | Easterling | Easterling | liczba mnoga „Easterlingowie” |
 | Elf | Elf | liczba mnoga „Elfowie” |
@@ -55,7 +56,9 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
 | Friend | Znajomy | lista znajomych; komenda czatu `friend` zostaje po angielsku |
+| Legendary Servers | Legendarne Serwery | 30.11.2026; „To zadanie zostało przywrócone dla Legendarnych Serwerów!” |
 | Loot All | Weź wszystko | przycisk okna łupu; w tekście w „…” |
+| LOTRO Store | Sklep LOTRO | 30.11.2026 |
 | Outfit | Przebranie | 27.11.2026; zakładka wyglądu: „Przebranie: Głowa”, „Przebranie 1” |
 | Kinship | Kompania | 25.11.2026; dopełniacz „Kompanii” |
 | Mail | Poczta | „Nowa Poczta” |
@@ -69,18 +72,24 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Armoursmith | Płatnerz | „Płatnerz Średniego Pancerza” |
+| Bendblade | Zginacz Ostrzy | 30.11.2026; kowal z Mossward: „Skardí Zginacz Ostrzy” |
 | Bounder | Pogranicznik | 23.11.2026 |
+| Captain of the Guard, Guard-captain | Kapitan Straży | 30.11.2026; Unnarr: „Kapitan Straży Unnarr” |
 | Cook | Kucharz | |
 | Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
 | Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
 | Forester | Leśniczy | |
+| Frostmantle | Szronopłaszcz | 30.11.2026; tur z Bramy Thorina: „Róg Szronopłaszcza” |
 | Greytooth | Szarozęby | „Król Váskmun Szarozęby[mn]” |
+| Grimsong | Posępna Pieśń | 30.11.2026; „Nos Posępna Pieśń”, „notatki Nosa Posępnej Pieśni” |
 | Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
 | Ivar the Blood-hand | Ivar Krwaworęki |  |
 | Jeweller | Jubiler | |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
+| Stable-master | Stajenny | 30.11.2026; z `[f]`: „Stajenna[f]”; liczba mnoga „Stajenni”, „Mapa Stajennych” |
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
+| Stouthand | Krzepkoręki | 30.11.2026; „Mathi Krzepkoręki, Pan Gondamonu” |
 | Tailor | Krawiec | |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
 | Watcher | Stróż | 20.11.2026 |
@@ -93,6 +102,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Anghnúl, the Forge of Torment | Anghnúl, Kuźnia Udręki | Barad-dûr |
+| Arming-cave | Jaskinia Zbrojenia | 30.11.2026; Brama Thorina |
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
 | Black Land | Czarny Kraj | Mordor |
 | Bree-land | Ziemie Bree | |
@@ -108,6 +118,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
 | Lone-lands | Samotne Krainy | „kupcy Samotnych Krain” |
+| Low-lands | Niziny | 30.11.2026; „Gondamon na Nizinach” |
 | Middle-earth | Śródziemie | |
 | Mirkwood | Mroczna Puszcza | |
 | Mirkstone Tunnels | Tunele Mrocznogłazu | 29.11.2026; Brama Thorina |
@@ -129,19 +140,25 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
 | The Rusted Gate | Zardzewiała Brama | Ered Luin |
 | Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (jego nazwa czeka w „Do ustalenia”), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
+| Throne Room | Sala Tronowa | 30.11.2026; sala Dwalina |
+| Thrushstones | Drozdowe Głazy | 30.11.2026; na północny zachód od Noglond |
 | Trestlebridge | Mostowisko | 27.11.2026; zatwierdzone wiersze z „Trestlebridge” czekają na zmianę |
+| Vale of Thráin | Dolina Thráina | 30.11.2026 |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
+| The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
 
 ## Stworzenia
 
 | Angielski | Polski | Uwagi |
 |---|---|---|
+| Aurochs | tur | 30.11.2026; „byk tura” |
 | … Base | … Zwyczajny | zwykły przeciwnik danego rodzaju: „Craban Zwyczajny”, „Ryś Zwyczajny” |
 | Barghest | Barghest | „barghesty”, nigdy „bargest” |
 | Barrow-hound | Kurhanowy Ogar | 27.11.2026 |
 | Bog-lurker | Czyhacz Bagienny | |
 | Boggart | Bogin | 29.11.2026 |
 | Barrow-wight | upiór kurhanów | „upiory kurhanów” |
+| Cave-claw | grotoszpon | 30.11.2026; „Pokonaj grotoszpony” |
 | Craban | Craban | 20.11.2026 |
 | Critter, Critter … | Stworzonko, zdrobnienie zwierzęcia | 29.11.2026; małe nieszkodliwe zwierzęta: „Króliczek”, „Żabka”, „Zagraj jako Stworzonko” |
 | Darkclaw | Mrokszpon | 29.11.2026 |
@@ -149,6 +166,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Gaunt-lord | Władca Upiorów | Thadúr, „pradawny Władca Upiorów” |
 | Gaunt Man | Wychudzony Człowiek | |
 | Huorn | Huorn | |
+| Marsh-fly | Mucha Moczarowa | 30.11.2026; w tekście „muchy moczarowe”, „Królowa Much Moczarowych” |
 | Neekerbreeker | Skręcikark | 23.11.2026 |
 | Sickle-fly | Mucha sierpowata | |
 | The Dead | Polegli | kategoria stworów: „Czyn Pogromcy - Polegli”; w mowie postaci „Umarli” |
@@ -202,6 +220,7 @@ Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zes
 - **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
 - **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie.
 - **Dopiski, których nie ma w oryginale:** czy wolno je dodawać.
+- **Żeńskie formy przy `[f]`:** zawsze (tak dziś mówią [Zasady tłumaczenia](Zasady-tłumaczenia)) czy tylko tam, gdzie brzmią naturalnie. Para `[m]`/`[f]` jednej postaci i tak zostaje jednym słowem w dwóch formach. Osobna sprawa to teksty do gracza zależne od płci jego postaci: czekają na test w grze.
 
 ## Powiązane artykuły
 
