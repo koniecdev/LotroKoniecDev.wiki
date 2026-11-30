@@ -74,6 +74,16 @@ EN: #-1:{Speak with Mundo Sackville-Baggins[O]|Speak with Jon Brackenbrook in Ar
 PL: #-1:{Porozmawiaj z Mundo Sackville-Bagginsem[O]|Porozmawiaj z Jonem Brackenbrookiem w Archet[U,D,L]}
 ```
 
+Gdy w klamrach stoi tylko angielskie „the”, polski nie ma odpowiednika, więc klamry zostają puste (decyzja z 30.11.2026). Bez tego gra pokaże „Użyto the Miecz”.
+
+```
+EN: Used #1:{the[!n]} #1:<--DO_NOT_TOUCH!-->
+PL: Użyto #1:{[!n]} #1:<--DO_NOT_TOUCH!-->
+
+EN: Collected #1:{ [P]| [p]| the } #1:<--DO_NOT_TOUCH!-->
+PL: Zebrano #1:{ [P]| [p]| } #1:<--DO_NOT_TOUCH!-->
+```
+
 ## Styl
 
 - **Do gracza mówimy na „ty”** (decyzja z 17.11.2026).

@@ -41,6 +41,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | High Elf | Elf Wysokiego Rodu | |
 | Hobbit | Hobbit | |
 | Longbeards | Długobrodzi | krasnoludy Dwalina; „krasnolud z Długobrodych” |
+| Order of the Eye | Zakon Oka | kultyści Saurona w Barad-dûr; „kultyści Zakonu Oka” |
 | Ranger (Dúnedain) | Strażnik | liczba mnoga „Strażnicy” |
 | River Hobbit | Hobbit Rzeczny | |
 | Stout-axe | Krzepki Topór | krasnoludy |
@@ -70,25 +71,39 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Armoursmith | Płatnerz | „Płatnerz Średniego Pancerza” |
 | Bounder | Pogranicznik | 23.11.2026 |
 | Cook | Kucharz | |
+| Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
+| Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
 | Forester | Leśniczy | |
+| Greytooth | Szarozęby | „Król Váskmun Szarozęby[mn]” |
 | Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
+| Ivar the Blood-hand | Ivar Krwaworęki |  |
 | Jeweller | Jubiler | |
+| Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Tailor | Krawiec | |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
 | Watcher | Stróż | 20.11.2026 |
 | Weaponsmith | Kowal | „Kowal Broni Jednoręcznej” |
+| Witch-king | Czarnoksiężnik | „Czarnoksiężnik z Angmaru”; Lord of the Nazgûl to „Wódz Nazgûli”, jak u Skibniewskiej |
 | Woodworker | Stolarz | |
 
 ## Miejsca
 
 | Angielski | Polski | Uwagi |
 |---|---|---|
+| Anghnúl, the Forge of Torment | Anghnúl, Kuźnia Udręki | Barad-dûr |
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
+| Black Land | Czarny Kraj | Mordor |
 | Bree-land | Ziemie Bree | |
+| Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
+| Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
+| Dark Tower | Czarna Wieża | Barad-dûr |
+| Dead City | Martwe Miasto |  |
+| Edhelion Watch | Strażnica Edhelionu |  |
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
 | Great Barrow | Kurhan Królewski | Othrongroth |
+| Hakal-kúnug, the Twisted Stair | Hakal-kúnug, Pokrętne Schody | Barad-dûr; „w pobliżu Pokrętnych Schodów” |
 | Hunter's Lodge | Domek Myśliwski | |
 | Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
@@ -105,11 +120,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Silver Deep | Srebrna Grota | |
 | Skorgrím's Tomb | Grobowiec Skorgríma | 29.11.2026; w zdaniu „w grobowcu Skorgríma” |
 | The Berghold | Warownia Berghold | 27.11.2026; Brama Thorina |
+| The Black Pits | Czarne Doły | w mowie orków krótko „Doły” |
 | The Carrock | Samotna Skała | jak w „Hobbicie” Skibniewskiej |
 | The Dwarf-holds | Krasnoludzkie Fortece | 29.11.2026 |
 | The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
+| The Foul Larder | Paskudna Spiżarnia | Barad-dûr |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
+| The Rusted Gate | Zardzewiała Brama | Ered Luin |
 | Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (jego nazwa czeka w „Do ustalenia”), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
 | Trestlebridge | Mostowisko | 27.11.2026; zatwierdzone wiersze z „Trestlebridge” czekają na zmianę |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
@@ -146,6 +164,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Evade | Unik | „Szansa na Unik” |
 | Fate | Los | 27.11.2026; statystyka, obok Siła, Zwinność, Żywotność, Wola: „Płaszcz Losu”, „Zmniejsza Wolę i Los”, „Opis Losu”. W zwykłym tekście „fate” tłumacz swobodnie |
 | Feign Death | Pozorowanie Śmierci | umiejętność |
+| Fine … | Doskonały … | jakość przedmiotu: „Doskonały Pierścień z Ametystem[e]”, „Doskonałe Skóry[ps]” |
 | Finesse | Precyzja | |
 | Gauntlets | Rękawice | 23.11.2026 |
 | Gloves | Rękawiczki | 23.11.2026 |
