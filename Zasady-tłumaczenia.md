@@ -8,7 +8,11 @@ Ta strona jest wiążąca. Na Discordzie dyskutujemy, a gdy coś ustalimy, trafi
 
 1. Załóż konto na [lotro-translator.pl](https://lotro-translator.pl) i potwierdź adres e-mail. Każde nowe konto może od razu tłumaczyć.
 2. Każdy zapis to propozycja, która czeka na recenzenta albo admina. Do pliku dla graczy trafia dopiero po zatwierdzeniu, a do tego czasu gracze dostają ostatni zatwierdzony tekst tego wiersza (opis w [Mechanizm diff](Mechanizm-diff)).
-3. Dołącz do [Discorda „LOTRO po polsku”](https://discord.gg/sncXwa64Ex). Kanały **#do-sprawdzenia** i **#słownik** może czytać każdy. Żeby pisać na kanałach tłumaczy, poproś o rolę Tłumacz na kanale **#ogólny**.
+3. Dołącz do [Discorda „LOTRO po polsku”](https://discord.gg/sncXwa64Ex). Kanały **#do-sprawdzenia** i **#słownik** może czytać każdy, a pisać każdy może na **#ogólny**. Role na Discordzie przychodzą za pracę na stronie, nie na prośbę (decyzja z 2.12.2026):
+   - **Tłumacz** (pisanie na kanałach tłumaczy): po 100 zatwierdzonych tekstach zapisanych w co najmniej 3 różnych dniach. Na stronie rolę Tłumacz ma każde konto od rejestracji, to co innego.
+   - **Recenzent** (na Discordzie i na stronie): po 200 zatwierdzonych tekstach zapisanych w co najmniej 3 różnych tygodniach. Kto przez 30 dni nic nie zapisze, traci tę rolę i odzyskuje ją, gdy wróci do tłumaczenia.
+
+   Tekst wpisany jednym kliknięciem do wszystkich identycznych wierszy liczy się raz. Progi sprawdzamy przy każdym przeglądzie i role nadajemy sami.
 4. Uwagi z przeglądu pojawiają się na kanale **#do-sprawdzenia**. Wiersz z uwagą czeka na poprawkę. Wiersz bez uwagi zostaje zatwierdzony.
 5. Poprawka zatwierdzonego tekstu nie cofa go do wersji roboczej. Wiersz zostaje zatwierdzony, gracze dalej dostają ostatni zatwierdzony tekst, a poprawka czeka na zatwierdzenie z etykietą „Poprawka czeka”.
 
