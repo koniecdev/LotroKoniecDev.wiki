@@ -110,6 +110,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
 | Dark Tower | Czarna Wieża | Barad-dûr |
 | Dead City | Martwe Miasto |  |
+| The Dead Marshes | Martwe Bagna | 2.12.2026; jak u Skibniewskiej |
 | Edhelion Watch | Strażnica Edhelionu |  |
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
 | Great Barrow | Kurhan Królewski | Othrongroth |
