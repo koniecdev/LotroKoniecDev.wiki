@@ -33,6 +33,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Blackwold, Blackwolds | Czarnolesi | 26.11.2026; „Gniazdo Czarnolesich”, „Pokonaj Czarnolesich” |
+| Blue-crag | Błękitnoskał | 2.12.2026; plemię goblinów: „Błękitnoskał Wódz”, „Dziki Błękitnoskał” |
 | Dourhand | Srogoręki | krasnoludy Skorgríma; liczba mnoga „Srogoręcy”, „ród Srogorękich” |
 | Durin's Folk | Lud Durina | „bestia, którą Lud Durina zwie Szronopłaszczem” |
 | Dwarf | Krasnolud | |
@@ -74,10 +75,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Armoursmith | Płatnerz | „Płatnerz Średniego Pancerza” |
 | Bendblade | Zginacz Ostrzy | 30.11.2026; kowal z Mossward: „Skardí Zginacz Ostrzy” |
 | Bounder | Pogranicznik | 23.11.2026 |
+| Bullroarer | Bullroarer | 2.12.2026; Bandobras Tuk, jak na polskiej wiki: „kij Bullroarera” |
 | Captain of the Guard, Guard-captain | Kapitan Straży | 30.11.2026; Unnarr: „Kapitan Straży Unnarr” |
 | Cook | Kucharz | |
 | Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
 | Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
+| Flourdumpling | Pieróg Obsypany Mąką | 2.12.2026; przydomek burmistrza Willa Whitfoota, jak na polskiej wiki |
 | Forester | Leśniczy | |
 | Frostmantle | Szronopłaszcz | 30.11.2026; tur z Bramy Thorina: „Róg Szronopłaszcza” |
 | Greytooth | Szarozęby | „Król Váskmun Szarozęby[mn]” |
@@ -85,8 +88,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
 | Ivar the Blood-hand | Ivar Krwaworęki |  |
 | Jeweller | Jubiler | |
+| Leecher | Znachor | 2.12.2026; „Znachor Cartwell” |
+| Master (of Duillond) | Rządca | 2.12.2026; „Dorongúr Białocierń, Rządca Duillond” |
+| Mayor | Burmistrz | 2.12.2026; „Burmistrz Will Whitfoot” |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
+| Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
 | Stable-master | Stajenny | 30.11.2026; z `[f]`: „Stajenna[f]”; liczba mnoga „Stajenni”, „Mapa Stajennych” |
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Stouthand | Krzepkoręki | 30.11.2026; „Mathi Krzepkoręki, Pan Gondamonu” |
@@ -105,11 +112,19 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Arming-cave | Jaskinia Zbrojenia | 30.11.2026; Brama Thorina |
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
 | Black Land | Czarny Kraj | Mordor |
+| Brandywine River | Brandywina | 2.12.2026; jak u Skibniewskiej: „przez rzekę Brandywinę” |
 | Bree-land | Ziemie Bree | |
+| Brockenborings | Borsucze Jamy | 2.12.2026; jak na polskiej wiki, dopełniacz „Borsuczych Jam” |
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
 | Dark Tower | Czarna Wieża | Barad-dûr |
 | Dead City | Martwe Miasto |  |
+| Greenfields | Zielone Pola | 2.12.2026; „Bitwa na Zielonych Polach” |
+| Mathom-house | Dom Mathom | 2.12.2026; Michel Delving, jak na polskiej wiki |
+| Michel Delving | Michel Delving | 2.12.2026; zostaje jak na polskiej wiki |
+| Mount Gram | Góra Gram | 2.12.2026 |
+| Scary | Scary | 2.12.2026; jak na polskiej wiki: „kamieniołom w Scary” |
+| The Comb and Wattle Inn | Gospoda Pod Grzebieniem i Koralami | 2.12.2026; Combe |
 | The Dead Marshes | Martwe Bagna | 2.12.2026; jak u Skibniewskiej |
 | Edhelion Watch | Strażnica Edhelionu |  |
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
@@ -143,10 +158,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (jego nazwa czeka w „Do ustalenia”), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
 | Throne Room | Sala Tronowa | 30.11.2026; sala Dwalina |
 | Thrushstones | Drozdowe Głazy | 30.11.2026; na północny zachód od Noglond |
+| Town Hole | Ratuszowa Jama | 2.12.2026; Michel Delving |
 | Trestlebridge | Mostowisko | 27.11.2026; zatwierdzone wiersze z „Trestlebridge” czekają na zmianę |
+| Tuckborough | Tukon | 2.12.2026; jak na polskiej wiki |
+| Uttermost West | Najdalszy Zachód | 2.12.2026 |
 | Vale of Thráin | Dolina Thráina | 30.11.2026 |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 | The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
+| Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
 
 ## Stworzenia
 
@@ -208,6 +227,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Epic - Vol. I, Book 10: … | Epos - Tom I, Księga 10: … | 27.11.2026; liczby dokładnie jak w oryginale (rzymskie przy „Tom”); „Epos - Tom II, Prolog”, „Epos: Cienie Angmaru - Księga 1”. Przymiotnik w innych nazwach zostaje: „Epickie Bitwy” |
 | Instance: … | Instancja: … | |
 | Intro: … | Wstęp: … | |
+| … Epic Prologue | Epicki Prolog … | 2.12.2026; „Epicki Prolog Shire”, „Epicki Prolog Ered Luin (Ścieżka Elfa)” |
 
 ## Do ustalenia
 
