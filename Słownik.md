@@ -233,15 +233,18 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zespół ich nie ustali. Dyskusja toczy się na kanale **#słownik**.
 
-- **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo.
+**Propozycje do niedzieli 6.12.2026.** Przy większości spraw jest niżej propozycja. Jeśli do tego dnia nikt nie zgłosi sprzeciwu na **#słownik**, propozycja wchodzi do Słownika albo do Zasad.
+
+- **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo. Propozycja: Constable to „Konstabl”, Town Guard to „Stróż Porządku”.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
-- **Healing:** „Uzdrawianie” (tak jest zatwierdzone „Healing” i „Healing Skills”) czy „Leczenie” (tak jest zatwierdzone „Incoming Healing”, „Otrzymywane Leczenie”, i Cure). Jedno słowo dla Healing wszędzie.
-- **Thorin's Hall:** „Hale Thorina” (liczba mnoga, jak na polskiej wiki lotr.fandom.com) czy „Hala Thorina” (liczba pojedyncza, jak „Hall” w grze i jak w szkicach). „Komnaty Thorina” odpadają (28.11.2026), więc wiersza z „Halą” nie poprawiamy na „Komnaty”. Od 29.11.2026 zatwierdzone są obie formy: „Hale Thorina” w samej nazwie miejsca, „Hala Thorina” w tekstach zadań. Po decyzji jedną z nich trzeba będzie poprawić.
-- **Wildwood** (las w Ziemiach Bree): sama „Puszcza” (puszcza to już dziki las), „Dzika Puszcza” albo „Dziki Bór”.
-- **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
-- **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie.
-- **Dopiski, których nie ma w oryginale:** czy wolno je dodawać.
-- **Żeńskie formy przy `[f]`:** zawsze (tak dziś mówią [Zasady tłumaczenia](Zasady-tłumaczenia)) czy tylko tam, gdzie brzmią naturalnie. Para `[m]`/`[f]` jednej postaci i tak zostaje jednym słowem w dwóch formach. Osobna sprawa to teksty do gracza zależne od płci jego postaci: czekają na test w grze.
+- **Healing:** „Uzdrawianie” (tak jest zatwierdzone „Healing” i „Healing Skills”) czy „Leczenie” (tak jest zatwierdzone „Incoming Healing”, „Otrzymywane Leczenie”, i Cure). Jedno słowo dla Healing wszędzie. Propozycja: „Uzdrawianie”.
+- **Thorin's Hall:** „Hale Thorina” (liczba mnoga, jak na polskiej wiki lotr.fandom.com) czy „Hala Thorina” (liczba pojedyncza, jak „Hall” w grze i jak w szkicach). „Komnaty Thorina” odpadają (28.11.2026), więc wiersza z „Halą” nie poprawiamy na „Komnaty”. Od 29.11.2026 zatwierdzone są obie formy: „Hale Thorina” w samej nazwie miejsca, „Hala Thorina” w tekstach zadań. Po decyzji jedną z nich trzeba będzie poprawić. Propozycja: „Hale Thorina”, jak na polskiej wiki.
+- **Wildwood** (las w Ziemiach Bree): sama „Puszcza” (puszcza to już dziki las), „Dzika Puszcza” albo „Dziki Bór”. Propozycja: „Puszcza”.
+- **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”; propozycja: „Unikanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
+- **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie. Propozycja: po angielsku, jak na klawiaturze („Page Up”, „Delete”).
+- **Dopiski, których nie ma w oryginale:** czy wolno je dodawać. Propozycja: nie, poza słowami, których wymaga polskie zdanie.
+- **„cię”, „twój” w zwrotach do gracza:** małą czy wielką literą. Propozycja: małą, tak jak w prawie wszystkich zatwierdzonych tekstach.
+- **Żeńskie formy przy `[f]`:** zawsze (tak dziś mówią [Zasady tłumaczenia](Zasady-tłumaczenia)) czy tylko tam, gdzie brzmią naturalnie. Para `[m]`/`[f]` jednej postaci i tak zostaje jednym słowem w dwóch formach. Propozycja: zawsze. Osobna sprawa to teksty do gracza zależne od płci jego postaci: czekają na test w grze.
 
 ## Powiązane artykuły
 
