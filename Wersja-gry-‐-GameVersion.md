@@ -30,12 +30,12 @@ Każda wersja ma trzy rzeczy:
 - **data rejestracji** — kiedy wersja trafiła do naszego systemu. Nic nie wykrywa jej samo: wpisuje ją ręcznie admin.
 - **status** — jeden z trzech poniżej.
 
-O kolejności wersji decyduje data rejestracji: **"starsza wersja" znaczy "wpisana wcześniej"**, a nie "z niższym numerem".
+O kolejności wersji decyduje numer: **"starsza wersja" znaczy "z niższym numerem"**, a nie "wpisana wcześniej". `49.1` jest nowsza niż `49`, a `49` nowsza niż `48.2`. LOTRO wpuszcza na serwery tylko najnowszego klienta, więc numery gry idą tylko do przodu. Dlatego nie rejestrujemy wersji z numerem niższym niż już wpisane, a gdyby taka jednak trafiła do bazy, i tak wygrywa wyższy numer. Data rejestracji mówi tylko, kiedy admin wpisał wersję (decyzja właściciela z 2.12.2026, #1361).
 
 ## Trzy statusy
 
 - **Unprocessed** — nieogarnięta. Wiemy, że taka wersja wyszła, ale nie wgraliśmy jeszcze dla niej tekstów z gry.
-- **Processed** — mamy dla niej teksty i tłumaczenia są przeliczone. Takich wersji w bazie jest wiele, to cała nasza historia. Ta najnowsza z nich to po prostu aktualna wersja gry.
+- **Processed** — mamy dla niej teksty i tłumaczenia są przeliczone. Takich wersji w bazie jest wiele, to cała nasza historia. Ta z najwyższym numerem to po prostu aktualna wersja gry.
 - **Superseded** — pominięta. Nie zdążyliśmy jej ogarnąć, zanim wyszła nowsza, i to nowszą wzięliśmy na warsztat.
 
 Wersja raz przetworzona już taka zostaje — `Processed` nigdy nie zmienia się w `Superseded`. Zrobionej roboty nie cofamy. Przejście `Processed` -> `Superseded` nie ma po prostu sensu, bo `Superseded` to dosłownie "skipnęliśmy wersje gry, bo i tak wyszła jeszcze nowsza zanim ją dotknęliśmy, więc mamy to gdzieś".
