@@ -53,6 +53,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Alerts | Powiadomienia | 27.11.2026; „Pokaż oczekujące powiadomienia!” |
+| Allegiance | Sojusz | 4.12.2026; „Sojusz: Królestwo Gondoru”, „Zadania Sojuszu w Gundabadzie” |
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
@@ -78,6 +79,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Bullroarer | Bullroarer | 2.12.2026; Bandobras Tuk, jak na polskiej wiki: „kij Bullroarera” |
 | Captain of the Guard, Guard-captain | Kapitan Straży | 30.11.2026; Unnarr: „Kapitan Straży Unnarr” |
 | Cook | Kucharz | |
+| Cutleaf (Ellie) | Cutleaf | 4.12.2026; nazwisko kobiety, więc go nie odmieniamy: „Buty Cutleaf”, „dla Ellie Cutleaf” |
 | Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
 | Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
 | Flourdumpling | Pieróg Obsypany Mąką | 2.12.2026; przydomek burmistrza Willa Whitfoota, jak na polskiej wiki |
@@ -109,6 +111,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Anghnúl, the Forge of Torment | Anghnúl, Kuźnia Udręki | Barad-dûr |
+| The Angle | Kąt | 4.12.2026 |
 | Arming-cave | Jaskinia Zbrojenia | 30.11.2026; Brama Thorina |
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
 | Black Land | Czarny Kraj | Mordor |
@@ -117,12 +120,18 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Brockenborings | Borsucze Jamy | 2.12.2026; jak na polskiej wiki, dopełniacz „Borsuczych Jam” |
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
+| Chetwood | Chetwood | 4.12.2026; zostaje, jak na polskiej wiki: „w północnym Chetwood” |
 | Dark Tower | Czarna Wieża | Barad-dûr |
 | Dead City | Martwe Miasto |  |
+| Elderslade | Pradawna Kotlina | 4.12.2026; Gundabad |
+| Glimmerdeep | Migotliwa Głębia | 4.12.2026 |
 | Greenfields | Zielone Pola | 2.12.2026; „Bitwa na Zielonych Polach” |
+| Guard-house | Strażnica | 4.12.2026; „na północ od strażnicy”. Watch-house to „Posterunek Straży” |
 | Mathom-house | Dom Mathom | 2.12.2026; Michel Delving, jak na polskiej wiki |
 | Michel Delving | Michel Delving | 2.12.2026; zostaje jak na polskiej wiki |
+| Midgewater Marshes | Komarowe Moczary | 4.12.2026; jak na polskiej wiki |
 | Mount Gram | Góra Gram | 2.12.2026 |
+| Rushgore | Sitowisko | 4.12.2026 |
 | Scary | Scary | 2.12.2026; jak na polskiej wiki: „kamieniołom w Scary” |
 | The Comb and Wattle Inn | Gospoda Pod Grzebieniem i Koralami | 2.12.2026; Combe |
 | The Dead Marshes | Martwe Bagna | 2.12.2026; jak u Skibniewskiej |
@@ -155,6 +164,8 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
 | The Rusted Gate | Zardzewiała Brama | Ered Luin |
+| Starkmoor | Posępne Wrzosowisko | 4.12.2026; Dunland |
+| Sutcrofts | Południowe Zagrody | 4.12.2026; Rohan |
 | Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (jego nazwa czeka w „Do ustalenia”), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
 | Throne Room | Sala Tronowa | 30.11.2026; sala Dwalina |
 | Thrushstones | Drozdowe Głazy | 30.11.2026; na północny zachód od Noglond |
@@ -166,6 +177,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 | The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
 | Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
+| Wildermore | Dzikie Wrzosowiska | 4.12.2026; Rohan |
 
 ## Stworzenia
 
