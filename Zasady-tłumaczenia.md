@@ -114,7 +114,7 @@ Kilka ekranów gry używa czcionki bez polskich liter i pokazuje w ich miejscu �
 ## Czego nie tłumaczymy
 
 - **Tytuł gry:** „The Lord of the Rings Online” zostaje po angielsku.
-- **Słowa komend czatu**, czyli to, co gracz wpisuje po „/”, na przykład `friend`, `quit` albo `say`. Na razie zostają po angielsku, bo nie sprawdziliśmy jeszcze, czy przetłumaczona komenda działa w grze (#1581).
+- **Słowa komend czatu i emotek**, czyli to, co gracz wpisuje po „/”, na przykład `friend`, `quit`, `say` albo `dance`. Zostają po angielsku. Sprawdziliśmy to w grze: przetłumaczone słowo zastępuje angielską komendę, więc po zmianie `dance` na „taniec” działa tylko `/taniec`, a `/dance` przestaje działać (#1581). Gracze, poradniki i makra używają angielskich komend. Takie słowo poznasz po tym, że to jedno słowo małymi literami, bez kropki, czasem kilka po przecinku (`finditems,fi`), a w tym samym pliku stoją podobne (`accept`, `invite`, `demote`).
 - **Znaczniki techniczne** opisane wyżej.
 
 ## Gdy nie wiesz
