@@ -111,10 +111,19 @@ Kilka ekranów gry używa czcionki bez polskich liter i pokazuje w ich miejscu �
 - **Imiona i nazwiska postaci zostawiamy, jak u Skibniewskiej**, i odmieniamy po polsku: Baggins i „Bagginsem”, Brackenbrook i „Brackenbrooka”.
 - **Jedna nazwa wszędzie.** Przed użyciem nowej nazwy sprawdź Słownik i wyszukiwarkę na liście tłumaczeń. Jeśli nazwy tam nie ma, zapytaj na kanale **#słownik**.
 
+## Komendy czatu i emotki
+
+To, co gracz wpisuje po „/”, działa tylko w dokładnie takiej postaci, jaką ma tekst w grze. Sprawdziliśmy to w grze (#1581): polskie litery działają (`/tańcz`, `/położenie`), ale `/tancz` bez ogonka już nie. Takie słowo poznasz po tym, że to jedno słowo małymi literami, bez kropki, czasem kilka po przecinku (`finditems,fi`).
+
+- **Emotki tłumaczymy.** Słowo emotki stoi w małym pliku razem z opisem „Using this emote causes you to…”. Polskie słowo zastępuje angielskie: po zmianie `dance` na `tańcz` działa `/tańcz`, a `/dance` już nie. Emotki dalej da się wybrać z menu. Piszemy jedno słowo w trybie rozkazującym, z polskimi literami: `tańcz`, `pomachaj`, `przytul`. Bez przecinków, bo przecinek psuje emotkę i nie działa wtedy żadna wersja.
+- **Komendom czatu dopisujemy polski alias po przecinku.** Angielskie słowo zostaje na początku bez zmian, potem przecinek bez spacji i polskie słowo: `loc,położenie`. Wtedy działają obie komendy. Nie zastępuj angielskiego słowa polskim, bo gracze stracą angielską komendę. Komendy czatu są w pliku 620757419.
+- **Słowa, które idą po komendzie, zostają po angielsku**, na przykład `quit` w `/kinship quit`, a także `create`, `range`, `on`, `off`, `add` i `list`. Aliasów w nich jeszcze nie sprawdziliśmy. Jeśli nie wiesz, czy słowo jest komendą, czy idzie po komendzie, zostaw je po angielsku i zapytaj na **#tłumacze**.
+- **Każde polskie słowo musi być inne** niż słowa pozostałych emotek i komend. Przed zapisem sprawdź je w wyszukiwarce listy, z dopasowaniem „Całe słowo”.
+
 ## Czego nie tłumaczymy
 
 - **Tytuł gry:** „The Lord of the Rings Online” zostaje po angielsku.
-- **Słowa komend czatu i emotek**, czyli to, co gracz wpisuje po „/”, na przykład `friend`, `quit`, `say` albo `dance`. Zostają po angielsku. Sprawdziliśmy to w grze: przetłumaczone słowo zastępuje angielską komendę, więc po zmianie `dance` na „taniec” działa tylko `/taniec`, a `/dance` przestaje działać (#1581). Gracze, poradniki i makra używają angielskich komend. Takie słowo poznasz po tym, że to jedno słowo małymi literami, bez kropki, czasem kilka po przecinku (`finditems,fi`), a w tym samym pliku stoją podobne (`accept`, `invite`, `demote`).
+- **Słowa, które idą po komendzie czatu**, na przykład `quit` w `/kinship quit` (zobacz „Komendy czatu i emotki”).
 - **Znaczniki techniczne** opisane wyżej.
 
 ## Gdy nie wiesz
