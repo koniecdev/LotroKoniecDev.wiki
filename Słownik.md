@@ -41,7 +41,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Elf | Elf | liczba mnoga „Elfowie” |
 | Half-orc | Pół-ork | |
 | High Elf | Elf Wysokiego Rodu | |
-| Hobbit | Hobbit | |
+| Hobbit | Hobbit | liczba mnoga „Hobbici” |
 | Longbeards | Długobrodzi | krasnoludy Dwalina; „krasnolud z Długobrodych” |
 | Order of the Eye | Zakon Oka | kultyści Saurona w Barad-dûr; „kultyści Zakonu Oka” |
 | Ranger (Dúnedain) | Strażnik | liczba mnoga „Strażnicy” |
@@ -78,6 +78,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Bounder | Pogranicznik | 23.11.2026 |
 | Bullroarer | Bullroarer | 2.12.2026; Bandobras Tuk, jak na polskiej wiki: „kij Bullroarera” |
 | Captain of the Guard, Guard-captain | Kapitan Straży | 30.11.2026; Unnarr: „Kapitan Straży Unnarr” |
+| Constable | Konstabl | 6.12.2026; przed nazwiskiem wielką literą („Konstabl Underhill”, „Konstablowi Thistlewoolowi”), w środku zdania jako zwykłe określenie małą („hobbicki konstabl”); z `[f]`: „Pani Konstabl Tanglerush[fn]” |
 | Cook | Kucharz | |
 | Cutleaf (Ellie) | Cutleaf | 4.12.2026; nazwisko kobiety, więc go nie odmieniamy: „Buty Cutleaf”, „dla Ellie Cutleaf” |
 | Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
@@ -87,6 +88,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Frostmantle | Szronopłaszcz | 30.11.2026; tur z Bramy Thorina: „Róg Szronopłaszcza” |
 | Greytooth | Szarozęby | „Król Váskmun Szarozęby[mn]” |
 | Grimsong | Posępna Pieśń | 30.11.2026; „Nos Posępna Pieśń”, „notatki Nosa Posępnej Pieśni” |
+| Hakon Ironfist | Hakon Żelazna Pięść | 6.12.2026; przydomek krasnoluda, jak „Zginacz Ostrzy” |
 | Herbalist | Zielarz | z `[f]`: „Zielarka[f]” |
 | Ivar the Blood-hand | Ivar Krwaworęki |  |
 | Jeweller | Jubiler | |
@@ -100,6 +102,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Stouthand | Krzepkoręki | 30.11.2026; „Mathi Krzepkoręki, Pan Gondamonu” |
 | Tailor | Krawiec | |
+| Town Guard | Stróż Porządku | 6.12.2026; inne słowo niż Constable: „Stróż Porządku[m]” |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
 | Watcher | Stróż | 20.11.2026 |
 | Weaponsmith | Kowal | „Kowal Broni Jednoręcznej” |
@@ -111,6 +114,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Anghnúl, the Forge of Torment | Anghnúl, Kuźnia Udręki | Barad-dûr |
+| Bree-town | Bree | samo miasto; Bree-land to „Ziemie Bree”. Kanały czatu: „Bree - OOC”, „Ziemie Bree - OOC” |
+| Kheledûl | Kheledûl | 6.12.2026; „Doki Kheledûl” |
+| Marshwater Fort | Moczarowy Fort | 6.12.2026; ruiny w sercu Komarowych Moczarów |
+| Midgewater Pass | Komarowy Przesmyk | 6.12.2026 |
+| Mustering Cave | Jaskinia Zbiórki | 6.12.2026; kryjówka Strażników na Komarowych Moczarach |
+| Staddle | Staddle | 6.12.2026; zostaje, jak Combe i Archet; „Wodospad Staddle”, „Staw Staddle” |
 | The Angle | Kąt | 4.12.2026 |
 | Arming-cave | Jaskinia Zbrojenia | 30.11.2026; Brama Thorina |
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
@@ -166,7 +175,8 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Rusted Gate | Zardzewiała Brama | Ered Luin |
 | Starkmoor | Posępne Wrzosowisko | 4.12.2026; Dunland |
 | Sutcrofts | Południowe Zagrody | 4.12.2026; Rohan |
-| Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (jego nazwa czeka w „Do ustalenia”), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
+| Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (Hale Thorina), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
+| Thorin's Hall | Hale Thorina | 6.12.2026; liczba mnoga, jak na polskiej wiki: „do Hal Thorina”, „Namiestnik Hal Thorina”, „w tych halach”; nigdy „Hala” ani „Komnaty” |
 | Throne Room | Sala Tronowa | 30.11.2026; sala Dwalina |
 | Thrushstones | Drozdowe Głazy | 30.11.2026; na północny zachód od Noglond |
 | Town Hole | Ratuszowa Jama | 2.12.2026; Michel Delving |
@@ -178,6 +188,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
 | Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
 | Wildermore | Dzikie Wrzosowiska | 4.12.2026; Rohan |
+| Wildwood | Puszcza | 6.12.2026; las w Ziemiach Bree: „Puszcza: Liga Topora”, „Ziemie Bree - Puszcza” |
 
 ## Stworzenia
 
@@ -208,6 +219,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 | Angielski | Polski | Uwagi |
 |---|---|---|
+| Avoidance | Unikanie | 6.12.2026; nie „Ignorowanie” |
 | Boots, Shoes | Buty, Trzewiki | dwa różne przedmioty: „Buty Łuskowe”, „Trzewiki Łuskowe” |
 | Dye | Barwnik | |
 | Embers | Żar | |
@@ -219,6 +231,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Gauntlets | Rękawice | 23.11.2026 |
 | Gloves | Rękawiczki | 23.11.2026 |
 | Greater …, Major … | Mocna …, Silna … | trucizny i jady: „Mocny Jad”, „Silna Trucizna” |
+| Healing | Uzdrawianie | 6.12.2026; jedno słowo wszędzie: „Otrzymywane Uzdrawianie”, „Udzielane Uzdrawianie”, „umiejętności Uzdrawiania”; nie „Leczenie” |
 | Helm, Helmet | Hełm | |
 | Hobbit-toughness | Hobbicki Hart | |
 | Injury | Uraz | „Drobny Uraz”, „Poważny Uraz”; Wound to „Rana” |
@@ -245,18 +258,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zespół ich nie ustali. Dyskusja toczy się na kanale **#słownik**.
 
-**Propozycje do niedzieli 6.12.2026.** Przy większości spraw jest niżej propozycja. Jeśli do tego dnia nikt nie zgłosi sprzeciwu na **#słownik**, propozycja wchodzi do Słownika albo do Zasad.
+Propozycje z 2.12.2026 nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
 
-- **Constable i Town Guard:** konstabl, stróż porządku albo żandarm. Te dwie nazwy nie mogą brzmieć tak samo. Propozycja: Constable to „Konstabl”, Town Guard to „Stróż Porządku”.
+- **Slay, Kill i Defeat w celach zadań** (propozycja do środy 9.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Zasad): czasownik wybieramy według angielskiego słowa, nie według tego, czy cel to zwierzę. `Defeat` to „Pokonaj”, `Kill` i `Slay` to „Zabij”. W opisach i w mowie postaci słowo dobieramy swobodnie („zabić”, „zgładzić”, „rozprawić się”). Trzy zatwierdzone cele „Slay …” jako „Pokonaj …” zmienimy wtedy na „Zabij”.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
-- **Healing:** „Uzdrawianie” (tak jest zatwierdzone „Healing” i „Healing Skills”) czy „Leczenie” (tak jest zatwierdzone „Incoming Healing”, „Otrzymywane Leczenie”, i Cure). Jedno słowo dla Healing wszędzie. Propozycja: „Uzdrawianie”.
-- **Thorin's Hall:** „Hale Thorina” (liczba mnoga, jak na polskiej wiki lotr.fandom.com) czy „Hala Thorina” (liczba pojedyncza, jak „Hall” w grze i jak w szkicach). „Komnaty Thorina” odpadają (28.11.2026), więc wiersza z „Halą” nie poprawiamy na „Komnaty”. Od 29.11.2026 zatwierdzone są obie formy: „Hale Thorina” w samej nazwie miejsca, „Hala Thorina” w tekstach zadań. Po decyzji jedną z nich trzeba będzie poprawić. Propozycja: „Hale Thorina”, jak na polskiej wiki.
-- **Wildwood** (las w Ziemiach Bree): sama „Puszcza” (puszcza to już dziki las), „Dzika Puszcza” albo „Dziki Bór”. Propozycja: „Puszcza”.
-- **Avoidance** (zatwierdzone jest „Unikanie”, proponowane „Ignorowanie”; propozycja: „Unikanie”), **Trollshaws**, **Pressing Attack**, **Etten**.
-- **Nazwy klawiszy** (Page Up, Delete i inne): wszystkie zostają po angielsku albo wszystkie są po polsku, ale nigdy dwa klawisze o tej samej nazwie. Propozycja: po angielsku, jak na klawiaturze („Page Up”, „Delete”).
-- **Dopiski, których nie ma w oryginale:** czy wolno je dodawać. Propozycja: nie, poza słowami, których wymaga polskie zdanie.
-- **„cię”, „twój” w zwrotach do gracza:** małą czy wielką literą. Propozycja: małą, tak jak w prawie wszystkich zatwierdzonych tekstach.
-- **Żeńskie formy przy `[f]`:** zawsze (tak dziś mówią [Zasady tłumaczenia](Zasady-tłumaczenia)) czy tylko tam, gdzie brzmią naturalnie. Para `[m]`/`[f]` jednej postaci i tak zostaje jednym słowem w dwóch formach. Propozycja: zawsze. Osobna sprawa to teksty do gracza zależne od płci jego postaci: czekają na test w grze.
+- **Trollshaws**, **Pressing Attack**, **Etten**.
+- **Teksty do gracza zależne od płci jego postaci:** czekają na test w grze (#1433).
 
 ## Powiązane artykuły
 

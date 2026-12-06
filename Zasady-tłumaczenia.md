@@ -61,7 +61,7 @@ PL: <rgb=#FF0000>UWAGA: Zaznacz Harthalín i wpisz '/mumble', aby kontynuować z
 
 Zostaw znacznik dokładnie taki jak w angielskim, z tą samą wielkością liter. Pełna zasada dla tych znaczników czeka na test w grze (#1433). Do tego czasu nie zmieniamy ich i nie usuwamy.
 
-`[f]` oznacza postać kobiecą, więc piszemy formę żeńską. `[m]` oznacza formę męską.
+`[f]` oznacza postać kobiecą, więc zawsze piszemy formę żeńską, także gdy brzmi mniej zwyczajnie (decyzja z 6.12.2026). `[m]` oznacza formę męską. Para `[m]`/`[f]` jednej postaci to jedno słowo w dwóch formach.
 
 ```
 EN: Vault-keeper[f]      PL: Skarbniczka[f]
@@ -90,7 +90,8 @@ PL: Zebrano #1:{ [P]| [p]| } #1:<--DO_NOT_TOUCH!-->
 
 ## Styl
 
-- **Do gracza mówimy na „ty”** (decyzja z 17.11.2026).
+- **Do gracza mówimy na „ty”** (decyzja z 17.11.2026). Zwroty do gracza piszemy małą literą: „cię”, „twój” (decyzja z 6.12.2026).
+- **Bez dopisków, których nie ma w oryginale.** Wolno dodać tylko słowa, których wymaga polskie zdanie, na przykład „przedstawiciela klasy” przed `<--DO_NOT_TOUCH!-->` (decyzja z 6.12.2026).
 - **Cele zadań piszemy w trybie rozkazującym:** „Pokonaj”, „Porozmawiaj z…”, „Zbierz”, a nie „Pokonać” (decyzja z 17.11.2026).
 - **Mowa postaci zostaje w apostrofach `'`.** Każdy akapit wypowiedzi zaczyna się od `'`, a zamyka się tylko ostatni. Szczegóły: [Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy).
 - **Znak na końcu jak w oryginale:** kropka, wykrzyknik, pytajnik, wielokropek albo brak znaku. Po wielokropku przed następnym słowem stawiamy spację.
@@ -123,6 +124,7 @@ To, co gracz wpisuje po „/”, działa tylko w dokładnie takiej postaci, jak�
 ## Czego nie tłumaczymy
 
 - **Tytuł gry:** „The Lord of the Rings Online” zostaje po angielsku.
+- **Nazwy klawiszy:** „Page Up”, „Delete” i inne zostają po angielsku, jak na klawiaturze (decyzja z 6.12.2026).
 - **Słowa, które idą po komendzie czatu**, na przykład `quit` w `/kinship quit` (zobacz „Komendy czatu i emotki”).
 - **Znaczniki techniczne** opisane wyżej.
 
