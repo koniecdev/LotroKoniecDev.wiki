@@ -195,14 +195,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Aurochs | tur | 30.11.2026; „byk tura” |
-| … Base | … Zwyczajny | zwykły przeciwnik danego rodzaju: „Craban Zwyczajny”, „Ryś Zwyczajny” |
+| … Base | … Zwyczajny | zwykły przeciwnik danego rodzaju: „Krebain Zwyczajny”, „Ryś Zwyczajny” |
 | Barghest | Barghest | „barghesty”, nigdy „bargest” |
 | Barrow-hound | Kurhanowy Ogar | 27.11.2026 |
 | Bog-lurker | Czyhacz Bagienny | |
 | Boggart | Bogin | 29.11.2026 |
 | Barrow-wight | upiór kurhanów | „upiory kurhanów” |
 | Cave-claw | grotoszpon | 30.11.2026; „Pokonaj grotoszpony” |
-| Craban | Craban | 20.11.2026 |
+| Craban, crebain | krebain | 7.12.2026; jak u Skibniewskiej: „krebainy z Fangornu i Dunlandu”; liczba pojedyncza „krebain”, „krebaina”, jak na polskiej wiki; liczba mnoga „krebainy”, „krebainów”; nie „Craban” ani „Kraban” |
 | Critter, Critter … | Stworzonko, zdrobnienie zwierzęcia | 29.11.2026; małe nieszkodliwe zwierzęta: „Króliczek”, „Żabka”, „Zagraj jako Stworzonko” |
 | Darkclaw | Mrokszpon | 29.11.2026 |
 | Darkwater | Czarnowód | 23.11.2026; to stwór, nie miejsce |
