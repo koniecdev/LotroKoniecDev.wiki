@@ -256,7 +256,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 ## Do ustalenia
 
-Te sprawy czekają na decyzję. Wiersze z nimi recenzent wstrzymuje, dopóki zespół ich nie ustali. Dyskusja toczy się na kanale **#słownik**.
+Te sprawy czekają na decyzję. Dyskusja toczy się na kanale **#słownik**. Wiersze z nimi recenzent wstrzymuje, ale jak każdy wiersz z uwagą najwyżej 14 dni ([Zasady tłumaczenia](Zasady-tłumaczenia), punkt 4). Dlatego do każdej sprawy recenzent daje na **#słownik** propozycję z terminem, tak żeby sprawa zamknęła się przed końcem tych 14 dni. Jeśli przez 4 dni nikt się nie sprzeciwi, propozycja wchodzi do Słownika, a wstrzymane wiersze idą według niej (decyzja z 7.12.2026).
 
 Propozycje z 2.12.2026 nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
 

@@ -13,7 +13,7 @@ Ta strona jest wiążąca. Na Discordzie dyskutujemy, a gdy coś ustalimy, trafi
    - **Recenzent** (na Discordzie i na stronie): po 200 zatwierdzonych tekstach zapisanych w co najmniej 3 różnych tygodniach. Kto przez 30 dni nic nie zapisze, traci tę rolę i odzyskuje ją, gdy wróci do tłumaczenia.
 
    Tekst wpisany jednym kliknięciem do wszystkich identycznych wierszy liczy się raz. Progi sprawdzamy przy każdym przeglądzie i role nadajemy sami.
-4. Uwagi z przeglądu pojawiają się na kanale **#do-sprawdzenia**. Wiersz z uwagą czeka na poprawkę. Wiersz bez uwagi zostaje zatwierdzony.
+4. Uwagi z przeglądu pojawiają się na kanale **#do-sprawdzenia**. Wiersz bez uwagi zostaje zatwierdzony. Wiersz z uwagą czeka na poprawkę autora **najwyżej 14 dni** od dnia, w którym uwaga pojawiła się na Discordzie. Potem poprawia go recenzent według uwagi, a jego poprawka czeka na zatwierdzenie jak każdy zapis (decyzja z 7.12.2026). Teksty, które czekały już 6.12.2026, liczymy od tego dnia, więc recenzent przejmuje je od 20.12.2026. Wiersz, który czeka na decyzję w Słowniku, ma ten sam limit (zobacz [Słownik](Słownik), część „Do ustalenia”).
 5. Poprawka zatwierdzonego tekstu nie cofa go do wersji roboczej. Wiersz zostaje zatwierdzony, gracze dalej dostają ostatni zatwierdzony tekst, a poprawka czeka na zatwierdzenie z etykietą „Poprawka czeka”.
 
 Edytor sam ostrzega przed drobnymi błędami: spacją na początku lub końcu, dwiema spacjami z rzędu, znakiem `"`, inną liczbą `\n`, innym znakiem lub znacznikiem na końcu i brakującym apostrofem. Ostrzeżenie nie blokuje zapisu, ale recenzent cofnie taki wiersz, więc popraw je od razu. Tekstu z inną liczbą `<--DO_NOT_TOUCH!-->` niż w angielskim strona w ogóle nie zapisze.
