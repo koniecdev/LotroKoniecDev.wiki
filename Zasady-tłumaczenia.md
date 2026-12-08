@@ -27,7 +27,7 @@ Gra czyta te znaczniki jak polecenia. Przepisz je dokładnie, a tłumacz tylko t
 W tym miejscu gra wstawia tekst: imię postaci gracza, liczbę, nazwę przedmiotu albo nazwę klasy.
 
 - Przepisz znacznik bez zmian, tyle razy, ile jest w angielskim.
-- Kolejność znaczników musi na razie zostać taka jak w angielskim, bo strona nie pozwala jeszcze jej zmienić. Jeśli polskie zdanie potrzebuje innej kolejności, przebuduj zdanie.
+- Kolejność znaczników musi na razie zostać taka jak w angielskim, bo strona nie pozwala jeszcze jej zmienić. Jeśli polskie zdanie potrzebuje innej kolejności, przebuduj zdanie. Przestawienie oznaczeń `#1:` i `#2:` niczego nie zmienia: gra wstawia teksty po kolei, według miejsca w zdaniu (test w grze z 8.12.2026).
 - Gra wstawia tekst w mianowniku i go nie odmienia. Zbuduj zdanie tak, żeby mianownik pasował.
 - Imię gracza w zwrocie do niego oddzielamy przecinkiem.
 
@@ -59,7 +59,11 @@ PL: <rgb=#FF0000>UWAGA: Zaznacz Harthalín i wpisz '/mumble', aby kontynuować z
 
 ### Znaczniki na końcu nazw: `[m]`, `[f]`, `[e]`, `[ps]` i inne
 
-Zostaw znacznik dokładnie taki jak w angielskim, z tą samą wielkością liter. Pełna zasada dla tych znaczników czeka na test w grze (#1433). Do tego czasu nie zmieniamy ich i nie usuwamy.
+Litery w nawiasach na końcu nazwy mówią grze, jaka to nazwa: `m` męska, `f` żeńska, `n` imię własne, `p` liczba mnoga i tak dalej. Gra czyta je z naszego tekstu, a nie z angielskiego. Inne zdania wybierają według nich właściwą formę, na przykład „he” albo „she”. Test w grze z 8.12.2026 pokazał to wprost: postać ze znacznikiem `[fn]` zamiast `[mn]` gra uznała za kobietę, a postać bez znacznika straciła płeć w każdym zdaniu.
+
+- **Przepisz znacznik dokładnie**, z tą samą wielkością liter i ze spacją przed nim, jeśli jest w angielskim. Nie usuwaj z niego żadnej litery.
+- **Możesz dopisać `m` albo `f`** do znacznika z małych liter, gdy polski rzeczownik ma rodzaj, a angielski znacznik go nie ma: `Tarcza[e]` może zostać `Tarcza[ef]`. Wtedy polskie zdanie może się odmienić według rodzaju (zobacz „Własny wariant płci” niżej). Rodzaju nijakiego nie oznaczamy: dla niego jest wersja domyślna. Litera `n` znaczy „imię własne”, a nie rodzaj nijaki (decyzja z 8.12.2026). Edytor na razie ostrzega przy każdym znaczniku innym niż angielski, także przy dopisanym `m` albo `f`. To jedno ostrzeżenie możesz zostawić, a recenzent nie cofnie za nie wiersza.
+- Do znacznika z wielkich liter, na przykład `[E]` albo `[P]`, na razie nic nie dopisuj. Nie sprawdziliśmy jeszcze, jak gra je czyta.
 
 `[f]` oznacza postać kobiecą, więc zawsze piszemy formę żeńską, także gdy brzmi mniej zwyczajnie (decyzja z 6.12.2026). `[m]` oznacza formę męską. Para `[m]`/`[f]` jednej postaci to jedno słowo w dwóch formach.
 
@@ -87,6 +91,31 @@ PL: Użyto #1:{[!n]} #1:<--DO_NOT_TOUCH!-->
 EN: Collected #1:{ [P]| [p]| the } #1:<--DO_NOT_TOUCH!-->
 PL: Zebrano #1:{ [P]| [p]| } #1:<--DO_NOT_TOUCH!-->
 ```
+
+Jak gra wybiera wersję (test w grze z 8.12.2026): wersja pasuje, gdy ma choć jedną literę wspólną ze znacznikiem wstawionego tekstu. Gdy pasuje kilka, wygrywa ta, która ma najwięcej wspólnych liter, a nie ta, która stoi pierwsza. Ostatnia wersja, bez nawiasu, to wersja domyślna.
+
+### Własny wariant płci
+
+Możesz dopisać wybór według płci przy imieniu gracza, imieniu postaci z gry albo nazwie przedmiotu, który ma `m` lub `f` w znaczniku (decyzja z 8.12.2026). Postaw oznaczenie, na przykład `#2:`, tuż przed `<--DO_NOT_TOUCH!-->` i to samo oznaczenie przed klamrami. Weź numer, którego tekst jeszcze nie używa.
+
+```
+EN: Hello, <--DO_NOT_TOUCH!-->. You have come a long way.
+PL: Witaj, #2:<--DO_NOT_TOUCH!-->. #2:{Przebyłeś[m]|Przebyłaś[f]} długą drogę.
+```
+
+- Wybór działa tylko w zdaniu, które ma `<--DO_NOT_TOUCH!-->`. W tekście bez niego gra cały wybór po cichu usuwa.
+- Imię gracza ma płeć. Imię z listy przyjaciół jej nie ma, więc tam wybór zawsze pokaże wersję domyślną.
+
+### Liczby
+
+Gra rozróżnia tylko „jeden” i „inne”: działa `[1]`, czyli dokładnie jeden. `[2]`, `[3]` i `[4]` nic nie robią, także przy 22, 23 i 24 (test w grze z 8.12.2026). Polskiej odmiany „2 sekundy / 5 sekund” nie da się więc zapisać wariantami. Ułóż zdanie tak, żeby rzeczownik nie zależał od liczby:
+
+```
+EN: You will be logged out in <--DO_NOT_TOUCH!--> seconds...
+PL: Sekund do wylogowania: <--DO_NOT_TOUCH!-->...
+```
+
+Skrót, który się nie odmienia („za 5 s”), też jest dobry.
 
 ## Styl
 
