@@ -104,7 +104,7 @@ PL: Witaj, #2:<--DO_NOT_TOUCH!-->. #2:{Przebyłeś[m]|Przebyłaś[f]} długą dr
 ```
 
 - Wybór działa tylko w zdaniu, które ma `<--DO_NOT_TOUCH!-->`. W tekście bez niego gra cały wybór po cichu usuwa.
-- Imię gracza ma płeć. Imię z listy przyjaciół jej nie ma, więc tam wybór zawsze pokaże wersję domyślną.
+- Imię gracza ma płeć, także w dialogach zadań: w teście w grze z 8.12.2026 elf dostał wersję męską, a wysoka elfka żeńską. Imię z listy przyjaciół płci nie ma, więc tam wybór zawsze pokaże wersję domyślną.
 
 ### Liczby
 
