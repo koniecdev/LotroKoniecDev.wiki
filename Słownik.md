@@ -54,6 +54,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | Alerts | Powiadomienia | 27.11.2026; „Pokaż oczekujące powiadomienia!” |
 | Allegiance | Sojusz | 4.12.2026; „Sojusz: Królestwo Gondoru”, „Zadania Sojuszu w Gundabadzie” |
+| Buyback | Odkup | 9.12.2026; okno handlarza: „W oknie odkupu…” |
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
@@ -64,6 +65,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Outfit | Przebranie | 27.11.2026; zakładka wyglądu: „Przebranie: Głowa”, „Przebranie 1” |
 | Kinship | Kompania | 25.11.2026; dopełniacz „Kompanii” |
 | Mail | Poczta | „Nowa Poczta” |
+| Cosmetic Pets | Ozdobne zwierzaki | 9.12.2026; „Zablokuj ozdobne zwierzaki” |
 | Monster Play | Gra Potworem | „Trener Gry Potworem”, „Dołącz do gry potworem” |
 | Quest Tracker | Aktywne Zadania | „na liście Aktywnych Zadań” |
 | Raid | Rajd | |
@@ -76,6 +78,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Armoursmith | Płatnerz | „Płatnerz Średniego Pancerza” |
 | Bendblade | Zginacz Ostrzy | 30.11.2026; kowal z Mossward: „Skardí Zginacz Ostrzy” |
 | Bounder | Pogranicznik | 23.11.2026 |
+| Bounders of the Watch, the Watch | Pogranicznicy, Straż | 9.12.2026; Straż Shire: „Witaj w Straży”, „kapitan Straży”; nigdy „Strażnicy Pogranicza”, bo Strażnik to u nas Ranger |
 | Bullroarer | Bullroarer | 2.12.2026; Bandobras Tuk, jak na polskiej wiki: „kij Bullroarera” |
 | Captain of the Guard, Guard-captain | Kapitan Straży | 30.11.2026; Unnarr: „Kapitan Straży Unnarr” |
 | Constable | Konstabl | 6.12.2026; przed nazwiskiem wielką literą („Konstabl Underhill”, „Konstablowi Thistlewoolowi”), w środku zdania jako zwykłe określenie małą („hobbicki konstabl”); z `[f]`: „Pani Konstabl Tanglerush[fn]” |
@@ -85,6 +88,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
 | Flourdumpling | Pieróg Obsypany Mąką | 2.12.2026; przydomek burmistrza Willa Whitfoota, jak na polskiej wiki |
 | Forester | Leśniczy | |
+| Harbour-master | kapitan portu | 9.12.2026; „Svanr, były kapitan portu w Kheledûl” |
 | Frostmantle | Szronopłaszcz | 30.11.2026; tur z Bramy Thorina: „Róg Szronopłaszcza” |
 | Greytooth | Szarozęby | „Król Váskmun Szarozęby[mn]” |
 | Grimsong | Posępna Pieśń | 30.11.2026; „Nos Posępna Pieśń”, „notatki Nosa Posępnej Pieśni” |
@@ -95,9 +99,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Leecher | Znachor | 2.12.2026; „Znachor Cartwell” |
 | Master (of Duillond) | Rządca | 2.12.2026; „Dorongúr Białocierń, Rządca Duillond” |
 | Mayor | Burmistrz | 2.12.2026; „Burmistrz Will Whitfoot” |
+| Master of Apprentices, Mistress of Apprentices | Mistrz Uczniów, Mistrzyni Uczniów | „Mistrzyni Uczniów[f]” na Jarmarku Rzemieślniczym; nie „Czeladników” ani „Praktykantów” |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
+| Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; Quick Post to „Szybka Poczta” |
 | Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
+| Second Shirriff | Drugi Szeryf | 9.12.2026; „Drugi Szeryf Bodo Bunce”, „z Drugim Szeryfem Bodem Bunce'em” |
 | Stable-master | Stajenny | 30.11.2026; z `[f]`: „Stajenna[f]”; liczba mnoga „Stajenni”, „Mapa Stajennych” |
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Stouthand | Krzepkoręki | 30.11.2026; „Mathi Krzepkoręki, Pan Gondamonu” |
@@ -127,19 +134,24 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Brandywine River | Brandywina | 2.12.2026; jak u Skibniewskiej: „przez rzekę Brandywinę” |
 | Bree-land | Ziemie Bree | |
 | Brockenborings | Borsucze Jamy | 2.12.2026; jak na polskiej wiki, dopełniacz „Borsuczych Jam” |
+| Budgeford | Bystry Bród | 9.12.2026; jak na polskiej wiki: „z Bystrego Brodu” |
+| Bywater | Nad Wodą | 9.12.2026; jak na polskiej wiki: „z Nad Wodą” |
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
 | Chetwood | Chetwood | 4.12.2026; zostaje, jak na polskiej wiki: „w północnym Chetwood” |
 | Dark Tower | Czarna Wieża | Barad-dûr |
 | Dead City | Martwe Miasto |  |
 | Elderslade | Pradawna Kotlina | 4.12.2026; Gundabad |
+| Frogmorton | Żabia Łąka | 9.12.2026; jak na polskiej wiki |
 | Glimmerdeep | Migotliwa Głębia | 4.12.2026 |
 | Greenfields | Zielone Pola | 2.12.2026; „Bitwa na Zielonych Polach” |
 | Guard-house | Strażnica | 4.12.2026; „na północ od strażnicy”. Watch-house to „Posterunek Straży” |
 | Mathom-house | Dom Mathom | 2.12.2026; Michel Delving, jak na polskiej wiki |
+| Michel Delving Craft-fair | Jarmark Rzemieślniczy | 9.12.2026; „Jarmark Rzemieślniczy w Michel Delving” |
 | Michel Delving | Michel Delving | 2.12.2026; zostaje jak na polskiej wiki |
 | Midgewater Marshes | Komarowe Moczary | 4.12.2026; jak na polskiej wiki |
 | Mount Gram | Góra Gram | 2.12.2026 |
+| Needlehole | Świerkowy Dwór | 9.12.2026; jak na polskiej wiki: „ze Świerkowego Dworu” |
 | Rushgore | Sitowisko | 4.12.2026 |
 | Scary | Scary | 2.12.2026; jak na polskiej wiki: „kamieniołom w Scary” |
 | The Comb and Wattle Inn | Gospoda Pod Grzebieniem i Koralami | 2.12.2026; Combe |
@@ -163,6 +175,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Rockbelly Pit | Jama Skalnego Brzucha | 27.11.2026; Brama Thorina |
 | Shire | Shire | |
 | Silver Deep | Srebrna Grota | |
+| Stock | Słupki | 9.12.2026; jak na polskiej wiki |
 | Skorgrím's Tomb | Grobowiec Skorgríma | 29.11.2026; w zdaniu „w grobowcu Skorgríma” |
 | The Berghold | Warownia Berghold | 27.11.2026; Brama Thorina |
 | The Black Pits | Czarne Doły | w mowie orków krótko „Doły” |
@@ -187,8 +200,10 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 | The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
 | Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
+| Westfarthing | Zachodnia Ćwiartka | 9.12.2026; jak na polskiej wiki; the Four Farthings to „Cztery Ćwiartki” |
 | Wildermore | Dzikie Wrzosowiska | 4.12.2026; Rohan |
 | Wildwood | Puszcza | 6.12.2026; las w Ziemiach Bree: „Puszcza: Liga Topora”, „Ziemie Bree - Puszcza” |
+| Woodhall | Leśny Dwór | 9.12.2026; jak na polskiej wiki: „z Leśnego Dworu” |
 
 ## Stworzenia
 
@@ -263,7 +278,6 @@ Propozycje z 2.12.2026 nikt nie zakwestionował, więc 6.12.2026 weszły do Sło
 - **Slay, Kill i Defeat w celach zadań** (propozycja do środy 9.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Zasad): czasownik wybieramy według angielskiego słowa, nie według tego, czy cel to zwierzę. `Defeat` to „Pokonaj”, `Kill` i `Slay` to „Zabij”. W opisach i w mowie postaci słowo dobieramy swobodnie („zabić”, „zgładzić”, „rozprawić się”). Trzy zatwierdzone cele „Slay …” jako „Pokonaj …” zmienimy wtedy na „Zabij”.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
 - **Trollshaws**, **Pressing Attack**, **Etten**.
-- **Teksty do gracza zależne od płci jego postaci:** czekają na test w grze (#1433).
 
 ## Powiązane artykuły
 
