@@ -34,12 +34,19 @@ W angielskich tekstach gry nie ma ani jednego `"`. Nie wpisujemy go też w polsk
 
 ## Inne cytaty: polskie „…”
 
-Tytuł, nazwa klawisza albo nazwa przedmiotu, które angielski bierze w apostrofy, ale które nie są mową, piszemy w polskich cudzysłowach „…”.
+Tytuł, nazwę albo słowo, które angielski bierze w apostrofy, ale które nie są mową, piszemy w polskich cudzysłowach „…”. To samo dotyczy nazw, które gra wstawia w miejsce `<--DO_NOT_TOUCH!-->`: nazwy kompanii, plemienia, rangi, pokoju czatu, zadania, przepisu albo słowa do wpisania w okienku potwierdzenia.
 
 ```
 EN: Find the book 'Tales of the North'
 PL: Znajdź książkę „Opowieści z Północy”
+
+EN: There is no rank with the name '<--DO_NOT_TOUCH!-->'.
+PL: Nie ma rangi o nazwie „<--DO_NOT_TOUCH!-->”.
 ```
+
+Decyduje to, co stoi w apostrofach, a nie sam znacznik. W wiadomościach czatu, takich jak `You say, '<--DO_NOT_TOUCH!-->'` albo `<--DO_NOT_TOUCH!--> tells you, '<--DO_NOT_TOUCH!-->'`, znacznik to czyjeś słowa, więc apostrofy zostają, jak przy każdej mowie.
+
+Cudzysłów zamyka górny znak ”, a nie `"` z klawiatury.
 
 ## Powiązane artykuły
 
