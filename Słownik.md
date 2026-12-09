@@ -58,6 +58,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
+| Floating names, Floating damage | unoszące się nazwy, unoszące się obrażenia | 9.12.2026; opcje interfejsu: „Przełącz unoszące się nazwy” |
 | Friend | Znajomy | lista znajomych; komenda czatu `friend` zostaje po angielsku |
 | Legendary Servers | Legendarne Serwery | 30.11.2026; „To zadanie zostało przywrócone dla Legendarnych Serwerów!” |
 | Loot All | Weź wszystko | przycisk okna łupu; w tekście w „…” |
@@ -65,11 +66,17 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Outfit | Przebranie | 27.11.2026; zakładka wyglądu: „Przebranie: Głowa”, „Przebranie 1” |
 | Kinship | Kompania | 25.11.2026; dopełniacz „Kompanii” |
 | Mail | Poczta | „Nowa Poczta” |
+| Message of the Day | Wiadomość Dnia | 9.12.2026; „Wiadomość Dnia twojej Kompanii” |
 | Cosmetic Pets | Ozdobne zwierzaki | 9.12.2026; „Zablokuj ozdobne zwierzaki” |
 | Monster Play | Gra Potworem | „Trener Gry Potworem”, „Dołącz do gry potworem” |
 | Quest Tracker | Aktywne Zadania | „na liście Aktywnych Zadań” |
+| Quest Guide | Przewodnik po zadaniach | 9.12.2026; „Włącz Przewodnik po zadaniach” |
+| Quickslot, Quickslot Bar | skrót, pasek skrótów | 9.12.2026; „Pasek skrótów 1”, „Zablokuj paski skrótów” |
 | Raid | Rajd | |
 | Title, Titles | Tytuł, Tytuły | nagroda, którą daje między innymi czyn; to nie to samo co Deed |
+| Tell | szept | 9.12.2026; prywatna wiadomość na czacie: „Ogranicz przychodzące szepty” |
+| Tribe | Plemię | 9.12.2026; grupa graczy w Grze Potworem, odpowiednik Kompanii: „Nie należysz do Plemienia” |
+| Vitals | paski stanu | 9.12.2026; „Paski stanu Drużyny”, „Pasek stanu celu” |
 
 ## Postacie i zawody
 
@@ -151,6 +158,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Michel Delving | Michel Delving | 2.12.2026; zostaje jak na polskiej wiki |
 | Midgewater Marshes | Komarowe Moczary | 4.12.2026; jak na polskiej wiki |
 | Mount Gram | Góra Gram | 2.12.2026 |
+| Mossward | Mossward | 9.12.2026; wioska, w której zaczyna nowa postać; zostaje, jak Staddle i Combe |
 | Needlehole | Świerkowy Dwór | 9.12.2026; jak na polskiej wiki: „ze Świerkowego Dworu” |
 | Rushgore | Sitowisko | 4.12.2026 |
 | Scary | Scary | 2.12.2026; jak na polskiej wiki: „kamieniołom w Scary” |
@@ -170,12 +178,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Mirkstone Tunnels | Tunele Mrocznogłazu | 29.11.2026; Brama Thorina |
 | North Downs | Północne Wzgórza | 27.11.2026 |
 | Old East Path | Stara Wschodnia Ścieżka | |
+| Old Cardolan | Stary Cardolan | 9.12.2026 |
 | Refuge of Edhelion | Schronienie w Edhelionie | |
 | Rivendell | Rivendell | |
 | Rockbelly Pit | Jama Skalnego Brzucha | 27.11.2026; Brama Thorina |
 | Shire | Shire | |
 | Silver Deep | Srebrna Grota | |
 | Stock | Słupki | 9.12.2026; jak na polskiej wiki |
+| Stoor-vales | Doliny Stoorów | 9.12.2026; Stoorowie, jak na polskiej wiki |
 | Skorgrím's Tomb | Grobowiec Skorgríma | 29.11.2026; w zdaniu „w grobowcu Skorgríma” |
 | The Berghold | Warownia Berghold | 27.11.2026; Brama Thorina |
 | The Black Pits | Czarne Doły | w mowie orków krótko „Doły” |
@@ -188,6 +198,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Rusted Gate | Zardzewiała Brama | Ered Luin |
 | Starkmoor | Posępne Wrzosowisko | 4.12.2026; Dunland |
 | Sutcrofts | Południowe Zagrody | 4.12.2026; Rohan |
+| Swanfleet | Rozlewiska Łabędzi | 9.12.2026; Nîn-in-Eilph, jak na polskiej wiki: „na granicy Rozlewisk Łabędzi” |
 | Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (Hale Thorina), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
 | Thorin's Hall | Hale Thorina | 6.12.2026; liczba mnoga, jak na polskiej wiki: „do Hal Thorina”, „Namiestnik Hal Thorina”, „w tych halach”; nigdy „Hala” ani „Komnaty” |
 | Throne Room | Sala Tronowa | 30.11.2026; sala Dwalina |
