@@ -122,6 +122,7 @@ Skrót, który się nie odmienia („za 5 s”), też jest dobry.
 - **Do gracza mówimy na „ty”** (decyzja z 17.11.2026). Zwroty do gracza piszemy małą literą: „cię”, „twój” (decyzja z 6.12.2026).
 - **Bez dopisków, których nie ma w oryginale.** Wolno dodać tylko słowa, których wymaga polskie zdanie, na przykład „przedstawiciela klasy” przed `<--DO_NOT_TOUCH!-->` (decyzja z 6.12.2026).
 - **Cele zadań piszemy w trybie rozkazującym:** „Pokonaj”, „Porozmawiaj z…”, „Zbierz”, a nie „Pokonać” (decyzja z 17.11.2026).
+- **Slay, Kill i Defeat w celach zadań:** czasownik wybieramy według angielskiego słowa, nie według tego, czy cel to zwierzę. `Defeat` to „Pokonaj”, `Kill` i `Slay` to „Zabij”. W opisach i w mowie postaci słowo dobieramy swobodnie („zabić”, „zgładzić”, „rozprawić się”) (decyzja z 10.12.2026).
 - **Mowa postaci zostaje w apostrofach `'`.** Każdy akapit wypowiedzi zaczyna się od `'`, a zamyka się tylko ostatni. Szczegóły: [Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy).
 - **Znak na końcu jak w oryginale:** kropka, wykrzyknik, pytajnik, wielokropek albo brak znaku. Po wielokropku przed następnym słowem stawiamy spację.
 - **Polska interpunkcja:** przecinek przed „aby”, „by”, „że”, „który”, „gdy”, „jakby”, a także przed zwrotem do kogoś i po nim. W zwrocie do kogoś używamy wołacza: „Trzymaj się, Amdirze!”, „Podoba ci się mój but, Kluczniku?”.

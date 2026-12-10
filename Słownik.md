@@ -41,6 +41,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Elf | Elf | liczba mnoga „Elfowie” |
 | Half-orc | Pół-ork | |
 | High Elf | Elf Wysokiego Rodu | |
+| Holbytlan | Holbytlan | 10.12.2026; hobbici z Misthallow, słowo z języka Rohanu zostaje: „dobrzy Holbytlan z Lyndelby” |
 | Hobbit | Hobbit | liczba mnoga „Hobbici” |
 | Longbeards | Długobrodzi | krasnoludy Dwalina; „krasnolud z Długobrodych” |
 | Order of the Eye | Zakon Oka | kultyści Saurona w Barad-dûr; „kultyści Zakonu Oka” |
@@ -56,6 +57,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Allegiance | Sojusz | 4.12.2026; „Sojusz: Królestwo Gondoru”, „Zadania Sojuszu w Gundabadzie” |
 | Buyback | Odkup | 9.12.2026; okno handlarza: „W oknie odkupu…” |
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
+| Defeat Circle | krąg porażki | 10.12.2026; miejsce, w którym budzi się pokonany gracz: „najbliższy krąg porażki” |
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
 | Floating names, Floating damage | unoszące się nazwy, unoszące się obrażenia | 9.12.2026; opcje interfejsu: „Przełącz unoszące się nazwy” |
@@ -109,7 +111,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Master of Apprentices, Mistress of Apprentices | Mistrz Uczniów, Mistrzyni Uczniów | „Mistrzyni Uczniów[f]” na Jarmarku Rzemieślniczym; nie „Czeladników” ani „Praktykantów” |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
-| Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; Quick Post to „Szybka Poczta” |
+| Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; Quick Post to „Poczta Pospieszna” (10.12.2026, wcześniej „Szybka Poczta”) |
 | Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
 | Second Shirriff | Drugi Szeryf | 9.12.2026; „Drugi Szeryf Bodo Bunce”, „z Drugim Szeryfem Bodem Bunce'em” |
 | Stable-master | Stajenny | 30.11.2026; z `[f]`: „Stajenna[f]”; liczba mnoga „Stajenni”, „Mapa Stajennych” |
@@ -142,12 +144,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Bree-land | Ziemie Bree | |
 | Brockenborings | Borsucze Jamy | 2.12.2026; jak na polskiej wiki, dopełniacz „Borsuczych Jam” |
 | Budgeford | Bystry Bród | 9.12.2026; jak na polskiej wiki: „z Bystrego Brodu” |
+| Cape of Belfalas | Przylądek Belfalas | 10.12.2026; „Domostwa Przylądka Belfalas” |
 | Bywater | Nad Wodą | 9.12.2026; jak na polskiej wiki: „z Nad Wodą” |
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
 | Chetwood | Chetwood | 4.12.2026; zostaje, jak na polskiej wiki: „w północnym Chetwood” |
 | Dark Tower | Czarna Wieża | Barad-dûr |
 | Dead City | Martwe Miasto |  |
+| Eastfold | Wschodnia Bruzda | 10.12.2026; Rohan, jak Westfold |
 | Elderslade | Pradawna Kotlina | 4.12.2026; Gundabad |
 | Frogmorton | Żabia Łąka | 9.12.2026; jak na polskiej wiki |
 | Glimmerdeep | Migotliwa Głębia | 4.12.2026 |
@@ -159,6 +163,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Midgewater Marshes | Komarowe Moczary | 4.12.2026; jak na polskiej wiki |
 | Mount Gram | Góra Gram | 2.12.2026 |
 | Mossward | Mossward | 9.12.2026; wioska, w której zaczyna nowa postać; zostaje, jak Staddle i Combe |
+| Misthallow, Lyndelby | Misthallow, Lyndelby | 10.12.2026; ukryta dolina i wioska Holbytlan; zostają, jak Mossward |
 | Needlehole | Świerkowy Dwór | 9.12.2026; jak na polskiej wiki: „ze Świerkowego Dworu” |
 | Rushgore | Sitowisko | 4.12.2026 |
 | Scary | Scary | 2.12.2026; jak na polskiej wiki: „kamieniołom w Scary” |
@@ -168,7 +173,9 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
 | Great Barrow | Kurhan Królewski | Othrongroth |
 | Hakal-kúnug, the Twisted Stair | Hakal-kúnug, Pokrętne Schody | Barad-dûr; „w pobliżu Pokrętnych Schodów” |
+| Homesteads | Domostwa | 10.12.2026; osiedla domów graczy: „Domostwa Shire”, „Domostwa Ziem Bree”, „Domostwa Hal Thorina” |
 | Hunter's Lodge | Domek Myśliwski | |
+| Kingstead | Królewskie Włości | 10.12.2026; Rohan: „Łąki Królewskich Włości” |
 | Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
 | Lone-lands | Samotne Krainy | „kupcy Samotnych Krain” |
@@ -213,6 +220,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
 | Westfarthing | Zachodnia Ćwiartka | 9.12.2026; jak na polskiej wiki; the Four Farthings to „Cztery Ćwiartki” |
 | Wildermore | Dzikie Wrzosowiska | 4.12.2026; Rohan |
+| Westfold | Zachodnia Bruzda | 10.12.2026; Rohan, jak u Skibniewskiej i na polskiej wiki |
 | Wildwood | Puszcza | 6.12.2026; las w Ziemiach Bree: „Puszcza: Liga Topora”, „Ziemie Bree - Puszcza” |
 | Woodhall | Leśny Dwór | 9.12.2026; jak na polskiej wiki: „z Leśnego Dworu” |
 
@@ -284,9 +292,10 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Dyskusja toczy się na kanale **#słownik**. Wiersze z nimi recenzent wstrzymuje, ale jak każdy wiersz z uwagą najwyżej 14 dni ([Zasady tłumaczenia](Zasady-tłumaczenia), punkt 4). Dlatego do każdej sprawy recenzent daje na **#słownik** propozycję z terminem, tak żeby sprawa zamknęła się przed końcem tych 14 dni. Jeśli przez 4 dni nikt się nie sprzeciwi, propozycja wchodzi do Słownika, a wstrzymane wiersze idą według niej (decyzja z 7.12.2026).
 
-Propozycje z 2.12.2026 nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
+Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
 
-- **Slay, Kill i Defeat w celach zadań** (propozycja do środy 9.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Zasad): czasownik wybieramy według angielskiego słowa, nie według tego, czy cel to zwierzę. `Defeat` to „Pokonaj”, `Kill` i `Slay` to „Zabij”. W opisach i w mowie postaci słowo dobieramy swobodnie („zabić”, „zgładzić”, „rozprawić się”). Trzy zatwierdzone cele „Slay …” jako „Pokonaj …” zmienimy wtedy na „Zabij”.
+- **Yule** (propozycja do poniedziałku 14.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Słownika): „Gody”, jak „Dzień Godów” w kalendarzu Shire na polskiej wiki. Święto w grze (Yule Festival) to „Szczodre Gody”. Przykłady: „uczta na Gody”, „organizator Godów w Hobbitonie”, „tegoroczne Gody”.
+- **Overhill, The Ivy Bush, Bindbole Wood** (propozycja do poniedziałku 14.12.2026): „Za Pagórkiem”, „Pod Bluszczem”, „Błędny Las”, jak na polskiej wiki. „Za Pagórkiem” się nie odmienia: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”. Do tej pory w tekstach były też „Zagórze” i „Overhill”.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
 - **Trollshaws**, **Pressing Attack**, **Etten**.
 
