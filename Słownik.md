@@ -136,7 +136,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Midgewater Pass | Komarowy Przesmyk | 6.12.2026 |
 | Mustering Cave | Jaskinia Zbiórki | 6.12.2026; kryjówka Strażników na Komarowych Moczarach |
 | Staddle | Staddle | 6.12.2026; zostaje, jak Combe i Archet; „Wodospad Staddle”, „Staw Staddle” |
-| The Angle | Kąt | 4.12.2026 |
+| The Angle, The Angle of Mitheithel | Klin, Klin Mitheithel | 10.12.2026; jak w Dodatku A do „Władcy Pierścieni” i na polskiej wiki: ziemia między Szarą Wodą a Grzmiącą Rzeką, „w Klinie Mitheithel”; wcześniej „Kąt” |
 | Arming-cave | Jaskinia Zbrojenia | 30.11.2026; Brama Thorina |
 | Barrow-downs | Wzgórza Kurhanów | 20.11.2026; zawsze liczba mnoga, dopełniacz „Wzgórz”, nie „Wzgórzy” |
 | Black Land | Czarny Kraj | Mordor |
@@ -300,7 +300,7 @@ Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z ks
 - **Yule** (propozycja do poniedziałku 14.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Słownika): „Przesilenie Zimowe”, a święto w grze (Yule Festival) to „Festiwal Przesilenia Zimowego”. To para do zatwierdzonych już „Przesilenie Letnie” (Midsummer) i „Festiwal Wiosny” (Spring Festival). Przykłady: „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”, „tegoroczne Przesilenie Zimowe”. Pierwsza propozycja, „Gody”, 10.12.2026 dostała sprzeciw (brzmi źle), dlatego jest nowa.
 - **Overhill, The Ivy Bush, Bindbole Wood** (propozycja do poniedziałku 14.12.2026): „Za Pagórkiem”, „Pod Bluszczem”, „Błędny Las”, jak na polskiej wiki. „Za Pagórkiem” się nie odmienia: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”. Do tej pory w tekstach były też „Zagórze” i „Overhill”. 10.12.2026 był sprzeciw, że „Za Pagórkiem” brzmi źle, ale tak podaje każde źródło (polska wiki i mapa w „Atlasie Śródziemia”), więc propozycja zostaje.
 - **Darkwater Artillery** (propozycja do poniedziałku 14.12.2026): „Czarnowód Miotacz”. To nazwa z listy rodzajów stworów, gdzie najpierw jest stwór, potem jego rola: „Ogr Wojownik”, „Ork Wojownik”. 20.11.2026 ustalono „Miotacz Czarnowody”, ale wtedy Darkwater uchodził za miejsce, a to stwór „Czarnowód”.
-- **Pressing Attack** (propozycja do poniedziałku 14.12.2026): „Natarcie”. To umiejętność kapitana, a jej opis mówi o parciu naprzód serią ciosów, które przytłaczają wroga. „Przygwożdżenie” to przyciśnięcie do ziemi, czyli coś innego. Przykłady: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”, „Natarcie - Leczenie”.
+- **Pressing Attack** (propozycja do poniedziałku 14.12.2026): „Natarcie”. To umiejętność kapitana, a jej opis mówi o parciu naprzód serią ciosów, które przytłaczają wroga. „Przygwożdżenie” to przyciśnięcie do ziemi, czyli coś innego. Przykłady: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”, „Natarcie - Uzdrawianie”.
 
 ## Powiązane artykuły
 
