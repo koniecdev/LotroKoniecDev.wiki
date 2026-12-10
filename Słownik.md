@@ -299,8 +299,8 @@ Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z ks
 
 - **Yule** (propozycja do poniedziałku 14.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Słownika): „Przesilenie Zimowe”, a święto w grze (Yule Festival) to „Festiwal Przesilenia Zimowego”. To para do zatwierdzonych już „Przesilenie Letnie” (Midsummer) i „Festiwal Wiosny” (Spring Festival). Przykłady: „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”, „tegoroczne Przesilenie Zimowe”. Pierwsza propozycja, „Gody”, 10.12.2026 dostała sprzeciw (brzmi źle), dlatego jest nowa.
 - **Overhill, The Ivy Bush, Bindbole Wood** (propozycja do poniedziałku 14.12.2026): „Za Pagórkiem”, „Pod Bluszczem”, „Błędny Las”, jak na polskiej wiki. „Za Pagórkiem” się nie odmienia: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”. Do tej pory w tekstach były też „Zagórze” i „Overhill”. 10.12.2026 był sprzeciw, że „Za Pagórkiem” brzmi źle, ale tak podaje każde źródło (polska wiki i mapa w „Atlasie Śródziemia”), więc propozycja zostaje.
-- **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
-- **Pressing Attack**: w tekstach jest raz „Przygwożdżenie”, raz „Natarcie”.
+- **Darkwater Artillery** (propozycja do poniedziałku 14.12.2026): „Czarnowód Miotacz”. To nazwa z listy rodzajów stworów, gdzie najpierw jest stwór, potem jego rola: „Ogr Wojownik”, „Ork Wojownik”. 20.11.2026 ustalono „Miotacz Czarnowody”, ale wtedy Darkwater uchodził za miejsce, a to stwór „Czarnowód”.
+- **Pressing Attack** (propozycja do poniedziałku 14.12.2026): „Natarcie”. To umiejętność kapitana, a jej opis mówi o parciu naprzód serią ciosów, które przytłaczają wroga. „Przygwożdżenie” to przyciśnięcie do ziemi, czyli coś innego. Przykłady: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”, „Natarcie - Leczenie”.
 
 ## Powiązane artykuły
 
