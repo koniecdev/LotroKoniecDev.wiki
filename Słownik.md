@@ -171,6 +171,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Dead Marshes | Martwe Bagna | 2.12.2026; jak u Skibniewskiej |
 | Edhelion Watch | Strażnica Edhelionu |  |
 | Enter Middle-earth | Witaj w Śródziemiu | ekran startowy, 20.11.2026: dłuższy tekst się nie mieści |
+| Ettenmoors | Wrzosowiska Etten | 10.12.2026; jak u Skibniewskiej: „na Wrzosowiskach Etten” |
 | Great Barrow | Kurhan Królewski | Othrongroth |
 | Hakal-kúnug, the Twisted Stair | Hakal-kúnug, Pokrętne Schody | Barad-dûr; „w pobliżu Pokrętnych Schodów” |
 | Homesteads | Domostwa | 10.12.2026; osiedla domów graczy: „Domostwa Shire”, „Domostwa Ziem Bree”, „Domostwa Hal Thorina” |
@@ -212,6 +213,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Thrushstones | Drozdowe Głazy | 30.11.2026; na północny zachód od Noglond |
 | Town Hole | Ratuszowa Jama | 2.12.2026; Michel Delving |
 | Trestlebridge | Mostowisko | 27.11.2026; zatwierdzone wiersze z „Trestlebridge” czekają na zmianę |
+| Trollshaws | Las Trollów | 10.12.2026; jak u Skibniewskiej: „w Lesie Trollów”, „z Lasu Trollów”; nie „Siedziba Trolli” |
 | Tuckborough | Tukon | 2.12.2026; jak na polskiej wiki |
 | Uttermost West | Najdalszy Zachód | 2.12.2026 |
 | Vale of Thráin | Dolina Thráina | 30.11.2026 |
@@ -240,6 +242,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Critter, Critter … | Stworzonko, zdrobnienie zwierzęcia | 29.11.2026; małe nieszkodliwe zwierzęta: „Króliczek”, „Żabka”, „Zagraj jako Stworzonko” |
 | Darkclaw | Mrokszpon | 29.11.2026 |
 | Darkwater | Czarnowód | 23.11.2026; to stwór, nie miejsce |
+| Etten | Etten | 10.12.2026; olbrzymi troll, nie tłumaczymy, jak w „Wrzosowiskach Etten” u Skibniewskiej: „Pocisk Etten” |
 | Gaunt-lord | Władca Upiorów | Thadúr, „pradawny Władca Upiorów” |
 | Gaunt Man | Wychudzony Człowiek | |
 | Huorn | Huorn | |
@@ -292,12 +295,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Dyskusja toczy się na kanale **#słownik**. Wiersze z nimi recenzent wstrzymuje, ale jak każdy wiersz z uwagą najwyżej 14 dni ([Zasady tłumaczenia](Zasady-tłumaczenia), punkt 4). Dlatego do każdej sprawy recenzent daje na **#słownik** propozycję z terminem, tak żeby sprawa zamknęła się przed końcem tych 14 dni. Jeśli przez 4 dni nikt się nie sprzeciwi, propozycja wchodzi do Słownika, a wstrzymane wiersze idą według niej (decyzja z 7.12.2026).
 
-Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
+Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z książek: na **#słownik** 8.12.2026 padło „Las Trollów” od Skibniewskiej i „Etten” bez tłumaczenia, jak „Wrzosowiska Etten”, i nikt się nie sprzeciwił. Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
 
 - **Yule** (propozycja do poniedziałku 14.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Słownika): „Przesilenie Zimowe”, a święto w grze (Yule Festival) to „Festiwal Przesilenia Zimowego”. To para do zatwierdzonych już „Przesilenie Letnie” (Midsummer) i „Festiwal Wiosny” (Spring Festival). Przykłady: „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”, „tegoroczne Przesilenie Zimowe”. Pierwsza propozycja, „Gody”, 10.12.2026 dostała sprzeciw (brzmi źle), dlatego jest nowa.
 - **Overhill, The Ivy Bush, Bindbole Wood** (propozycja do poniedziałku 14.12.2026): „Za Pagórkiem”, „Pod Bluszczem”, „Błędny Las”, jak na polskiej wiki. „Za Pagórkiem” się nie odmienia: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”. Do tej pory w tekstach były też „Zagórze” i „Overhill”. 10.12.2026 był sprzeciw, że „Za Pagórkiem” brzmi źle, ale tak podaje każde źródło (polska wiki i mapa w „Atlasie Śródziemia”), więc propozycja zostaje.
 - **Darkwater Artillery:** 20.11.2026 ustalono „Miotacz Czarnowody”, zanim się okazało, że Darkwater to stwór „Czarnowód”. Forma do potwierdzenia.
-- **Trollshaws**, **Pressing Attack**, **Etten**.
+- **Pressing Attack**: w tekstach jest raz „Przygwożdżenie”, raz „Natarcie”.
 
 ## Powiązane artykuły
 
