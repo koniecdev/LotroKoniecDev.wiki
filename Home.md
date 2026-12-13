@@ -4,11 +4,12 @@ Dokumentacja biznesowa projektu: jak działa produkt. Pełna lista stron jest z 
 
 ## Dla tłumaczy: zacznij tutaj
 
-Chcesz tłumaczyć? Przeczytaj te trzy strony w tej kolejności. Reszta wiki opisuje, jak działa system, i do tłumaczenia nie jest potrzebna.
+Chcesz tłumaczyć? Przeczytaj te cztery strony w tej kolejności. Reszta wiki opisuje, jak działa system, i do tłumaczenia nie jest potrzebna.
 
 1. **[Zasady tłumaczenia](Zasady-tłumaczenia)** — jak wygląda praca, jak przepisać znaczniki gry (`<--DO_NOT_TOUCH!-->`, `\n`, `\q`), styl i to, kiedy nazwy tłumaczymy, a kiedy zostawiamy.
 2. **[Słownik](Słownik)** — ustalone tłumaczenia nazw, które wracają w wielu tekstach, i sprawy, które jeszcze czekają na decyzję.
 3. **[Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy)** — mowa postaci zostaje w apostrofach `'` jak w oryginale, `"` nie używamy nigdy, inne cytaty idą w „…”.
+4. **[Jak sprawdzić kontekst tekstu](Jak-sprawdzić-kontekst-tekstu)** — gdzie szukać, gdy samo angielskie słowo nie wystarcza, i co zrobić z tekstem, który powtarza się w wielu wierszach.
 
 Rozmowy o tłumaczeniu toczą się na [Discordzie „LOTRO po polsku”](https://discord.gg/sncXwa64Ex). Gdy coś ustalimy, trafia na te strony.
 

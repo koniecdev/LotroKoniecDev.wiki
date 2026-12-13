@@ -161,10 +161,13 @@ To, co gracz wpisuje po „/”, działa tylko w dokładnie takiej postaci, jak�
 
 ## Gdy nie wiesz
 
+Nie wiesz, gdzie gra używa tekstu albo w jakim przypadku go zapisać? Zobacz **[Jak sprawdzić kontekst tekstu](Jak-sprawdzić-kontekst-tekstu)**.
+
 Pytanie o nazwę zadaj na kanale **#słownik**, każde inne na **#tłumacze**. Bez roli Tłumacz pisz na **#ogólny**. Wiersz, w którym nie masz pewności, możesz zostawić bez tłumaczenia albo zapisać i napisać o nim na Discordzie. Recenzent wstrzyma go do czasu ustalenia.
 
 ## Powiązane artykuły
 
+- **[Jak sprawdzić kontekst tekstu](Jak-sprawdzić-kontekst-tekstu)**: gdzie gra używa tekstu, mianownik i powtarzające się teksty.
 - **[Słownik](Słownik)**: ustalone tłumaczenia nazw, które wracają w wielu tekstach.
 - **[Mowa postaci i cudzysłowy](Mowa-postaci-i-cudzysłowy)**: apostrofy, `"` i polskie „…”.
 - **[Czym jest exported.txt](Import-eksportu-z-gry-(exported.txt))**: skąd biorą się teksty gry, dla ciekawych techniki.
