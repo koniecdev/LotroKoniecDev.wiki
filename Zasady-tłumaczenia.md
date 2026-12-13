@@ -120,6 +120,7 @@ Skrót, który się nie odmienia („za 5 s”), też jest dobry.
 ## Styl
 
 - **Do gracza mówimy na „ty”** (decyzja z 17.11.2026). Zwroty do gracza piszemy małą literą: „cię”, „twój” (decyzja z 6.12.2026).
+- **Do gracza nie piszemy w samej formie męskiej**, bo postać gracza może być kobietą (decyzja z 13.12.2026). Domyślnie piszemy bez rodzaju: „Zdobyto” albo „Udało ci się zdobyć” zamiast „Zdobyłeś”, „Porozmawiaj z…” zamiast „Powinieneś porozmawiać z…”, „Czy na pewno chcesz…?” zamiast „Jesteś pewien, że chcesz…?”. Tekst z imieniem gracza może zamiast tego mieć wybór `[m]`/`[f]` (zobacz „Własny wariant płci” wyżej). Gdy postać mówi do innej postaci, a nie do gracza, forma zależy od płci tej postaci.
 - **Bez dopisków, których nie ma w oryginale.** Wolno dodać tylko słowa, których wymaga polskie zdanie, na przykład „przedstawiciela klasy” przed `<--DO_NOT_TOUCH!-->` (decyzja z 6.12.2026).
 - **Cele zadań piszemy w trybie rozkazującym:** „Pokonaj”, „Porozmawiaj z…”, „Zbierz”, a nie „Pokonać” (decyzja z 17.11.2026).
 - **Slay, Kill i Defeat w celach zadań:** czasownik wybieramy według angielskiego słowa, nie według tego, czy cel to zwierzę. `Defeat` to „Pokonaj”, `Kill` i `Slay` to „Zabij”. W opisach i w mowie postaci słowo dobieramy swobodnie („zabić”, „zgładzić”, „rozprawić się”) (decyzja z 10.12.2026).
