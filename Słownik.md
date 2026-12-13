@@ -71,11 +71,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Message of the Day | Wiadomość Dnia | 9.12.2026; „Wiadomość Dnia twojej Kompanii” |
 | Cosmetic Pets | Ozdobne zwierzaki | 9.12.2026; „Zablokuj ozdobne zwierzaki” |
 | Monster Play | Gra Potworem | „Trener Gry Potworem”, „Dołącz do gry potworem” |
+| Monster Player | gracz-potwór | 13.12.2026; „Gracze-potwory nie mogą mieć profesji rzemieślniczych” |
 | Quest Tracker | Aktywne Zadania | „na liście Aktywnych Zadań” |
 | Quest Guide | Przewodnik po zadaniach | 9.12.2026; „Włącz Przewodnik po zadaniach” |
 | Quickslot, Quickslot Bar | skrót, pasek skrótów | 9.12.2026; „Pasek skrótów 1”, „Zablokuj paski skrótów” |
 | Raid | Rajd | |
 | Title, Titles | Tytuł, Tytuły | nagroda, którą daje między innymi czyn; to nie to samo co Deed |
+| Vocation, Profession | Zawód, Profesja | 13.12.2026; zawód to zestaw trzech profesji: „Zmień zawód na: …”, „Naucz się profesji rzemieślniczej: …” |
+| XP | PD | 13.12.2026; punkty doświadczenia: „Potrzebujesz … PD do poziomu …”, „PD profesji” |
 | Tell | szept | 9.12.2026; prywatna wiadomość na czacie: „Ogranicz przychodzące szepty” |
 | Tribe | Plemię | 9.12.2026; grupa graczy w Grze Potworem, odpowiednik Kompanii: „Nie należysz do Plemienia” |
 | Vitals | paski stanu | 9.12.2026; „Paski stanu Drużyny”, „Pasek stanu celu” |
@@ -264,6 +267,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Fate | Los | 27.11.2026; statystyka, obok Siła, Zwinność, Żywotność, Wola: „Płaszcz Losu”, „Zmniejsza Wolę i Los”, „Opis Losu”. W zwykłym tekście „fate” tłumacz swobodnie |
 | Feign Death | Pozorowanie Śmierci | umiejętność |
 | Fine … | Doskonały … | jakość przedmiotu: „Doskonały Pierścień z Ametystem[e]”, „Doskonałe Skóry[ps]” |
+| Gambit | Gambit | 13.12.2026; umiejętności Wartownika: „Panel gambitów”; nie „Manewr” |
 | Finesse | Precyzja | |
 | Gauntlets | Rękawice | 23.11.2026 |
 | Gloves | Rękawiczki | 23.11.2026 |
@@ -273,9 +277,12 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Hobbit-toughness | Hobbicki Hart | |
 | Injury | Uraz | „Drobny Uraz”, „Poważny Uraz”; Wound to „Rana” |
 | kingsfoil | królewskie ziele | |
+| Mettle, Fervour, Focus | Krzepa, Zapał, Skupienie | 13.12.2026; zasoby Awanturnika, Czempiona i Łowcy |
 | Mounted | W siodle | 29.11.2026; stan w opisie każdego wierzchowca |
 | Power Cost | Koszt Mocy | „Koszt Mocy Okrzyków”, czyli „X Power Cost” to „Koszt Mocy X” |
+| Proficiency, Mastery (rzemiosło) | biegłość, mistrzostwo | 13.12.2026; „do biegłości”, „Na tym poziomie masz mistrzostwo”; statystyka Physical Mastery to „Biegłość Fizyczna” |
 | … Recipe | Przepis na … | „Przepis na Tartę Borówkową[e]” |
+| Reinforcement, Restorative, Supplement | ulepszenie, zestaw naprawczy, dodatek | 13.12.2026; okno rzemiosła |
 | Shoulderpads, Shoulderguards | Naramienniki | 24.11.2026 |
 | Staff | Kostur | |
 | War-steed | Wierzchowiec Bojowy | 27.11.2026; „Zwinność Wierzchowca Bojowego” |
@@ -301,6 +308,9 @@ Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z ks
 - **Overhill, The Ivy Bush, Bindbole Wood** (propozycja do poniedziałku 14.12.2026): „Za Pagórkiem”, „Pod Bluszczem”, „Błędny Las”, jak na polskiej wiki. „Za Pagórkiem” się nie odmienia: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”. Do tej pory w tekstach były też „Zagórze” i „Overhill”. 10.12.2026 był sprzeciw, że „Za Pagórkiem” brzmi źle, ale tak podaje każde źródło (polska wiki i mapa w „Atlasie Śródziemia”), więc propozycja zostaje.
 - **Darkwater Artillery** (propozycja do poniedziałku 14.12.2026): „Czarnowód Miotacz”. To nazwa z listy rodzajów stworów, gdzie najpierw jest stwór, potem jego rola: „Ogr Wojownik”, „Ork Wojownik”. 20.11.2026 ustalono „Miotacz Czarnowody”, ale wtedy Darkwater uchodził za miejsce, a to stwór „Czarnowód”.
 - **Pressing Attack** (propozycja do poniedziałku 14.12.2026): „Natarcie”. To umiejętność kapitana, a jej opis mówi o parciu naprzód serią ciosów, które przytłaczają wroga. „Przygwożdżenie” to przyciśnięcie do ziemi, czyli coś innego. Przykłady: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”, „Natarcie - Uzdrawianie”.
+- **Yondershire** (propozycja do czwartku 17.12.2026): zostaje „Yondershire”, tak jak „Shire”. Nazwy nie ma w książkach, a dosłowne tłumaczenie brzmi sztucznie.
+- **Trick** (propozycja do czwartku 17.12.2026): „Fortel”, umiejętności Włamywacza. Tak mają trzy z czterech zatwierdzonych tekstów („Fortele Włamywacza”). Np. „Fortel: Unieszkodliwienie”.
+- **Great East Road, Greenway** (propozycja do czwartku 17.12.2026): „Wielki Gościniec Wschodni” i „Zielona Ścieżka”, jak na polskiej wiki. Przykłady: „przy Wielkim Gościńcu Wschodnim”, „Zieloną Ścieżką na północ”. Do tej pory w tekstach były „Wielki Wschodni Trakt” i „Zielony Trakt”.
 
 ## Powiązane artykuły
 
