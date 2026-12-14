@@ -90,6 +90,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Armoursmith | Płatnerz | „Płatnerz Średniego Pancerza” |
 | Bendblade | Zginacz Ostrzy | 30.11.2026; kowal z Mossward: „Skardí Zginacz Ostrzy” |
 | Bounder | Pogranicznik | 23.11.2026 |
+| Bowyer | Łuczarz | 14.12.2026; rzemieślnik, który robi łuki; z `[f]`: „Łuczarka[f]” |
 | Bounders of the Watch, the Watch | Pogranicznicy, Straż | 9.12.2026; Straż Shire: „Witaj w Straży”, „kapitan Straży”; nigdy „Strażnicy Pogranicza”, bo Strażnik to u nas Ranger |
 | Bullroarer | Bullroarer | 2.12.2026; Bandobras Tuk, jak na polskiej wiki: „kij Bullroarera” |
 | Captain of the Guard, Guard-captain | Kapitan Straży | 30.11.2026; Unnarr: „Kapitan Straży Unnarr” |
@@ -148,6 +149,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Brockenborings | Borsucze Jamy | 2.12.2026; jak na polskiej wiki, dopełniacz „Borsuczych Jam” |
 | Budgeford | Bystry Bród | 9.12.2026; jak na polskiej wiki: „z Bystrego Brodu” |
 | Cape of Belfalas | Przylądek Belfalas | 10.12.2026; „Domostwa Przylądka Belfalas” |
+| Bindbole Wood | Błędny Las | 14.12.2026; jak na polskiej wiki: „w Błędnym Lesie” |
 | Bywater | Nad Wodą | 9.12.2026; jak na polskiej wiki: „z Nad Wodą” |
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
@@ -190,6 +192,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | North Downs | Północne Wzgórza | 27.11.2026 |
 | Old East Path | Stara Wschodnia Ścieżka | |
 | Old Cardolan | Stary Cardolan | 9.12.2026 |
+| Overhill | Za Pagórkiem | 14.12.2026; jak na polskiej wiki i w „Atlasie Śródziemia”; nie odmienia się: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”; nie „Zagórze” |
 | Refuge of Edhelion | Schronienie w Edhelionie | |
 | Rivendell | Rivendell | |
 | Rockbelly Pit | Jama Skalnego Brzucha | 27.11.2026; Brama Thorina |
@@ -204,6 +207,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Dwarf-holds | Krasnoludzkie Fortece | 29.11.2026 |
 | The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
 | The Foul Larder | Paskudna Spiżarnia | Barad-dûr |
+| The Ivy Bush | Pod Bluszczem | 14.12.2026; gospoda w Hobbitonie, jak na polskiej wiki: „gospoda Pod Bluszczem” |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
 | The Rusted Gate | Zardzewiała Brama | Ered Luin |
@@ -244,7 +248,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Craban, crebain | krebain | 7.12.2026; jak u Skibniewskiej: „krebainy z Fangornu i Dunlandu”; liczba pojedyncza „krebain”, „krebaina”, jak na polskiej wiki; liczba mnoga „krebainy”, „krebainów”; nie „Craban” ani „Kraban” |
 | Critter, Critter … | Stworzonko, zdrobnienie zwierzęcia | 29.11.2026; małe nieszkodliwe zwierzęta: „Króliczek”, „Żabka”, „Zagraj jako Stworzonko” |
 | Darkclaw | Mrokszpon | 29.11.2026 |
-| Darkwater | Czarnowód | 23.11.2026; to stwór, nie miejsce |
+| Darkwater | Czarnowód | 23.11.2026; to stwór, nie miejsce. Darkwater Artillery to „Czarnowód Miotacz” (14.12.2026): najpierw stwór, potem jego rola, jak „Ogr Wojownik” |
 | Etten | Etten | 10.12.2026; olbrzymi troll, nie tłumaczymy, jak w „Wrzosowiskach Etten” u Skibniewskiej: „Pocisk Etten” |
 | Gaunt-lord | Władca Upiorów | Thadúr, „pradawny Władca Upiorów” |
 | Gaunt Man | Wychudzony Człowiek | |
@@ -279,6 +283,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | kingsfoil | królewskie ziele | |
 | Mettle, Fervour, Focus | Krzepa, Zapał, Skupienie | 13.12.2026; zasoby Awanturnika, Czempiona i Łowcy |
 | Mounted | W siodle | 29.11.2026; stan w opisie każdego wierzchowca |
+| Pressing Attack | Natarcie | 14.12.2026; umiejętność Kapitana: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”; nie „Przygwożdżenie” |
 | Power Cost | Koszt Mocy | „Koszt Mocy Okrzyków”, czyli „X Power Cost” to „Koszt Mocy X” |
 | Proficiency, Mastery (rzemiosło) | biegłość, mistrzostwo | 13.12.2026; „do biegłości”, „Na tym poziomie masz mistrzostwo”; statystyka Physical Mastery to „Biegłość Fizyczna” |
 | … Recipe | Przepis na … | „Przepis na Tartę Borówkową[e]” |
@@ -287,6 +292,14 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Staff | Kostur | |
 | War-steed | Wierzchowiec Bojowy | 27.11.2026; „Zwinność Wierzchowca Bojowego” |
 | Wrath | Gniew | zasób Beorningów |
+
+## Święta
+
+| Angielski | Polski | Uwagi |
+|---|---|---|
+| Midsummer | Przesilenie Letnie | |
+| Spring Festival | Festiwal Wiosny | |
+| Yule, Yule Festival | Przesilenie Zimowe, Festiwal Przesilenia Zimowego | 14.12.2026; „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”; nie „Gody” ani „Yule” |
 
 ## Tytuły zadań
 
@@ -302,14 +315,11 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Dyskusja toczy się na kanale **#słownik**. Wiersze z nimi recenzent wstrzymuje, ale jak każdy wiersz z uwagą najwyżej 14 dni ([Zasady tłumaczenia](Zasady-tłumaczenia), punkt 4). Dlatego do każdej sprawy recenzent daje na **#słownik** propozycję z terminem, tak żeby sprawa zamknęła się przed końcem tych 14 dni. Jeśli przez 4 dni nikt się nie sprzeciwi, propozycja wchodzi do Słownika, a wstrzymane wiersze idą według niej (decyzja z 7.12.2026).
 
-Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z książek: na **#słownik** 8.12.2026 padło „Las Trollów” od Skibniewskiej i „Etten” bez tłumaczenia, jak „Wrzosowiska Etten”, i nikt się nie sprzeciwił. Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
+Propozycje z terminem 14.12.2026 nikt nie zakwestionował, więc tego dnia weszły do Słownika: Yule, Overhill, The Ivy Bush, Bindbole Wood, Darkwater Artillery i Pressing Attack. Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z książek: na **#słownik** 8.12.2026 padło „Las Trollów” od Skibniewskiej i „Etten” bez tłumaczenia, jak „Wrzosowiska Etten”, i nikt się nie sprzeciwił. Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
 
-- **Yule** (propozycja do poniedziałku 14.12.2026; jeśli nikt się nie sprzeciwi na **#słownik**, wchodzi do Słownika): „Przesilenie Zimowe”, a święto w grze (Yule Festival) to „Festiwal Przesilenia Zimowego”. To para do zatwierdzonych już „Przesilenie Letnie” (Midsummer) i „Festiwal Wiosny” (Spring Festival). Przykłady: „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”, „tegoroczne Przesilenie Zimowe”. Pierwsza propozycja, „Gody”, 10.12.2026 dostała sprzeciw (brzmi źle), dlatego jest nowa.
-- **Overhill, The Ivy Bush, Bindbole Wood** (propozycja do poniedziałku 14.12.2026): „Za Pagórkiem”, „Pod Bluszczem”, „Błędny Las”, jak na polskiej wiki. „Za Pagórkiem” się nie odmienia: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”. Do tej pory w tekstach były też „Zagórze” i „Overhill”. 10.12.2026 był sprzeciw, że „Za Pagórkiem” brzmi źle, ale tak podaje każde źródło (polska wiki i mapa w „Atlasie Śródziemia”), więc propozycja zostaje.
-- **Darkwater Artillery** (propozycja do poniedziałku 14.12.2026): „Czarnowód Miotacz”. To nazwa z listy rodzajów stworów, gdzie najpierw jest stwór, potem jego rola: „Ogr Wojownik”, „Ork Wojownik”. 20.11.2026 ustalono „Miotacz Czarnowody”, ale wtedy Darkwater uchodził za miejsce, a to stwór „Czarnowód”.
-- **Pressing Attack** (propozycja do poniedziałku 14.12.2026): „Natarcie”. To umiejętność kapitana, a jej opis mówi o parciu naprzód serią ciosów, które przytłaczają wroga. „Przygwożdżenie” to przyciśnięcie do ziemi, czyli coś innego. Przykłady: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”, „Natarcie - Uzdrawianie”.
 - **Yondershire** (propozycja do czwartku 17.12.2026): zostaje „Yondershire”, tak jak „Shire”. Nazwy nie ma w książkach, a dosłowne tłumaczenie brzmi sztucznie.
 - **Trick** (propozycja do czwartku 17.12.2026): „Fortel”, umiejętności Włamywacza. Tak mają trzy z czterech zatwierdzonych tekstów („Fortele Włamywacza”). Np. „Fortel: Unieszkodliwienie”.
+- **„friend” do gracza** (propozycja do czwartku 17.12.2026): gdy w tekście jest imię gracza, dajemy wybór `#1:{mój przyjacielu[m]|moja przyjaciółko[f]}`, a przed `<--DO_NOT_TOUCH!-->` z imieniem dopisujemy `#1:`. Gdy imienia nie ma, piszemy inaczej albo pomijamy zwrot: „Miło cię widzieć” zamiast „Witaj, przyjacielu”. Gdy postać mówi tak do innej postaci („Amdirze, przyjacielu”), nic się nie zmienia. To uzupełnienie zasady o formie męskiej w [Zasadach tłumaczenia](Zasady-tłumaczenia).
 - **Great East Road, Greenway** (propozycja do czwartku 17.12.2026): „Wielki Gościniec Wschodni” i „Zielona Ścieżka”, jak na polskiej wiki. Przykłady: „przy Wielkim Gościńcu Wschodnim”, „Zieloną Ścieżką na północ”. Do tej pory w tekstach były „Wielki Wschodni Trakt” i „Zielony Trakt”.
 
 ## Powiązane artykuły
