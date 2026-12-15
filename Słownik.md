@@ -55,18 +55,23 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | Alerts | Powiadomienia | 27.11.2026; „Pokaż oczekujące powiadomienia!” |
 | Allegiance | Sojusz | 4.12.2026; „Sojusz: Królestwo Gondoru”, „Zadania Sojuszu w Gundabadzie” |
+| Auction House, Auctioneer | Dom Aukcyjny, Licytator | 16.12.2026; z `[f]`: „Licytatorka[f]” |
 | Buyback | Odkup | 9.12.2026; okno handlarza: „W oknie odkupu…” |
+| Clerk of Kinships | Urzędnik Kompanii | 16.12.2026; z `[f]`: „Urzędniczka Kompanii[f]” |
+| Crafting Guilds | Gildie Rzemieślnicze | 16.12.2026; „Gildia Kucharzy”, „Gildia Jubilerów”, „Gildia Kowali” (Weaponsmith), „Gildia Płatnerska” (Metalsmith), „Gildia Krawiecka”, „Gildia Stolarzy”, „Gildia Uczonych”; Guild-hall to „Hala Gildii”, Master of Crafting Guilds to „Mistrz Gildii Rzemieślniczych” |
 | Daily Tasks: | Zlecenia: | 24.11.2026 |
 | Defeat Circle | krąg porażki | 10.12.2026; miejsce, w którym budzi się pokonany gracz: „najbliższy krąg porażki” |
 | Deed, Deeds | Czyn, Czyny | 27.11.2026; „Dziennik Czynów”, „Czyn Pogromcy - Bestie”, „Nowy Czyn: …”; nigdy „Tytuł” ani „Aktywność” |
 | Fellowship | Drużyna | 25.11.2026 |
 | Floating names, Floating damage | unoszące się nazwy, unoszące się obrażenia | 9.12.2026; opcje interfejsu: „Przełącz unoszące się nazwy” |
 | Friend | Znajomy | lista znajomych; komenda czatu `friend` zostaje po angielsku |
+| Housing Broker | pośrednik domostw | 16.12.2026; w nazwie postaci wielką literą: „Pośrednik Domostw Shire[m]”, z `[f]`: „Pośredniczka Domostw Ziem Bree[f]” |
 | Legendary Servers | Legendarne Serwery | 30.11.2026; „To zadanie zostało przywrócone dla Legendarnych Serwerów!” |
 | Loot All | Weź wszystko | przycisk okna łupu; w tekście w „…” |
 | LOTRO Store | Sklep LOTRO | 30.11.2026 |
 | Outfit | Przebranie | 27.11.2026; zakładka wyglądu: „Przebranie: Głowa”, „Przebranie 1” |
 | Kinship | Kompania | 25.11.2026; dopełniacz „Kompanii” |
+| Kinship Charter | Statut Kompanii | 16.12.2026; „Statut Kompanii Krasnoludów” |
 | Mail | Poczta | „Nowa Poczta” |
 | Message of the Day | Wiadomość Dnia | 9.12.2026; „Wiadomość Dnia twojej Kompanii” |
 | Cosmetic Pets | Ozdobne zwierzaki | 9.12.2026; „Zablokuj ozdobne zwierzaki” |
@@ -88,6 +93,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Armoursmith | Płatnerz | „Płatnerz Średniego Pancerza” |
+| Barber | Balwierz | 16.12.2026; z `[f]`: „Balwierka[f]”; Barber Shop to „Zakład Balwierski” |
 | Bendblade | Zginacz Ostrzy | 30.11.2026; kowal z Mossward: „Skardí Zginacz Ostrzy” |
 | Bounder | Pogranicznik | 23.11.2026 |
 | Bowyer | Łuczarz | 14.12.2026; rzemieślnik, który robi łuki; z `[f]`: „Łuczarka[f]” |
@@ -113,6 +119,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Master (of Duillond) | Rządca | 2.12.2026; „Dorongúr Białocierń, Rządca Duillond” |
 | Mayor | Burmistrz | 2.12.2026; „Burmistrz Will Whitfoot” |
 | Master of Apprentices, Mistress of Apprentices | Mistrz Uczniów, Mistrzyni Uczniów | „Mistrzyni Uczniów[f]” na Jarmarku Rzemieślniczym; nie „Czeladników” ani „Praktykantów” |
+| Notary | Notariusz | 16.12.2026; z `[f]`: „Notariuszka[f]” |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
 | Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; Quick Post to „Poczta Pospieszna” (10.12.2026, wcześniej „Szybka Poczta”) |
@@ -150,6 +157,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Budgeford | Bystry Bród | 9.12.2026; jak na polskiej wiki: „z Bystrego Brodu” |
 | Cape of Belfalas | Przylądek Belfalas | 10.12.2026; „Domostwa Przylądka Belfalas” |
 | Bindbole Wood | Błędny Las | 14.12.2026; jak na polskiej wiki: „w Błędnym Lesie” |
+| Boar Fountain | Fontanna Dzika | 16.12.2026; plac w Bree: „przy Fontannie Dzika w Bree” |
 | Bywater | Nad Wodą | 9.12.2026; jak na polskiej wiki: „z Nad Wodą” |
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
@@ -185,6 +193,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
 | Lone-lands | Samotne Krainy | „kupcy Samotnych Krain” |
+| Lalia's Market | Rynek Lalii | 16.12.2026; sklep z ubraniami w Bree: „na Rynku Lalii” |
 | Low-lands | Niziny | 30.11.2026; „Gondamon na Nizinach” |
 | Middle-earth | Śródziemie | |
 | Mirkwood | Mroczna Puszcza | |
@@ -265,6 +274,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | Avoidance | Unikanie | 6.12.2026; nie „Ignorowanie” |
 | Boots, Shoes | Buty, Trzewiki | dwa różne przedmioty: „Buty Łuskowe”, „Trzewiki Łuskowe” |
+| Carvings | Figurki | 16.12.2026; zawsze liczba mnoga: „Legendarne Figurki Beorninga”, „Figurki Wartownika” |
 | Dye | Barwnik | |
 | Embers | Żar | |
 | Evade | Unik | „Szansa na Unik” |
