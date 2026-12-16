@@ -105,6 +105,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Cutleaf (Ellie) | Cutleaf | 4.12.2026; nazwisko kobiety, więc go nie odmieniamy: „Buty Cutleaf”, „dla Ellie Cutleaf” |
 | Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
 | Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
+| Farmer (Maggot, Sandson) | Farmer | 16.12.2026; jak u Skibniewskiej i na polskiej wiki („farmer Maggot”), nie „Rolnik”; przed nazwiskiem wielką literą, jak „Konstabl”: „Farmer Maggot[mn]”, „na polu Farmera Sandsona”; samo słowo małą: „zatroskany farmer” |
 | Flourdumpling | Pieróg Obsypany Mąką | 2.12.2026; przydomek burmistrza Willa Whitfoota, jak na polskiej wiki |
 | Forester | Leśniczy | |
 | Harbour-master | kapitan portu | 9.12.2026; „Svanr, były kapitan portu w Kheledûl” |
@@ -199,6 +200,9 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Inn of the Forsaken | Gospoda Opuszczonych | 27.11.2026; instancja w piwnicy Opuszczonej Gospody, nie „Zajazd Potępionych” |
 | Last Homely House | Ostatni Przyjazny Dom | |
 | Lone-lands | Samotne Krainy | „kupcy Samotnych Krain” |
+| Lake-town | Miasto na Jeziorze | 16.12.2026; Esgaroth, jak u Skibniewskiej; przyimek małą literą: „Mieszkaniec Miasta na Jeziorze[m]” |
+| Iron Hills | Żelazne Wzgórza | „Pochodzenie: Z Żelaznych Wzgórz”, nigdy „Gór Żelaznych” |
+| Grey Mountains, White Mountains | Góry Szare, Góry Białe | 16.12.2026; jak na polskiej wiki i jak „Góry Błękitne”: „z Gór Szarych”, „z Gór Białych” |
 | Lalia's Market | Rynek Lalii | 16.12.2026; sklep z ubraniami w Bree: „na Rynku Lalii” |
 | Low-lands | Niziny | 30.11.2026; „Gondamon na Nizinach” |
 | Middle-earth | Śródziemie | |
@@ -341,6 +345,8 @@ Propozycje z terminem 14.12.2026 nikt nie zakwestionował, więc tego dnia wesz�
 - **Trick** (propozycja do czwartku 17.12.2026): „Fortel”, umiejętności Włamywacza. Tak mają trzy z czterech zatwierdzonych tekstów („Fortele Włamywacza”). Np. „Fortel: Unieszkodliwienie”.
 - **„friend” do gracza** (propozycja do czwartku 17.12.2026): gdy w tekście jest imię gracza, dajemy wybór `#1:{mój przyjacielu[m]|moja przyjaciółko[f]}`, a przed `<--DO_NOT_TOUCH!-->` z imieniem dopisujemy `#1:`. Gdy imienia nie ma, piszemy inaczej albo pomijamy zwrot: „Miło cię widzieć” zamiast „Witaj, przyjacielu”. Gdy postać mówi tak do innej postaci („Amdirze, przyjacielu”), nic się nie zmienia. To uzupełnienie zasady o formie męskiej w [Zasadach tłumaczenia](Zasady-tłumaczenia).
 - **Great East Road, Greenway** (propozycja do czwartku 17.12.2026): „Wielki Gościniec Wschodni” i „Zielona Ścieżka”, jak na polskiej wiki. Przykłady: „przy Wielkim Gościńcu Wschodnim”, „Zieloną Ścieżką na północ”. Do tej pory w tekstach były „Wielki Wschodni Trakt” i „Zielony Trakt”.
+- **Guard** (propozycja do niedzieli 20.12.2026): „Wartownik”, z `[f]` „Wartowniczka[f]”, bo „Strażnik” to u nas Ranger. Captain of the Guard zostaje „Kapitan Straży”, a Town Guard „Stróż Porządku”.
+- **Winter-home** (propozycja do niedzieli 20.12.2026): „Zimowisko”, miasteczko Festiwalu Przesilenia Zimowego. Nazwa jest zbudowana z angielskich słów, więc ją tłumaczymy ([Zasady tłumaczenia](Zasady-tłumaczenia), nazwy).
 
 ## Powiązane artykuły
 
