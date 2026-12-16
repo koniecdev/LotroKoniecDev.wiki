@@ -48,6 +48,15 @@ Decyduje to, co stoi w apostrofach, a nie sam znacznik. W wiadomościach czatu, 
 
 Cudzysłów zamyka górny znak ”, a nie `"` z klawiatury.
 
+Kropka stoi za cudzysłowem zamykającym, jak w polskiej pisowni, także wtedy, gdy angielski stawia ją przed apostrofem. Apostrofu z angielskiego nie przepisujemy (decyzja z 16.12.2026):
+
+```
+EN: ...the missing page of 'The Watch Against the Night.'
+PL: ...brakującą stronę „Straży Przeciw Nocy”.
+```
+
+Edytor na razie pokazuje przy takim końcu ostrzeżenie o apostrofie ([#1755](https://github.com/koniecdev/LotroKoniecDev/issues/1755)). Kliknij „Zapisz mimo to”: recenzent nie cofnie za to wiersza.
+
 ## Powiązane artykuły
 
 - **[Zasady tłumaczenia](Zasady-tłumaczenia)**: znaczniki, styl i nazwy, czyli reszta zasad dla tłumaczy.
