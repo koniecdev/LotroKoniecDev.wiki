@@ -109,6 +109,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Forester | Leśniczy | |
 | Harbour-master | kapitan portu | 9.12.2026; „Svanr, były kapitan portu w Kheledûl” |
 | Frostmantle | Szronopłaszcz | 30.11.2026; tur z Bramy Thorina: „Róg Szronopłaszcza” |
+| Gaffer (Hamfast Gamgee) | Dziadunio | 16.12.2026; jak u Skibniewskiej i na polskiej wiki: „Dziadunio Gamgee”, „do Dziadunia Gamgee” |
 | Greytooth | Szarozęby | „Król Váskmun Szarozęby[mn]” |
 | Grimsong | Posępna Pieśń | 30.11.2026; „Nos Posępna Pieśń”, „notatki Nosa Posępnej Pieśni” |
 | Hakon Ironfist | Hakon Żelazna Pięść | 6.12.2026; przydomek krasnoluda, jak „Zginacz Ostrzy” |
@@ -120,20 +121,24 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Mayor | Burmistrz | 2.12.2026; „Burmistrz Will Whitfoot” |
 | Master of Apprentices, Mistress of Apprentices | Mistrz Uczniów, Mistrzyni Uczniów | „Mistrzyni Uczniów[f]” na Jarmarku Rzemieślniczym; nie „Czeladników” ani „Praktykantów” |
 | Notary | Notariusz | 16.12.2026; z `[f]`: „Notariuszka[f]” |
+| Mithril Trader | Handlarz Mithrilu | 16.12.2026; z `[f]`: „Handlarka Mithrilu[f]” |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
 | Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; Quick Post to „Poczta Pospieszna” (10.12.2026, wcześniej „Szybka Poczta”) |
+| Quartermaster | Kwatermistrz | 16.12.2026; z `[f]`: „Kwatermistrzyni[f]” |
 | Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
 | Second Shirriff | Drugi Szeryf | 9.12.2026; „Drugi Szeryf Bodo Bunce”, „z Drugim Szeryfem Bodem Bunce'em” |
 | Stable-master | Stajenny | 30.11.2026; z `[f]`: „Stajenna[f]”; liczba mnoga „Stajenni”, „Mapa Stajennych” |
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Stouthand | Krzepkoręki | 30.11.2026; „Mathi Krzepkoręki, Pan Gondamonu” |
 | Tailor | Krawiec | |
+| Town Crier | Miejski Obwoływacz | 16.12.2026; z `[f]`: „Miejska Obwoływaczka[f]”; w środku zdania małą literą: „odszukaj miejskiego obwoływacza” |
 | Town Guard | Stróż Porządku | 6.12.2026; inne słowo niż Constable: „Stróż Porządku[m]” |
 | Vault-keeper | Skarbnik | z `[f]`: „Skarbniczka[f]” |
 | Watcher | Stróż | 20.11.2026 |
 | Weaponsmith | Kowal | „Kowal Broni Jednoręcznej” |
 | Witch-king | Czarnoksiężnik | „Czarnoksiężnik z Angmaru”; Lord of the Nazgûl to „Wódz Nazgûli”, jak u Skibniewskiej |
+| The Grim Southron, The Bane of Rhûn, The High Sorcerer of Harad, The Woe of Khand, The Cursed Rider, The Black Blade | Ponury Południowiec, Zguba Rhûnu, Najwyższy Czarownik Haradu, Zmora Khandu, Przeklęty Jeździec, Czarne Ostrze | 16.12.2026; przydomki Nazgûli. Southron to „Południowiec” (#słownik 16.12.2026) |
 | Woodworker | Stolarz | |
 
 ## Miejsca
@@ -168,6 +173,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Elderslade | Pradawna Kotlina | 4.12.2026; Gundabad |
 | Frogmorton | Żabia Łąka | 9.12.2026; jak na polskiej wiki |
 | Glimmerdeep | Migotliwa Głębia | 4.12.2026 |
+| Great Smials | Wielkie Smajale | 16.12.2026; Tukon, jak na polskiej wiki: „w Wielkich Smajalach” |
 | Greenfields | Zielone Pola | 2.12.2026; „Bitwa na Zielonych Polach” |
 | Guard-house | Strażnica | 4.12.2026; „na północ od strażnicy”. Watch-house to „Posterunek Straży” |
 | Mathom-house | Dom Mathom | 2.12.2026; Michel Delving, jak na polskiej wiki |
@@ -203,6 +209,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Old Cardolan | Stary Cardolan | 9.12.2026 |
 | Overhill | Za Pagórkiem | 14.12.2026; jak na polskiej wiki i w „Atlasie Śródziemia”; nie odmienia się: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”; nie „Zagórze” |
 | Refuge of Edhelion | Schronienie w Edhelionie | |
+| Riddermark | Riddermarchia | 16.12.2026; Rohan, jak u Skibniewskiej i na polskiej wiki: „Jeźdźcy Riddermarchii”; nie „Riddermark” |
 | Rivendell | Rivendell | |
 | Rockbelly Pit | Jama Skalnego Brzucha | 27.11.2026; Brama Thorina |
 | Shire | Shire | |
@@ -216,6 +223,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | The Dwarf-holds | Krasnoludzkie Fortece | 29.11.2026 |
 | The Forsaken Inn, Forsaken Inn | Opuszczona Gospoda | 27.11.2026; osada w Lone-lands z „Władcy Pierścieni”; „w Opuszczonej Gospodzie” |
 | The Foul Larder | Paskudna Spiżarnia | Barad-dûr |
+| The Green Dragon | Pod Zielonym Smokiem | 16.12.2026; gospoda w Nad Wodą, jak na polskiej wiki: „Gospoda Pod Zielonym Smokiem” |
 | The Ivy Bush | Pod Bluszczem | 14.12.2026; gospoda w Hobbitonie, jak na polskiej wiki: „gospoda Pod Bluszczem” |
 | The Mad Badger Inn | Gospoda Pod Wściekłym Borsukiem | |
 | The Prancing Pony | Pod Rozbrykanym Kucykiem | „gospoda Pod Rozbrykanym Kucykiem” |
@@ -236,6 +244,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
 | The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
 | Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
+| Waymeet | Rozstaje | 16.12.2026; jak na polskiej wiki: „w Rozstajach”, „do Rozstajów” |
 | Westfarthing | Zachodnia Ćwiartka | 9.12.2026; jak na polskiej wiki; the Four Farthings to „Cztery Ćwiartki” |
 | Wildermore | Dzikie Wrzosowiska | 4.12.2026; Rohan |
 | Westfold | Zachodnia Bruzda | 10.12.2026; Rohan, jak u Skibniewskiej i na polskiej wiki |
@@ -309,6 +318,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | Midsummer | Przesilenie Letnie | |
 | Spring Festival | Festiwal Wiosny | |
+| Hobnanigans | Hobiniada | 16.12.2026; gra hobbitów z kurczakiem na terenach festiwalowych koło Bree: „Zagraj w Hobiniadę”, „Pole Hobiniady”, „Żeton Hobiniady”. Chicken Chasing League of Eriador to „Liga Gonitwy za Kurczakiem w Eriadorze” |
 | Yule, Yule Festival | Przesilenie Zimowe, Festiwal Przesilenia Zimowego | 14.12.2026; „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”; nie „Gody” ani „Yule” |
 
 ## Tytuły zadań
