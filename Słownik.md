@@ -105,6 +105,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Cutleaf (Ellie) | Cutleaf | 4.12.2026; nazwisko kobiety, więc go nie odmieniamy: „Buty Cutleaf”, „dla Ellie Cutleaf” |
 | Dark Lord | Władca Ciemności | Sauron; Great Eye to „Wielkie Oko” |
 | Doursmith | Srogomłot | Gormr, Namiestnik: „Gormr Srogomłot” |
+| Escrow Broker | Pośrednik Depozytowy | z `[f]`: „Pośredniczka Depozytowa[f]”; „Clem Underhill, Pośrednik Depozytowy” |
 | Farmer (Maggot, Sandson) | Farmer | 16.12.2026; jak u Skibniewskiej i na polskiej wiki („farmer Maggot”), nie „Rolnik”; przed nazwiskiem wielką literą, jak „Konstabl”: „Farmer Maggot[mn]”, „na polu Farmera Sandsona”; samo słowo małą: „zatroskany farmer” |
 | Flourdumpling | Pieróg Obsypany Mąką | 2.12.2026; przydomek burmistrza Willa Whitfoota, jak na polskiej wiki |
 | Forester | Leśniczy | |
@@ -125,7 +126,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Mithril Trader | Handlarz Mithrilu | 16.12.2026; z `[f]`: „Handlarka Mithrilu[f]” |
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
-| Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; Quick Post to „Poczta Pospieszna” (10.12.2026, wcześniej „Szybka Poczta”) |
+| Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; nie „Naczelnik Poczty” ani „Pocztmistrz”. Quick Post to „Poczta Pospieszna”, obie części wielką literą (10.12.2026, wcześniej „Szybka Poczta”) |
 | Quartermaster | Kwatermistrz | 16.12.2026; z `[f]`: „Kwatermistrzyni[f]” |
 | Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
 | Second Shirriff | Drugi Szeryf | 9.12.2026; „Drugi Szeryf Bodo Bunce”, „z Drugim Szeryfem Bodem Bunce'em” |
@@ -174,8 +175,11 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Elderslade | Pradawna Kotlina | 4.12.2026; Gundabad |
 | Frogmorton | Żabia Łąka | 9.12.2026; jak na polskiej wiki |
 | Glimmerdeep | Migotliwa Głębia | 4.12.2026 |
+| Great East Road | Wielki Gościniec Wschodni | 17.12.2026; jak na polskiej wiki: „przy Wielkim Gościńcu Wschodnim”; nie „Wielki Wschodni Trakt” |
 | Great Smials | Wielkie Smajale | 16.12.2026; Tukon, jak na polskiej wiki: „w Wielkich Smajalach” |
 | Greenfields | Zielone Pola | 2.12.2026; „Bitwa na Zielonych Polach” |
+| Green Hill Country | Zielone Pogórze | 18.12.2026; jak na polskiej wiki: „Chmiel z Zielonego Pogórza” |
+| Greenway | Zielona Ścieżka | 17.12.2026; jak na polskiej wiki: „Zieloną Ścieżką na północ”, „przy Zielonej Ścieżce”; nie „Zielony Trakt” ani „Zielony Gościniec” |
 | Guard-house | Strażnica | 4.12.2026; „na północ od strażnicy”. Watch-house to „Posterunek Straży” |
 | Mathom-house | Dom Mathom | 2.12.2026; Michel Delving, jak na polskiej wiki |
 | Michel Delving Craft-fair | Jarmark Rzemieślniczy | 9.12.2026; „Jarmark Rzemieślniczy w Michel Delving” |
@@ -185,7 +189,9 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Mossward | Mossward | 9.12.2026; wioska, w której zaczyna nowa postać; zostaje, jak Staddle i Combe |
 | Misthallow, Lyndelby | Misthallow, Lyndelby | 10.12.2026; ukryta dolina i wioska Holbytlan; zostają, jak Mossward |
 | Needlehole | Świerkowy Dwór | 9.12.2026; jak na polskiej wiki: „ze Świerkowego Dworu” |
+| Nobottle | Nowosioło | 18.12.2026; jak na polskiej wiki: „z Nowosioła”, „w Nowosiole” |
 | Rushgore | Sitowisko | 4.12.2026 |
+| Rushock Bog | Bagnisko | 17.12.2026; jak na polskiej wiki i w „Atlasie Śródziemia” |
 | Scary | Scary | 2.12.2026; jak na polskiej wiki: „kamieniołom w Scary” |
 | The Comb and Wattle Inn | Gospoda Pod Grzebieniem i Koralami | 2.12.2026; Combe |
 | The Dead Marshes | Martwe Bagna | 2.12.2026; jak u Skibniewskiej |
@@ -204,6 +210,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Iron Hills | Żelazne Wzgórza | „Pochodzenie: Z Żelaznych Wzgórz”, nigdy „Gór Żelaznych” |
 | Grey Mountains, White Mountains | Góry Szare, Góry Białe | 16.12.2026; jak na polskiej wiki i jak „Góry Błękitne”: „z Gór Szarych”, „z Gór Białych” |
 | Lalia's Market | Rynek Lalii | 16.12.2026; sklep z ubraniami w Bree: „na Rynku Lalii” |
+| Long Cleeve | Long Cleeve | 18.12.2026; zostaje, jak na polskiej wiki: „do Long Cleeve” |
 | Low-lands | Niziny | 30.11.2026; „Gondamon na Nizinach” |
 | Middle-earth | Śródziemie | |
 | Mirkwood | Mroczna Puszcza | |
@@ -254,6 +261,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Westfold | Zachodnia Bruzda | 10.12.2026; Rohan, jak u Skibniewskiej i na polskiej wiki |
 | Wildwood | Puszcza | 6.12.2026; las w Ziemiach Bree: „Puszcza: Liga Topora”, „Ziemie Bree - Puszcza” |
 | Woodhall | Leśny Dwór | 9.12.2026; jak na polskiej wiki: „z Leśnego Dworu” |
+| Yondershire | Yondershire | 17.12.2026; zostaje, jak Shire: nazwy nie ma w książkach, a dosłowne tłumaczenie brzmi sztucznie |
 
 ## Stworzenia
 
@@ -313,6 +321,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Reinforcement, Restorative, Supplement | ulepszenie, zestaw naprawczy, dodatek | 13.12.2026; okno rzemiosła |
 | Shoulderpads, Shoulderguards | Naramienniki | 24.11.2026 |
 | Staff | Kostur | |
+| Trick | Fortel | 17.12.2026; umiejętności Włamywacza: „Fortel: Unieszkodliwienie”, „Fortele Włamywacza” |
 | War-steed | Wierzchowiec Bojowy | 27.11.2026; „Zwinność Wierzchowca Bojowego” |
 | Wrath | Gniew | zasób Beorningów |
 
@@ -339,13 +348,10 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 
 Te sprawy czekają na decyzję. Dyskusja toczy się na kanale **#słownik**. Wiersze z nimi recenzent wstrzymuje, ale jak każdy wiersz z uwagą najwyżej 14 dni ([Zasady tłumaczenia](Zasady-tłumaczenia), punkt 4). Dlatego do każdej sprawy recenzent daje na **#słownik** propozycję z terminem, tak żeby sprawa zamknęła się przed końcem tych 14 dni. Jeśli przez 4 dni nikt się nie sprzeciwi, propozycja wchodzi do Słownika, a wstrzymane wiersze idą według niej (decyzja z 7.12.2026).
 
-Propozycje z terminem 14.12.2026 nikt nie zakwestionował, więc tego dnia weszły do Słownika: Yule, Overhill, The Ivy Bush, Bindbole Wood, Darkwater Artillery i Pressing Attack. Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z książek: na **#słownik** 8.12.2026 padło „Las Trollów” od Skibniewskiej i „Etten” bez tłumaczenia, jak „Wrzosowiska Etten”, i nikt się nie sprzeciwił. Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
+Propozycje z terminem 17.12.2026 nikt nie zakwestionował, więc tego dnia weszły do Słownika (Yondershire, Trick, Great East Road, Greenway) i do [Zasad tłumaczenia](Zasady-tłumaczenia) („friend” do gracza). Propozycje z terminem 14.12.2026 nikt nie zakwestionował, więc tego dnia weszły do Słownika: Yule, Overhill, The Ivy Bush, Bindbole Wood, Darkwater Artillery i Pressing Attack. Etten i Trollshaws weszły do Słownika 10.12.2026 według zasady o nazwach z książek: na **#słownik** 8.12.2026 padło „Las Trollów” od Skibniewskiej i „Etten” bez tłumaczenia, jak „Wrzosowiska Etten”, i nikt się nie sprzeciwił. Propozycji dla Slay, Kill i Defeat (do 9.12.2026) nikt nie zakwestionował, więc 10.12.2026 weszła do [Zasad tłumaczenia](Zasady-tłumaczenia). Propozycje z 2.12.2026 też nikt nie zakwestionował, więc 6.12.2026 weszły do Słownika (Constable, Town Guard, Healing, Thorin's Hall, Wildwood, Avoidance) i do [Zasad tłumaczenia](Zasady-tłumaczenia) (forma żeńska przy `[f]`, nazwy klawiszy, dopiski, „cię” małą literą).
 
-- **Yondershire** (propozycja do czwartku 17.12.2026): zostaje „Yondershire”, tak jak „Shire”. Nazwy nie ma w książkach, a dosłowne tłumaczenie brzmi sztucznie.
-- **Trick** (propozycja do czwartku 17.12.2026): „Fortel”, umiejętności Włamywacza. Tak mają trzy z czterech zatwierdzonych tekstów („Fortele Włamywacza”). Np. „Fortel: Unieszkodliwienie”.
-- **„friend” do gracza** (propozycja do czwartku 17.12.2026): gdy w tekście jest imię gracza, dajemy wybór `#1:{mój przyjacielu[m]|moja przyjaciółko[f]}`, a przed `<--DO_NOT_TOUCH!-->` z imieniem dopisujemy `#1:`. Gdy imienia nie ma, piszemy inaczej albo pomijamy zwrot: „Miło cię widzieć” zamiast „Witaj, przyjacielu”. Gdy postać mówi tak do innej postaci („Amdirze, przyjacielu”), nic się nie zmienia. To uzupełnienie zasady o formie męskiej w [Zasadach tłumaczenia](Zasady-tłumaczenia).
-- **Great East Road, Greenway** (propozycja do czwartku 17.12.2026): „Wielki Gościniec Wschodni” i „Zielona Ścieżka”, jak na polskiej wiki. Przykłady: „przy Wielkim Gościńcu Wschodnim”, „Zieloną Ścieżką na północ”. Do tej pory w tekstach były „Wielki Wschodni Trakt” i „Zielony Trakt”.
-- **Guard** (propozycja do niedzieli 20.12.2026): „Wartownik”, z `[f]` „Wartowniczka[f]”, bo „Strażnik” to u nas Ranger. Captain of the Guard zostaje „Kapitan Straży”, a Town Guard „Stróż Porządku”.
+- **Guard** (nowa propozycja do wtorku 22.12.2026): „Zbrojny”, z `[f]` „Zbrojna[f]”, dla postaci o nazwie „Guard”, „Guard[m]” i „Guard[f]”. Wcześniejsza propozycja „Wartownik” odpada, bo to już klasa Warden, a „Strażnik” to Ranger. Zatwierdzone nazwy złożone, takie jak „Strażnik Wieży”, zostają. Captain of the Guard zostaje „Kapitan Straży”, a Town Guard „Stróż Porządku”.
+- **Bilberry, Blueberry** (propozycja do wtorku 22.12.2026): to w grze dwa różne składniki, a do tej pory oba były „Borówką”. Bilberry to „Jagoda” (czarna jagoda), a Blueberry to „Borówka”: „Garść Jagód”, „Placek Jagodowy”, „Garść Borówek”, „Nadzienie Borówkowe”. Zatwierdzone teksty z Bilberry zmienią się na „Jagodę”.
 - **Winter-home** (propozycja do niedzieli 20.12.2026): „Zimowisko”, miasteczko Festiwalu Przesilenia Zimowego. Nazwa jest zbudowana z angielskich słów, więc ją tłumaczymy ([Zasady tłumaczenia](Zasady-tłumaczenia), nazwy).
 
 ## Powiązane artykuły
