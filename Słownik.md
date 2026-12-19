@@ -130,6 +130,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Quartermaster | Kwatermistrz | 16.12.2026; z `[f]`: „Kwatermistrzyni[f]” |
 | Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
 | Second Shirriff | Drugi Szeryf | 9.12.2026; „Drugi Szeryf Bodo Bunce”, „z Drugim Szeryfem Bodem Bunce'em” |
+| Shadowfax | Cienistogrzywy | 19.12.2026; koń Gandalfa, jak w poprawionym przekładzie Skibniewskiej (od 1996 roku) i na polskiej wiki; nie „Gryf”: „Porozmawiaj z Cienistogrzywym” |
 | Stable-master | Stajenny | 30.11.2026; z `[f]`: „Stajenna[f]”; liczba mnoga „Stajenni”, „Mapa Stajennych” |
 | Steward | Namiestnik | Gormr, „Namiestnik mianowany przez Thorina”; „objął Namiestnictwo” |
 | Stouthand | Krzepkoręki | 30.11.2026; „Mathi Krzepkoręki, Pan Gondamonu” |
@@ -160,6 +161,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Black Land | Czarny Kraj | Mordor |
 | Brandywine River | Brandywina | 2.12.2026; jak u Skibniewskiej: „przez rzekę Brandywinę” |
 | Bree-land | Ziemie Bree | |
+| Bree-fields | Pola Bree | 19.12.2026; tereny jarmarku koło Bree: „Północne Pola Bree”, „na Polach Bree” |
 | Brockenborings | Borsucze Jamy | 2.12.2026; jak na polskiej wiki, dopełniacz „Borsuczych Jam” |
 | Budgeford | Bystry Bród | 9.12.2026; jak na polskiej wiki: „z Bystrego Brodu” |
 | Cape of Belfalas | Przylądek Belfalas | 10.12.2026; „Domostwa Przylądka Belfalas” |
@@ -201,6 +203,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Ettenmoors | Wrzosowiska Etten | 10.12.2026; jak u Skibniewskiej: „na Wrzosowiskach Etten” |
 | Great Barrow | Kurhan Królewski | Othrongroth |
 | Hakal-kúnug, the Twisted Stair | Hakal-kúnug, Pokrętne Schody | Barad-dûr; „w pobliżu Pokrętnych Schodów” |
+| Hengstacer Farm, Hengstacer Farms | Farma Hengstacer | 19.12.2026; farma koni Éogara na Końskich Polach: „na Farmie Hengstacer” |
 | Horse-fields | Końskie Pola | 19.12.2026; Ziemie Bree: „na Końskich Polach” |
 | Howlingstones | Wyjące Kamienie | 19.12.2026; ruiny koło Mossward: „w Wyjących Kamieniach”, „Warg z Wyjących Kamieni” |
 | Homesteads | Domostwa | 10.12.2026; osiedla domów graczy: „Domostwa Shire”, „Domostwa Ziem Bree”, „Domostwa Hal Thorina” |
@@ -341,6 +344,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 |---|---|---|
 | Midsummer | Przesilenie Letnie | |
 | Spring Festival | Festiwal Wiosny | |
+| Festival Grounds | Tereny Festiwalowe | 19.12.2026; „Tereny Festiwalowe Ziem Bree” |
 | Hobnanigans | Hobiniada | 16.12.2026; gra hobbitów z kurczakiem na terenach festiwalowych koło Bree: „Zagraj w Hobiniadę”, „Pole Hobiniady”, „Żeton Hobiniady”. Chicken Chasing League of Eriador to „Liga Gonitwy za Kurczakiem w Eriadorze” |
 | Yule, Yule Festival | Przesilenie Zimowe, Festiwal Przesilenia Zimowego | 14.12.2026; „uczta na Przesilenie Zimowe”, „organizator Przesilenia Zimowego w Hobbitonie”; nie „Gody” ani „Yule” |
 
