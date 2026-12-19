@@ -174,6 +174,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Eastfold | Wschodnia Bruzda | 10.12.2026; Rohan, jak Westfold |
 | Elderslade | Pradawna Kotlina | 4.12.2026; Gundabad |
 | Frogmorton | Żabia Łąka | 9.12.2026; jak na polskiej wiki |
+| Gap of Rohan | Wrota Rohanu | 19.12.2026; jak u Skibniewskiej i na polskiej wiki; nie „Brama Rohanu” |
 | Glimmerdeep | Migotliwa Głębia | 4.12.2026 |
 | Great East Road | Wielki Gościniec Wschodni | 17.12.2026; jak na polskiej wiki: „przy Wielkim Gościńcu Wschodnim”; nie „Wielki Wschodni Trakt” |
 | Great Smials | Wielkie Smajale | 16.12.2026; Tukon, jak na polskiej wiki: „w Wielkich Smajalach” |
@@ -200,6 +201,8 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Ettenmoors | Wrzosowiska Etten | 10.12.2026; jak u Skibniewskiej: „na Wrzosowiskach Etten” |
 | Great Barrow | Kurhan Królewski | Othrongroth |
 | Hakal-kúnug, the Twisted Stair | Hakal-kúnug, Pokrętne Schody | Barad-dûr; „w pobliżu Pokrętnych Schodów” |
+| Horse-fields | Końskie Pola | 19.12.2026; Ziemie Bree: „na Końskich Polach” |
+| Howlingstones | Wyjące Kamienie | 19.12.2026; ruiny koło Mossward: „w Wyjących Kamieniach”, „Warg z Wyjących Kamieni” |
 | Homesteads | Domostwa | 10.12.2026; osiedla domów graczy: „Domostwa Shire”, „Domostwa Ziem Bree”, „Domostwa Hal Thorina” |
 | Hunter's Lodge | Domek Myśliwski | |
 | Kingstead | Królewskie Włości | 10.12.2026; Rohan: „Łąki Królewskich Włości” |
@@ -217,6 +220,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Mirkstone Tunnels | Tunele Mrocznogłazu | 29.11.2026; Brama Thorina |
 | North Downs | Północne Wzgórza | 27.11.2026 |
 | Old East Path | Stara Wschodnia Ścieżka | |
+| Old South Road | Stary Gościniec Południowy | 19.12.2026; droga z Tharbadu przez Rozlewiska Łabędzi do Enedwaith: „na Starym Gościńcu Południowym”; na północ od Tharbadu ta sama droga to Zielona Ścieżka |
 | Old Cardolan | Stary Cardolan | 9.12.2026 |
 | Overhill | Za Pagórkiem | 14.12.2026; jak na polskiej wiki i w „Atlasie Śródziemia”; nie odmienia się: „w osadzie Za Pagórkiem”, „mieszkańcy Za Pagórkiem”; nie „Zagórze” |
 | Refuge of Edhelion | Schronienie w Edhelionie | |
@@ -242,6 +246,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Starkmoor | Posępne Wrzosowisko | 4.12.2026; Dunland |
 | Sutcrofts | Południowe Zagrody | 4.12.2026; Rohan |
 | Swanfleet | Rozlewiska Łabędzi | 9.12.2026; Nîn-in-Eilph, jak na polskiej wiki: „na granicy Rozlewisk Łabędzi” |
+| Tharbad | Tharbad | 19.12.2026; zostaje, jak w książkach: „bramy Tharbadu”, „w Tharbadzie” |
 | Thorin's Gate | Brama Thorina | 27.11.2026; okolica przed Thorin's Hall (Hale Thorina), z Dziedzińcem Frerina i Zimową Wyżyną (Frerin's Court, Winterheight) |
 | Thorin's Hall | Hale Thorina | 6.12.2026; liczba mnoga, jak na polskiej wiki: „do Hal Thorina”, „Namiestnik Hal Thorina”, „w tych halach”; nigdy „Hala” ani „Komnaty” |
 | Throne Room | Sala Tronowa | 30.11.2026; sala Dwalina |
@@ -253,6 +258,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Uttermost West | Najdalszy Zachód | 2.12.2026 |
 | Vale of Thráin | Dolina Thráina | 30.11.2026 |
 | Vales of Anduin | Dolina Anduiny | 21.11.2026; liczba pojedyncza |
+| Wadewater | Brodna Woda | 19.12.2026; na Rozlewiskach Łabędzi: „obok Brodnej Wody” |
 | The Wastes | Pustkowia | 30.11.2026; „Pustkowia: Żużlowe Wzgórza” (The Slag-hills) |
 | Watch-house, Watch-office | Posterunek Straży | 2.12.2026; „Posterunek Straży w Borsuczych Jamach” |
 | Waymeet | Rozstaje | 16.12.2026; jak na polskiej wiki: „w Rozstajach”, „do Rozstajów” |
@@ -283,6 +289,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Gaunt-lord | Władca Upiorów | Thadúr, „pradawny Władca Upiorów” |
 | Gaunt Man | Wychudzony Człowiek | |
 | Huorn | Huorn | |
+| Mosshide | Mchoskóry | 19.12.2026; dziki koło Mossward: „Mchoskóry Dzik”, „Mchoskóra Dolinna Locha[f]”, w tekście „mchoskóre dziki” |
 | Marsh-fly | Mucha Moczarowa | 30.11.2026; w tekście „muchy moczarowe”, „Królowa Much Moczarowych” |
 | Neekerbreeker | Skręcikark | 23.11.2026 |
 | Sickle-fly | Mucha sierpowata | |
@@ -294,11 +301,13 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Angielski | Polski | Uwagi |
 |---|---|---|
 | Avoidance | Unikanie | 6.12.2026; nie „Ignorowanie” |
+| Battle Attunement | Bojowe Dostrojenie | zasób Zaklinacza Run; nie „Bitewne” |
 | Boots, Shoes | Buty, Trzewiki | dwa różne przedmioty: „Buty Łuskowe”, „Trzewiki Łuskowe” |
 | Carvings | Figurki | 16.12.2026; zawsze liczba mnoga: „Legendarne Figurki Beorninga”, „Figurki Wartownika” |
 | Dye | Barwnik | |
 | Embers | Żar | |
 | Evade | Unik | „Szansa na Unik” |
+| Evengleam | Wieczorny Blask | 19.12.2026; grzyb, nazwa z angielskich słów: „Kapelusz Wieczornego Blasku[e]” |
 | Fate | Los | 27.11.2026; statystyka, obok Siła, Zwinność, Żywotność, Wola: „Płaszcz Losu”, „Zmniejsza Wolę i Los”, „Opis Losu”. W zwykłym tekście „fate” tłumacz swobodnie |
 | Feign Death | Pozorowanie Śmierci | umiejętność |
 | Fine … | Doskonały … | jakość przedmiotu: „Doskonały Pierścień z Ametystem[e]”, „Doskonałe Skóry[ps]” |
@@ -321,6 +330,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Reinforcement, Restorative, Supplement | ulepszenie, zestaw naprawczy, dodatek | 13.12.2026; okno rzemiosła |
 | Shoulderpads, Shoulderguards | Naramienniki | 24.11.2026 |
 | Staff | Kostur | |
+| Stealth | Skradanie | umiejętność Włamywacza: „Podczas Skradania użyj…”, „Poziom Skradania” |
 | Trick | Fortel | 17.12.2026; umiejętności Włamywacza: „Fortel: Unieszkodliwienie”, „Fortele Włamywacza” |
 | War-steed | Wierzchowiec Bojowy | 27.11.2026; „Zwinność Wierzchowca Bojowego” |
 | Wrath | Gniew | zasób Beorningów |
@@ -352,6 +362,7 @@ Propozycje z terminem 17.12.2026 nikt nie zakwestionował, więc tego dnia wesz�
 
 - **Guard** (nowa propozycja do wtorku 22.12.2026): „Zbrojny”, z `[f]` „Zbrojna[f]”, dla postaci o nazwie „Guard”, „Guard[m]” i „Guard[f]”. Wcześniejsza propozycja „Wartownik” odpada, bo to już klasa Warden, a „Strażnik” to Ranger. Zatwierdzone nazwy złożone, takie jak „Strażnik Wieży”, zostają. Captain of the Guard zostaje „Kapitan Straży”, a Town Guard „Stróż Porządku”.
 - **Bilberry, Blueberry** (propozycja do wtorku 22.12.2026): to w grze dwa różne składniki, a do tej pory oba były „Borówką”. Bilberry to „Jagoda” (czarna jagoda), a Blueberry to „Borówka”: „Garść Jagód”, „Placek Jagodowy”, „Garść Borówek”, „Nadzienie Borówkowe”. Zatwierdzone teksty z Bilberry zmienią się na „Jagodę”.
+- **Nazwy zawodów** (propozycja do środy 23.12.2026): Armsman „Zbrojmistrz”, Armourer „Płatnerz”, Woodsman „Leśnik”, Historian „Historyk”, Yeoman „Gospodarz Rolny”, Tinker „Majsterkowicz”; Explorer to już zatwierdzony „Odkrywca”. Armsman robi broń (niemiecki klient: „Waffenbauer”, francuski: „Fourbisseur”), więc „Zbrojmistrz”, jak zatwierdzony „Zbrojmistrz Nowicjusz”, a „Zbrojny” zostaje dla Guard. Armourer robi zbroje i tarcze, więc „Płatnerz”, jak jego główna profesja Metalsmith.
 - **Winter-home** (propozycja do niedzieli 20.12.2026): „Zimowisko”, miasteczko Festiwalu Przesilenia Zimowego. Nazwa jest zbudowana z angielskich słów, więc ją tłumaczymy ([Zasady tłumaczenia](Zasady-tłumaczenia), nazwy).
 
 ## Powiązane artykuły
