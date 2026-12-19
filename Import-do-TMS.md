@@ -77,6 +77,8 @@ To jest decyzja, a nie efekt uboczny implementacji: plik dla graczy jest budowan
 
 > **Zmiana z #1384 (od v0.8.0, 30.11.2026).** Edycja zatwierdzonego wiersza nie przelicza już pliku. Każdy zapis tłumacza jest propozycją, a do `polish.txt` dalej trafia ostatni zatwierdzony tekst. Plik przelicza się dopiero wtedy, gdy recenzent albo admin zatwierdzi nową propozycję (spec 0014, opis w [Mechanizm diff](Mechanizm-diff)).
 
+> **Uzupełnienie z #1728.** Po każdym starcie serwera (czyli po każdym wdrożeniu) system przelicza też plik, który już jest zapisany, żeby nowa wersja systemu nie czekała z nowym formatem pliku do najbliższego zatwierdzenia. Wiersze w pliku zostają te same, nadal wyłącznie zatwierdzone teksty, a gdy od ostatniego przeliczenia nic się nie zmieniło, plik i jego ETag są dokładnie takie same. Na żądanie plik dalej nigdy nie powstaje.
+
 ## Ponowny import do wersji przetworzonej
 
 Jest możliwy — import przyjmuje każdą wersję poza zastąpioną. Powód: pomyłka. Ktoś wgrywa przez przypadek stary `exported.txt` (np. z 48, z własnego dysku) do wersji 49.4, która właśnie wyszła. Ponowny import poprawnego pliku do tej samej wersji jest wtedy naprawą: porównanie zobaczy różnicę między starym a nowym angielskim i ustawi teksty tak, jak powinny być.

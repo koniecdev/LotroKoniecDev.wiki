@@ -107,7 +107,7 @@ Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdza�
 - Zgadza się → angielski się nie zmienił → polski tekst zostaje wgrany.
 - Różni się → SSG zmieniło ten tekst → polski **nie** jest wgrywany, gracz widzi angielski. Lepszy aktualny angielski niż nieaktualny polski.
 
-Patcher pamięta też, co sam ostatnio wpisał do pliku gry (mały plik obok `polish.txt`), więc własny polski tekst z poprzedniego wgrania nie jest traktowany jak zmiana od SSG.
+Patcher pamięta też, co sam ostatnio wpisał do pliku gry (mały plik obok `polish.txt`), więc własny polski tekst z poprzedniego wgrania nie jest traktowany jak zmiana od SSG. Gdy tej pamięci brakuje (inna kopia Patchera, nowy folder, przeniesiona gra), Patcher rozpoznaje swój starszy tekst po odciskach starszych zatwierdzonych tekstów, które serwer wysyła w pliku razem z tłumaczeniem (#1728).
 
 Tej kolumny nigdy nie edytujemy ręcznie — wylicza ją program.
 

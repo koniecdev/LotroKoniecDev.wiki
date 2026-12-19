@@ -29,7 +29,7 @@ Skrót angielskiego tekstu w grze już nie zgadza się ze skrótem zapisanym prz
 
 **Graczowi — niczym.** Dzięki `source_digest` tekst, którego angielski się zmienił, nie zostaje wgrany. Gracz widzi aktualny angielski, niezależnie od tego, czy admin coś zrobił.
 
-Jest jeden bardzo rzadki wyjątek. Jeżeli nowy angielski tekst jest dokładnie taki sam jak polski tekst, który nasz Patcher wcześniej wgrał w to miejsce (na przykład nazwa zostawiona kiedyś po angielsku, jak „Westfold”), Patcher weźmie go za swój tekst i wgra na jego miejsce aktualne tłumaczenie. Żeby ten wyjątek był jak najmniejszy, Patcher rozpoznaje starsze zatwierdzone teksty z serwera tylko wtedy, gdy zatwierdzono je po ostatniej zmianie angielskiego w tym wierszu (decyzja z 19.12.2026, #1728).
+Jest jeden bardzo rzadki wyjątek. Jeżeli nowy angielski tekst jest dokładnie taki sam jak polski tekst, który nasz Patcher wcześniej wgrał w to miejsce (na przykład nazwa zostawiona kiedyś po angielsku, jak „Westfold”), Patcher weźmie go za swój tekst i wgra na jego miejsce aktualne tłumaczenie. Żeby ten wyjątek był jak najmniejszy, Patcher rozpoznaje starsze zatwierdzone teksty z serwera tylko wtedy, gdy zatwierdzono je po ostatniej zmianie angielskiego w tym wierszu (decyzja z 19.12.2026, #1728). Za moment tej zmiany system bierze rejestrację wersji gry, która ją przyniosła, więc tekst zatwierdzony między rejestracją tej wersji a jej importem też liczy się jako zatwierdzony po zmianie.
 
 **Tłumaczom — pracą do obejrzenia drugi raz.** Do czasu importu TMS nie wie, że wyszła nowa wersja, więc:
 
