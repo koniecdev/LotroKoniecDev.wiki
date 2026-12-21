@@ -127,6 +127,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Mouth of Sauron | Usta Saurona |  |
 | Novice … | … Nowicjusz | 27.11.2026; „Kucharz Nowicjusz[m]”, z `[f]`: „Kucharka Nowicjuszka[f]” |
 | Postman, Postmaster | Listonosz, Poczmistrz | 9.12.2026; „Listonosz Newbuck”, „Poczmistrz Proudfoot”; nie „Naczelnik Poczty” ani „Pocztmistrz”. Quick Post to „Poczta Pospieszna”, obie części wielką literą (10.12.2026, wcześniej „Szybka Poczta”) |
+| Provisioner | Prowiantowy | 21.12.2026; tabliczka postaci, która sprzedaje narzędzia rzemieślnicze (134 zatwierdzone tabliczki); z `[f]`: „Prowiantowa[f]”; w zdaniu ta sama nazwa: „porozmawiaj z Prowiantową w Hali Rzemiosła” |
 | Quartermaster | Kwatermistrz | 16.12.2026; z `[f]`: „Kwatermistrzyni[f]” |
 | Shirriff | Szeryf | 2.12.2026; „Szeryf Bunce” |
 | Second Shirriff | Drugi Szeryf | 9.12.2026; „Drugi Szeryf Bodo Bunce”, „z Drugim Szeryfem Bodem Bunce'em” |
@@ -171,6 +172,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Bronwe's Folly | Szaleństwo Bronwego | koło Archet |
 | Brown Lands | Brunatne Pola | 30.11.2026; jak u Skibniewskiej i na polskiej wiki, nie „Brunatne Ziemie” |
 | Chetwood | Chetwood | 4.12.2026; zostaje, jak na polskiej wiki: „w północnym Chetwood” |
+| Craft Hall | Hala Rzemiosła | 21.12.2026; „Hala Rzemiosła w Combe” |
 | Dark Tower | Czarna Wieża | Barad-dûr |
 | Dead City | Martwe Miasto |  |
 | Eastfold | Wschodnia Bruzda | 10.12.2026; Rohan, jak Westfold |
@@ -325,6 +327,7 @@ Docelowo słownik będzie wbudowany w edytor i sam podpowie ustaloną nazwę (#1
 | Injury | Uraz | „Drobny Uraz”, „Poważny Uraz”; Wound to „Rana” |
 | kingsfoil | królewskie ziele | |
 | Mettle, Fervour, Focus | Krzepa, Zapał, Skupienie | 13.12.2026; zasoby Awanturnika, Czempiona i Łowcy |
+| Mitigation | Redukcja Obrażeń | 21.12.2026; statystyka: „Zwiększenie Redukcji Obr. Taktycznych”, w zdaniu „redukcja obrażeń fizycznych”; Resistance to „Odporność”: „Odporność Fizyczna” |
 | Mounted | W siodle | 29.11.2026; stan w opisie każdego wierzchowca |
 | Pressing Attack | Natarcie | 14.12.2026; umiejętność Kapitana: „Szansa Krytyczna Druzgocącego Ciosu i Natarcia”; nie „Przygwożdżenie” |
 | Power Cost | Koszt Mocy | „Koszt Mocy Okrzyków”, czyli „X Power Cost” to „Koszt Mocy X” |
@@ -366,8 +369,8 @@ Propozycje z terminem 17.12.2026 nikt nie zakwestionował, więc tego dnia wesz�
 
 - **Guard** (nowa propozycja do wtorku 22.12.2026): „Zbrojny”, z `[f]` „Zbrojna[f]”, dla postaci o nazwie „Guard”, „Guard[m]” i „Guard[f]”. Wcześniejsza propozycja „Wartownik” odpada, bo to już klasa Warden, a „Strażnik” to Ranger. Zatwierdzone nazwy złożone, takie jak „Strażnik Wieży”, zostają. Captain of the Guard zostaje „Kapitan Straży”, a Town Guard „Stróż Porządku”.
 - **Bilberry, Blueberry** (propozycja do wtorku 22.12.2026): to w grze dwa różne składniki, a do tej pory oba były „Borówką”. Bilberry to „Jagoda” (czarna jagoda), a Blueberry to „Borówka”: „Garść Jagód”, „Placek Jagodowy”, „Garść Borówek”, „Nadzienie Borówkowe”. Zatwierdzone teksty z Bilberry zmienią się na „Jagodę”.
-- **Nazwy zawodów** (propozycja do czwartku 24.12.2026; pierwszy termin, 23.12.2026, przesunęliśmy, bo propozycja nie pojawiła się wtedy na **#słownik**): Armsman „Zbrojmistrz”, Armourer „Płatnerz”, Woodsman „Leśnik”, Historian „Historyk”, Yeoman „Gospodarz Rolny”, Tinker „Majsterkowicz”; Explorer to już zatwierdzony „Odkrywca”. Armsman robi broń (niemiecki klient: „Waffenbauer”, francuski: „Fourbisseur”), więc „Zbrojmistrz”, jak zatwierdzony „Zbrojmistrz Nowicjusz”, a „Zbrojny” zostaje dla Guard. Armourer robi zbroje i tarcze, więc „Płatnerz”, jak jego główna profesja Metalsmith.
-- **Winter-home** (propozycja do czwartku 24.12.2026): „Zimowisko”, miasteczko Festiwalu Przesilenia Zimowego. Nazwa jest zbudowana z angielskich słów, więc ją tłumaczymy ([Zasady tłumaczenia](Zasady-tłumaczenia), nazwy). Pierwszy termin, 20.12.2026, przesunęliśmy, bo propozycja nie pojawiła się wtedy na **#słownik**.
+- **Nazwy zawodów** (propozycja do piątku 25.12.2026; dwa wcześniejsze terminy, 23.12.2026 i 24.12.2026, przesunęliśmy, bo propozycja nie pojawiła się wtedy na **#słownik**): Armsman „Zbrojmistrz”, Armourer „Płatnerz”, Woodsman „Leśnik”, Historian „Historyk”, Yeoman „Gospodarz Rolny”, Tinker „Majsterkowicz”; Explorer to już zatwierdzony „Odkrywca”. Armsman robi broń (niemiecki klient: „Waffenbauer”, francuski: „Fourbisseur”), więc „Zbrojmistrz”, jak zatwierdzony „Zbrojmistrz Nowicjusz”, a „Zbrojny” zostaje dla Guard. Armourer robi zbroje i tarcze, więc „Płatnerz”, jak jego główna profesja Metalsmith.
+- **Winter-home** (propozycja do piątku 25.12.2026): „Zimowisko”, miasteczko Festiwalu Przesilenia Zimowego. Nazwa jest zbudowana z angielskich słów, więc ją tłumaczymy ([Zasady tłumaczenia](Zasady-tłumaczenia), nazwy). Dwa wcześniejsze terminy, 20.12.2026 i 24.12.2026, przesunęliśmy, bo propozycja nie pojawiła się wtedy na **#słownik**.
 - **Far Chetwood** (propozycja do czwartku 24.12.2026): „Daleki Chetwood”. Chetwood to las, więc rodzaj męski, a samo „Chetwood” się nie odmienia, jak wyżej w Słowniku. Odmieniamy tylko „Daleki”: „Daleki Chetwood”, „z Dalekiego Chetwood”, „w Dalekim Chetwood”. Słowa „las” w nazwie nie piszemy, ale w zdaniu można: „w lesie Chetwood”. Niemiecki klient robi tak samo: „Weiter Chetwald”.
 
 ## Powiązane artykuły
