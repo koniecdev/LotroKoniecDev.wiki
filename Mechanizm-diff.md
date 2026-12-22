@@ -106,6 +106,8 @@ Zatwierdzenie kasuje `PreviousSourceText`, bo od tego momentu nie ma już stareg
 
 Recenzent może zatwierdzić taki wiersz **bez żadnej edycji**. To świadoma ścieżka: „przeczytałem nowy angielski, stare tłumaczenie nadal pasuje”. Tak działa scenariusz, w którym SSG tylko dopisało przed tekstem nick gracza.
 
+Jest jeden wyjątek (decyzja właściciela z 22.12.2026, #1524, jeszcze nie działa na produkcji). Kiedy nowy angielski ma inną liczbę `<--DO_NOT_TOUCH!-->` niż polski tekst, strona nie pozwoli go zatwierdzić, dopóki ktoś nie poprawi tłumaczenia. Zbiorcze zatwierdzanie pomija taki wiersz i mówi, ile ich pominęło. Bez tego Patcher i tak nie wgrałby tego wiersza, a gracz widziałby angielski.
+
 Gdy wejdzie reguła, że nikt nie zatwierdza własnego tekstu (#1368), ten przypadek będzie z niej wyjęty: tekst był już w grze, więc ponownie zatwierdzić go może także jego autor.
 
 Ma to swoją cenę i warto ją znać: zatwierdzony wiersz dostaje odcisk **nowego** angielskiego, więc Patcher wgra go graczom. Kliknięcie „Zatwierdź” na tekście do ponownego sprawdzenia jest decyzją, a nie formalnością.

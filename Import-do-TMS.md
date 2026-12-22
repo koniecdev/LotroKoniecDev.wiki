@@ -16,7 +16,14 @@ Kosztem jest wąskie gardło: patch wychodzi, a admin akurat nie zagląda tu prz
 
 Skutek opieszałości jest policzony w osobnym artykule [Opóźniony import](Opóźniony-import): gracz nie traci nic, a tłumacz nie traci nic bezpowrotnie — jego tekst czeka po imporcie na spojrzenie recenzenta, czasem na jedno kliknięcie.
 
-Ile to trwa: import pełnego katalogu idzie w minuty, nie w sekundy — plik ma ok. 790 tys. wierszy i jest czytany dwa razy. Serwer nie przerywa go po żadnym limicie czasu, więc strona długo nie odpowiada. To nie jest zawieszenie i nie ma sensu klikać drugi raz.
+Ile to trwa: import pełnego katalogu idzie w minuty, nie w sekundy — plik ma ok. 790 tys. wierszy i jest czytany dwa razy. Strona długo wtedy nie odpowiada. To nie jest zawieszenie i nie ma sensu klikać drugi raz.
+
+Są dwa ograniczenia (decyzja właściciela z 22.12.2026, [#1120](https://github.com/koniecdev/LotroKoniecDev/issues/1120): zostają, bo import robi jedna osoba kilka razy w roku):
+
+- **Strona czeka na wynik importu najwyżej 5 minut.** Potem pokazuje błąd.
+- **Na wolnym łączu wysyłanie pliku może Cię wylogować.** Plik ma ok. 80 MB i przy wysyłaniu wolniejszym niż ok. 11 Mbit/s logowanie może wygasnąć w trakcie. Zaloguj się wtedy jeszcze raz.
+
+W obu przypadkach sprawdź najpierw przy wersji gry, czy import się nie zapisał. Jeśli nie, wgraj plik jeszcze raz.
 
 ## Co import sprawdza w pliku i kiedy odrzuca całość
 
