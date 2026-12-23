@@ -134,7 +134,17 @@ Skrót, który się nie odmienia („za 5 s”), też jest dobry.
 
 ### Ekrany bez polskich liter
 
-Kilka ekranów gry używa czcionki bez polskich liter i pokazuje w ich miejscu „?”. Znamy dwa takie ekrany: tworzenie postaci i ekran startowy. Dopóki tego nie naprawimy ([#1584](https://github.com/koniecdev/LotroKoniecDev/issues/1584)), na takim ekranie najpierw szukaj słowa bez polskich liter. Jeśli takiego nie ma, napisz słowo bez nich: „Upadek Ludzkosci” (decyzja z 27.11.2026). Po naprawie te wiersze dostaną polskie litery z powrotem.
+W kilku miejscach gra używa czcionki bez polskich liter i zamiast nich pokazuje „?”. Dobrze widać tylko „ó”. Na ekranie tworzenia postaci dotyczy to tych tekstów:
+
+- opis rasy,
+- opis klasy,
+- nazwy cech rasy, czyli krótkie nazwy obok ikon, na przykład „Upadek Ludzkości”,
+- opis pochodzenia postaci,
+- wskazówki do imion.
+
+Dopóki tego nie naprawimy ([#1584](https://github.com/koniecdev/LotroKoniecDev/issues/1584)), w tekstach z tej listy najpierw szukaj słowa bez polskich liter. Jeśli takiego nie ma, napisz słowo bez nich: „Upadek Ludzkosci” (decyzja z 27.11.2026, zawężona do tej listy 23.12.2026). Teksty, które są już zatwierdzone, zostają bez zmian. Po naprawie wszystkie te wiersze będą miały polskie litery.
+
+Wszystko inne pisz normalnie, z polskimi literami. Reszta ekranu tworzenia postaci (nagłówki, przyciski, nazwy ras, klas i pochodzeń, nazwy suwaków) i ekran wyboru postaci pokazują je dobrze. Dziennik czynów oraz kilka tekstów rzemiosła, aukcji i domów prawdopodobnie też pokazują „?”, ale nikt tego jeszcze nie zgłosił, a naprawa je obejmie.
 
 ## Nazwy
 
