@@ -142,7 +142,7 @@ W kilku miejscach gra używa czcionki bez polskich liter i zamiast nich pokazuje
 - opis pochodzenia postaci,
 - wskazówki do imion.
 
-Dopóki tego nie naprawimy ([#1584](https://github.com/koniecdev/LotroKoniecDev/issues/1584)), w tekstach z tej listy najpierw szukaj słowa bez polskich liter. Jeśli takiego nie ma, napisz słowo bez nich: „Upadek Ludzkosci” (decyzja z 27.11.2026, zawężona do tej listy 23.12.2026). Teksty, które są już zatwierdzone, zostają bez zmian. Po naprawie wszystkie te wiersze będą miały polskie litery.
+Dopóki tego nie naprawimy ([#1810](https://github.com/koniecdev/LotroKoniecDev/issues/1810)), w tekstach z tej listy najpierw szukaj słowa bez polskich liter. Jeśli takiego nie ma, napisz słowo bez nich: „Upadek Ludzkosci” (decyzja z 27.11.2026, zawężona do tej listy 23.12.2026). Teksty, które są już zatwierdzone, zostają bez zmian. Po naprawie wszystkie te wiersze będą miały polskie litery.
 
 Wszystko inne pisz normalnie, z polskimi literami. Reszta ekranu tworzenia postaci (nagłówki, przyciski, nazwy ras, klas i pochodzeń, nazwy suwaków) i ekran wyboru postaci pokazują je dobrze. Dziennik czynów oraz kilka tekstów rzemiosła, aukcji i domów prawdopodobnie też pokazują „?”, ale nikt tego jeszcze nie zgłosił, a naprawa je obejmie.
 
