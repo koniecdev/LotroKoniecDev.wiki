@@ -14,7 +14,7 @@ Po wysłaniu poprawnie wypełnionego formularza strona **zawsze** pokazuje ten s
 |---|---|---|
 | Nowy (bez konta) | Powstaje nowe, nieaktywne konto | Link aktywacyjny („Potwierdź konto”) |
 | Ma już konto | Nowe konto **nie** powstaje, istniejące się nie zmienia | Powiadomienie „Ten adres ma już konto” — ktoś próbował założyć konto na ten adres; jeśli to Ty, zaloguj się albo zresetuj hasło |
-| Niedawno zwolniony przez zmianę adresu innego konta (przez 14 dni od zmiany) | Nowe konto **nie** powstaje | Żaden |
+| Zwolniony przez zmianę adresu innego konta, dopóki działa link, który cofa tamto konto na ten adres (14 dni od zmiany) | Nowe konto **nie** powstaje | Żaden |
 
 Inne odpowiedzi formularza (błąd na stronie, konto nie powstaje):
 
@@ -32,7 +32,9 @@ Zalogowany użytkownik podaje nowy adres i aktualne hasło. Gdy hasło się zgad
 |---|---|---|
 | Wolny | Ostrzeżenie „Prośba o zmianę adresu e-mail” | Link potwierdzający (ważny 24 godziny) |
 | Ma już konto | To samo ostrzeżenie | Powiadomienie „Ten adres ma już konto” — do właściciela tamtego konta, **bez linku** |
-| Niedawno zwolniony przez zmianę adresu innego konta | To samo ostrzeżenie | Żaden |
+| Zwolniony przez zmianę adresu innego konta, dopóki działa link, który cofa tamto konto na ten adres | To samo ostrzeżenie | Żaden |
+
+Zablokowany jest tylko adres, na który da się jeszcze cofnąć konto. Gdy konto zmieni adres dwa razy w ciągu 14 dni (z A na B, potem z B na C), link prowadzi na A, więc A jest zablokowany, a B jest wolny od razu (decyzja z 24.12.2026).
 
 Ostrzeżenie na obecny adres przychodzi zawsze i zawsze pierwsze. Adres konta zmienia się dopiero po kliknięciu linku potwierdzającego.
 

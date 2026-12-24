@@ -94,7 +94,7 @@ Ta kolumna niczym nie steruje przy wgrywaniu. Eksport wpisuje tu to samo co w `a
 
 Flaga: `1` = tłumaczenie zatwierdzone, wolno wgrać do gry; `0` = niezatwierdzone, Patcher pomija taki wiersz.
 
-Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdzać). W TMS tłumaczenie dostaje `1` dopiero po przejściu review. W drugą stronę ta kolumna nic nie znaczy: przy imporcie `exported.txt` jest ignorowana i żadnych statusów w bazie nie ustawia.
+Eksport z gry zawsze daje `1` (to oryginalny angielski, nie ma czego zatwierdzać). W TMS tłumaczenie dostaje `1` dopiero po przejściu review. W drugą stronę ta kolumna nic nie znaczy: przy imporcie `exported.txt` jest ignorowana i żadnych statusów w bazie nie ustawia. Może w niej stać tylko `0` albo `1`: każda inna wartość oznacza uszkodzoną linię, więc import odrzuca cały plik i podaje numer tej linii (nowa reguła, wchodzi z #1857).
 
 ## Kolumna 7 — `source_digest` (odcisk tekstu źródłowego)
 
